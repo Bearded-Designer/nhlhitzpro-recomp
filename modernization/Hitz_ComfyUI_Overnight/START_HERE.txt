@@ -70,8 +70,8 @@ scenes are writing and voice tests for future event logic.
 
 PLAY AN EXHIBITION
 
-Use an extracted copy of Hitz Eras Test 05, 04 or 03 and your clean US Windows
-recomp. No game executable or Eras installation is included. Test 05 supports
+Use an extracted copy of Hitz Eras Test 03 through 06 and your clean US Windows
+recomp. No game executable or Eras installation is included. Tests 05 and 06 support
 saved lineups and goalie changes. You can audition voices without any game files.
 
 Close the game and any Eras picker. Run Play_With_Voices.cmd and choose 1 or 2
@@ -81,12 +81,12 @@ paste the clean folder that contains nhl_hitz_pro_recomp.exe. The default is
 C:\Games\NHL Hitz Pro. To change the selected Eras install, run this in cmd.exe
 from the voice folder, substituting your own path.
 
-    Play_With_Voices.cmd --eras "C:\Games\Eras05\Hitz_Eras"
+    Play_With_Voices.cmd --eras "C:\Games\Eras06\Hitz_Eras"
 
 The voice options use a dedicated Hitz Eras - Voice Booth copy beside the clean
 game. Allow about 2 GB for the copy plus space for additional audio and about 5 GB
 more if you elect to copy a full texture pack. Your existing Eras picker controls
-the matchup. Test 05 shares its normal saved lineup file. Try modern Pittsburgh
+the matchup. Tests 05 and 06 use their normal saved lineup file. Try modern Pittsburgh
 visiting modern Edmonton, then start a fresh offline Exhibition with those teams.
 
 The launcher converts active WAVs to the game's 22,050 Hz Xbox ADPCM format

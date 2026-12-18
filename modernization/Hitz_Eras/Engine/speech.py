@@ -85,6 +85,8 @@ def verify_wav(buf):
             struct.unpack_from('<I',buf,4)[0]==len(buf)-8 and buf[52:56]==b'data' and
             struct.unpack_from('<HHI',buf,20)==(105,1,22050) and
             struct.unpack_from('<HHHH',buf,32)==(36,4,2,64) and
+            buf[40:48]==b'fact\x04\0\0\0' and
+            0<struct.unpack_from('<I',buf,48)[0]<=(len(buf)-60)//36*64 and
             struct.unpack_from('<I',buf,56)[0]==len(buf)-60 and (len(buf)-60)%1152==0 and
             max(buf[62::36])<=88 and max(buf[63::36])==0,'Malformed Xbox ADPCM clip')
 

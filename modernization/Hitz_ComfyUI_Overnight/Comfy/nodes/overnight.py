@@ -128,8 +128,9 @@ class Item:
 def validate(x,k):
     sec=len(x)/RATE
     check(.09<=sec<=15.45 and np.isfinite(x).all(),'Invalid duration or samples.')
-    check(np.max(abs(x))>=.005 and float(np.mean(x*x))>1e-6,'Silent or very quiet read.')
     check(np.mean(abs(x)>=.999)<.01,'Clipped audio.')
+    x=x-np.mean(x)
+    check(np.max(abs(x))>=.005 and float(np.mean(x*x))>1e-6,'Silent or very quiet read.')
     warn=''
     if k in v.ALL_NAMES:
         limit=3.2 if game_audio.game_bank(k)=='announcer' else 2.2
@@ -145,14 +146,13 @@ def validate(x,k):
 def valid_existing(path,k):
     try:
         data=path.read_bytes()
-        try:x=raw_audio(data)
-        except (ValueError,wave.Error):
-            x,sr=game_audio.read_pcm(path)
-            if sr!=RATE:
-                from scipy.signal import resample_poly
-                import math
-                div=math.gcd(RATE,sr)
-                x=resample_poly(x,RATE//div,sr//div)
+        # Use the exporter's frame count check, including in older linked kits.
+        x,sr=game_audio.read_pcm(path)
+        if sr!=RATE:
+            from scipy.signal import resample_poly
+            import math
+            div=math.gcd(RATE,sr)
+            x=resample_poly(x-np.mean(x),RATE//div,sr//div)
         sec,warn=validate(x,k)
         return sha(data),sec,warn
     except (OSError,RuntimeError,ValueError,EOFError,wave.Error,ImportError) as exc:

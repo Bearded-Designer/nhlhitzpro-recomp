@@ -32,6 +32,19 @@ py -3 prepare_audio.py --references "%USERPROFILE%\Downloads\Hitz_ComfyUI_Overni
 
 The script reads only the nine named WAVs from that ZIP, verifies each checksum and keeps them local. It also prepares the synthetic Eras audio. Without the ZIP, you can still play Test 06 and use the separate [Local Booth](Hitz_Local_Booth/START_HERE.txt).
 
+## Check player calls without the game
+
+Run these commands from `modernization` with Python 3.9 or newer.
+
+```sh
+python3 prepare_audio.py
+python3 Hitz_Eras/Engine/test_audio.py
+```
+
+The check compares the voice kit’s player slots and scripts with the modern depth charts. It checks the seven broadcast and two PA calls per player plus 60 team calls for missing entries, overlapping addresses, malformed audio and flat sample values. Listen in Exhibition to check pronunciation and which calls actually play.
+
+To test the optional recording tools, run `python3 Hitz_ComfyUI_Overnight/test_overnight.py` with NumPy and SciPy. It uses temporary test tones, recovers a truncated automatic take, keeps a damaged manual take for review and loads a playback ZIP in a separate standard-library-only Python process.
+
 ## Project history
 
 - [Hitz_Eras](Hitz_Eras/) carries forward the picker, arenas and lineup changes from Tests 03–05 into Test 06.

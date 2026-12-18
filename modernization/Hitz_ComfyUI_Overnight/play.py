@@ -80,7 +80,7 @@ def locate(p):
         for folder in (path/'Engine',path/'Hitz_Eras'/'Engine',path):
             if (folder/'play_eras.py').is_file() and (folder/'Content'/'media.json').is_file():
                 folder=folder.resolve()
-                check(sha((folder/'Content'/'media.json').read_bytes())=='40aebe8fd77e40c91dae9f6e1b8801b5e8095536806c53ea8a4897c38c789e1d','This Eras release uses different speech tables. Choose Test 03, 04 or 05.')
+                check(sha((folder/'Content'/'media.json').read_bytes())=='40aebe8fd77e40c91dae9f6e1b8801b5e8095536806c53ea8a4897c38c789e1d','This Eras release uses different speech tables. Choose Test 03 through 06.')
                 atomic(saved,str(folder.parent).encode())
                 return folder
 
@@ -105,7 +105,7 @@ def main():
     check(Path(play_eras.__file__).resolve().parent==eng and Path(eras_game.__file__).resolve().parent==eng,'Wrong Eras installation.')
     if args.pack!='regular':
         check(hasattr(speech,'verify_wav') and hasattr(eras_game,'replace_set') and
-              hasattr(play_eras,'Game') and hasattr(eras_game.Game,'verify_copy'),'Unknown Eras launcher. Choose Test 03, 04 or 05.')
+              hasattr(play_eras,'Game') and hasattr(eras_game.Game,'verify_copy'),'Unknown Eras launcher. Choose Test 03 through 06.')
         play_eras.Game=game_class(eras_game,speech,args.pack)
     sys.argv=[str(eng/'play_eras.py')]+rest
     play_eras.main()

@@ -113,8 +113,10 @@ IN THE MORNING
 • Find the Hitz_Playback_*.zip in the active voice kit. Check WAV_Index.csv in
   the ZIP for any skips. Extract the entire playback ZIP on your gaming PC.
   Close ComfyUI. Use Play_With_Voices.cmd and select a cast before Exhibition.
-  You need Eras Test 03, 04 or 05, your clean US Windows recomp and standard
-  Python for the launcher. No speech model, ComfyUI, Internet or AI service is
+  You need Eras Test 03 through 06, your clean US Windows recomp and standard
+  Python for the launcher. For a fresh Test 06 Git checkout, run
+  py -3 prepare_audio.py in the modernization folder before playing.
+  No speech model, ComfyUI, Internet or AI service is
   needed to play. The game uses its existing sound banks and event triggers.
   The ZIP includes all available mapped WAVs for the selected cast or casts,
   even if you ran a narrower scope to finish a previous job.

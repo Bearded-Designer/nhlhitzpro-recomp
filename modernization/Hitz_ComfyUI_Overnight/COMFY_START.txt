@@ -69,7 +69,7 @@ PLAY WITHOUT THE RECORDING SOFTWARE
 8. Close ComfyUI, Studio and any other Eras picker. Extract the playback ZIP
    into a new folder on the same PC or a different Windows gaming PC.
    Run Play_With_Voices.cmd inside Hitz_Playback. Choose the broadcast, then
-   the extracted Hitz_Eras folder from Test 03, 04 or 05 and your clean US
+   the extracted Hitz_Eras folder from Test 03 through 06 and your clean US
    recomp folder if prompted. This uses Windows Python 3.9+ for the launcher.
    The playback copy needs no model downloads, pip packages or Internet access.
 

@@ -23,7 +23,8 @@ FILES=('play.py','game_audio.py','Play_With_Voices.cmd')
 HOW='''HITZ ERAS   /   PLAYBACK COPY
 
 Extract the whole Hitz_Playback folder. Use Play_With_Voices.cmd with Windows
-Python 3.9 or later and your own Eras Test 03, 04 or 05 plus a clean US recomp.
+Python 3.9 or later and your own Eras Test 03 through 06 plus a clean US recomp.
+For a fresh Git checkout, run py -3 prepare_audio.py in modernization first.
 Choose a cast. If prompted, point to Hitz_Eras and then the clean game folder.
 The voice options use a separate Hitz Eras - Voice Booth copy beside that game.
 For offline Exhibition only. Use the ordinary Eras option for your usual audio.

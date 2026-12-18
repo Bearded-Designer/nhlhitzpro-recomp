@@ -50,10 +50,12 @@ def encode(path,k):
 def convert(x,rate,k):
     import numpy as np
     from scipy.signal import resample_poly
+    # A DC offset can look loud, and resampling a flat signal creates edge clicks.
+    check(x.size and np.all(np.isfinite(x)),'Silent or invalid signal.')
+    x=x-np.mean(x)
     denom=math.gcd(22050,rate)
     if rate!=22050:x=resample_poly(x,22050//denom,rate//denom)
     check(np.all(np.isfinite(x)) and np.max(abs(x))>.001,'Silent or invalid signal.')
-    x=x.copy();x-=np.mean(x)
     x*=min(1.,.974/(float(np.max(abs(x)))+1e-9))
     x[:44]*=np.linspace(0,1,44);x[-44:]*=np.linspace(1,0,44)
     secs=len(x)/22050
@@ -74,7 +76,11 @@ def library_entries(pack):
 
 def compile_calls(pack,media,verify,lookup=None):
     entries=library_entries(pack);out={b:bytearray() for b in BANKS}
-    events={};players={};errors=[];used={}
+    events={};players={};errors=[]
+    if PLAYBACK is not None:
+        expected={key.split('/',1)[1] for key in PLAYBACK['audio'] if key.startswith(pack+'/')}
+        for k in sorted(expected.difference(k for k,_ in entries)):
+            errors.append((k,'Missing WAV. Extract your playback ZIP again.'))
     for k,p in entries:
         b=game_bank(k)
         try:
@@ -101,7 +107,7 @@ def compile_calls(pack,media,verify,lookup=None):
             else:
                 check(k in media[b]['index'],'Player call does not match this version.')
                 players[k]=entry
-            out[b].extend(wave);out[b].extend(bytes((-len(wave))%2048));used[k]=digest
+            out[b].extend(wave);out[b].extend(bytes((-len(wave))%2048))
         except (OSError,ValueError,RuntimeError,AssertionError,EOFError) as e:errors.append((k,str(e)))
     for k,v in errors:print('Skipped',k,v)
     check(events or players,'No playable local calls found. Make the pilot first.')

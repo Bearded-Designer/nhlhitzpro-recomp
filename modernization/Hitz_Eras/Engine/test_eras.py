@@ -12,20 +12,12 @@ from eras import (BANKS, CLASSIC_KEYS, DEFAULT, EXIT_TAG, KEYS, League, MODERN_K
 from eras_game import Game, session_lock
 from lineup import digest
 from rink import VENUES,place
-from speech import Speech, verify_wav
+from test_audio import check_extensions
 
 def check_layouts(source,content):
     media=json.loads((content/'media.json').read_bytes())
     league=League(source,source,media)
-    for bank in BANKS:
-        info=media[bank]
-        extra=(content/(bank+'.extra')).read_bytes()
-        assert len(extra)==info['length']-info['base']
-        assert digest(extra)==info['extra']
-        for name,(position,size) in info['index'].items():
-            offset=position-info['base']
-            assert offset>=0 and offset%2048==0 and offset+size<=len(extra)
-            verify_wav(extra[offset:offset+size])
+    check_extensions(content,media)
     assert len(league.teams_list)==62 and all(len(t['people'])==23 for t in league.teams_list)
     assert decode_exit(0) is None and decode_exit(0xC0000005) is None
     assert decode_exit(EXIT_TAG|63) is None and decode_exit(EXIT_TAG|65) is None

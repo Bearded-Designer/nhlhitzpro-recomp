@@ -75,7 +75,10 @@ def raw_audio(blob):
     import numpy as np
     with wave.open(io.BytesIO(blob)) as f:
         check(f.getnchannels()==1 and f.getsampwidth()==2 and f.getframerate()==RATE,'Expected a mono 24 kHz PCM16 WAV.')
-        return np.frombuffer(f.readframes(f.getnframes()),dtype='<i2').astype(np.float32)/32768
+        frames=f.getnframes()
+        data=f.readframes(frames)
+        check(len(data)==frames*2,'Truncated WAV.')
+        return np.frombuffer(data,dtype='<i2').astype(np.float32)/32768
 def wav(x):
     import numpy as np
     x=np.asarray(x,dtype='float32').reshape(-1)

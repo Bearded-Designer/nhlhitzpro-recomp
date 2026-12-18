@@ -33,11 +33,16 @@ From the repository root, these checks need no game installation. Use Python 3.9
 ```sh
 python3 modernization/prepare_audio.py
 cd modernization/Hitz_Eras/Engine
+python3 test_audio.py
 python3 test_rinks.py
 python3 -c "from lineup import clubs; from ratings import season; teams = season(clubs()); assert len(teams) == 32 and all(len(t['players']) == 23 for t in teams.values())"
 ```
 
-The first command joins the tracked parts and checks both audio hashes. The rink test uses synthetic IDs. For private-data tests, stay in the Engine directory and set `HITZ_FIXTURES` to an absolute path outside Git containing the nine unmodified files listed in `Content/media.json` under `originals`, all in one flat folder. The examples use shell syntax.
+The first command joins the tracked parts and checks both audio hashes. The rink test uses synthetic IDs. The Test 06 audio check passed for all 736 voice catalog slots and 6,684 packaged clips. It checks scripts, addresses, WAV structure and variation in block samples. The standalone picker also passed the Anaheim Bench test, export, reload and Default reset in Chromium at desktop and phone widths. In-game audio, pronunciation and attributes still need Windows verification.
+
+With NumPy and SciPy installed, run `python3 ../../Hitz_ComfyUI_Overnight/test_overnight.py` from Engine. It uses generated tones to test recording recovery and playback ZIP loading without ComfyUI, models, private recordings or a GPU.
+
+For private-data tests, stay in the Engine directory and set `HITZ_FIXTURES` to an absolute path outside Git containing the nine unmodified files listed in `Content/media.json` under `originals`, all in one flat folder. The examples use shell syntax.
 
 ```sh
 python3 test_eras.py "${HITZ_FIXTURES:?Set HITZ_FIXTURES}" Content
