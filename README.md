@@ -9,6 +9,7 @@
   <a href="https://github.com/dalves408/nhlhitzpro-recomp/releases"><img src="https://img.shields.io/github/downloads/dalves408/nhlhitzpro-recomp/total?color=1e5aa8" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-1e5aa8" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/Linux-x86--64%20AppImage-1e5aa8" alt="Linux AppImage">
+  <a href="https://discord.gg/3PEbG27wYU"><img alt="Join the Discord" src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white"></a>
 </p>
 
 <p align="center">
