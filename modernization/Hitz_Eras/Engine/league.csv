@@ -1,0 +1,730 @@
+team,club,first,last,number,position,hand,height,weight
+ANA,Anaheim Ducks,Leo,Carlsson,91,C,L,6-3,215
+ANA,Anaheim Ducks,Mikael,Granlund,64,C,L,5-10,192
+ANA,Anaheim Ducks,Nikita,Nesterenko,13,C,L,6-2,206
+ANA,Anaheim Ducks,Ryan,Poehling,25,C,L,6-2,205
+ANA,Anaheim Ducks,Anton,Wahlberg,24,C,L,6-3,194
+ANA,Anaheim Ducks,Judd,Caulfield,28,RW,,6-3,220
+ANA,Anaheim Ducks,Sam,Colangelo,12,RW,R,6-2,209
+ANA,Anaheim Ducks,Cutter,Gauthier,61,LW,L,6-2,205
+ANA,Anaheim Ducks,A.J.,Greer,18,LW,L,6-3,224
+ANA,Anaheim Ducks,Alex,Killorn,17,LW,L,6-1,202
+ANA,Anaheim Ducks,Jeff,Malott,39,LW,L,6-5,212
+ANA,Anaheim Ducks,Beckett,Sennecke,45,RW,R,6-3,208
+ANA,Anaheim Ducks,Troy,Terry,19,RW,R,6-0,191
+ANA,Anaheim Ducks,Frank,Vatrano,77,RW,L,5-11,203
+ANA,Anaheim Ducks,Drew,Helleson,14,D,R,6-3,207
+ANA,Anaheim Ducks,Tyson,Hinds,55,D,L,6-3,204
+ANA,Anaheim Ducks,Jackson,LaCombe,2,D,L,6-2,212
+ANA,Anaheim Ducks,Tristan,Luneau,67,D,R,6-1,211
+ANA,Anaheim Ducks,Pavel,Mintyukov,98,D,L,6-2,210
+ANA,Anaheim Ducks,Ian,Moore,3,D,R,6-3,209
+ANA,Anaheim Ducks,Stian,Solberg,50,D,L,6-2,207
+ANA,Anaheim Ducks,Lukas,Dostal,1,G,L,6-2,190
+ANA,Anaheim Ducks,Ville,Husso,33,G,L,6-3,202
+BOS,Boston Bruins,Morgan,Geekie,39,C,R,6-3,212
+BOS,Boston Bruins,James,Hagens,44,C,L,5-11,186
+BOS,Boston Bruins,Ivan,Ivan,49,C,,6-0,206
+BOS,Boston Bruins,Mark,Kastelic,47,C,R,6-4,231
+BOS,Boston Bruins,Marat,Khusnutdinov,92,C,L,5-10,189
+BOS,Boston Bruins,Sean,Kuraly,52,C,L,6-2,214
+BOS,Boston Bruins,Fraser,Minten,93,C,L,6-2,207
+BOS,Boston Bruins,Casey,Mittelstadt,11,C,L,6-1,202
+BOS,Boston Bruins,Matthew,Poitras,51,C,R,6-0,180
+BOS,Boston Bruins,Alex,Steeves,21,C,L,6-0,199
+BOS,Boston Bruins,Pavel,Zacha,18,C,L,6-4,212
+BOS,Boston Bruins,Tanner,Jeannot,84,LW,L,6-2,222
+BOS,Boston Bruins,John-Jason,Peterka,10,RW,L,6-0,184
+BOS,Boston Bruins,Jonathan,Aspirot,45,D,L,6-0,216
+BOS,Boston Bruins,Will,Borgen,17,D,R,6-3,200
+BOS,Boston Bruins,Frederic,Brunet,42,D,L,6-3,203
+BOS,Boston Bruins,Connor,Clifton,75,D,R,6-0,200
+BOS,Boston Bruins,Jordan,Harris,43,D,L,6-0,190
+BOS,Boston Bruins,Hampus,Lindholm,27,D,L,6-4,220
+BOS,Boston Bruins,Mason,Lohrei,6,D,L,6-5,224
+BOS,Boston Bruins,Charlie,McAvoy,73,D,R,6-1,215
+BOS,Boston Bruins,Michael,DiPietro,30,G,L,6-1,207
+BOS,Boston Bruins,Jeremy,Swayman,1,G,L,6-3,196
+BUF,Buffalo Sabres,Sam,Carrick,10,C,R,6-0,209
+BUF,Buffalo Sabres,Konsta,Helenius,94,C,R,5-11,194
+BUF,Buffalo Sabres,Tyson,Kozak,48,C,L,5-11,187
+BUF,Buffalo Sabres,Peyton,Krebs,19,C,L,6-0,191
+BUF,Buffalo Sabres,Jiri,Kulich,20,C,L,6-1,195
+BUF,Buffalo Sabres,Josh,Norris,9,C,L,6-2,196
+BUF,Buffalo Sabres,Tage,Thompson,72,C,R,6-6,220
+BUF,Buffalo Sabres,Zach,Benson,6,LW,L,5-10,178
+BUF,Buffalo Sabres,Justin,Danforth,15,RW,R,5-8,193
+BUF,Buffalo Sabres,Josh,Doan,91,RW,R,6-2,198
+BUF,Buffalo Sabres,Beck,Malenstyn,29,LW,L,6-3,209
+BUF,Buffalo Sabres,Jack,Quinn,22,RW,R,6-1,188
+BUF,Buffalo Sabres,Jason,Zucker,17,LW,L,5-11,195
+BUF,Buffalo Sabres,Louis,Crevier,46,D,R,6-8,236
+BUF,Buffalo Sabres,Rasmus,Dahlin,26,D,L,6-3,206
+BUF,Buffalo Sabres,Zachary,Metsa,73,D,R,5-9,201
+BUF,Buffalo Sabres,Owen,Power,25,D,L,6-6,226
+BUF,Buffalo Sabres,Braden,Schneider,4,D,R,6-3,214
+BUF,Buffalo Sabres,Conor,Timmins,21,D,R,6-3,213
+BUF,Buffalo Sabres,Olen,Zellweger,8,D,L,5-10,193
+BUF,Buffalo Sabres,Colten,Ellis,92,G,L,6-1,194
+BUF,Buffalo Sabres,Ukko-Pekka,Luukkonen,1,G,L,6-5,223
+BUF,Buffalo Sabres,Alex,Lyon,34,G,L,6-1,199
+CGY,Calgary Flames,Mikael,Backlund,11,C,L,6-0,206
+CGY,Calgary Flames,Jonathan,Castagna,38,C,,6-1,183
+CGY,Calgary Flames,Morgan,Frost,16,C,L,6-0,193
+CGY,Calgary Flames,Martin,Pospisil,76,C,L,6-2,173
+CGY,Calgary Flames,Yegor,Sharangovich,17,C,L,6-2,196
+CGY,Calgary Flames,Ryan,Strome,22,C,R,6-1,192
+CGY,Calgary Flames,Matthew,Coronato,27,RW,R,5-10,183
+CGY,Calgary Flames,Joel,Farabee,86,LW,L,6-0,186
+CGY,Calgary Flames,Matvei,Gridin,92,RW,L,6-1,182
+CGY,Calgary Flames,Jonathan,Huberdeau,10,LW,L,6-1,200
+CGY,Calgary Flames,Adam,Klapka,43,RW,R,6-8,235
+CGY,Calgary Flames,Aydar,Suniev,61,LW,L,6-2,198
+CGY,Calgary Flames,Maxim,Tsyplakov,72,RW,L,6-3,203
+CGY,Calgary Flames,Andreas,Englund,8,D,L,6-4,200
+CGY,Calgary Flames,Joel,Hanley,44,D,L,5-11,186
+CGY,Calgary Flames,Yan,Kuznetsov,37,D,L,6-4,209
+CGY,Calgary Flames,Jacob,Middleton,55,D,L,6-3,219
+CGY,Calgary Flames,Simon,Nemec,71,D,R,6-1,190
+CGY,Calgary Flames,Brayden,Pachal,94,D,R,6-2,202
+CGY,Calgary Flames,Zayne,Parekh,19,D,R,6-0,179
+CGY,Calgary Flames,Zach,Whitecloud,28,D,R,6-2,210
+CGY,Calgary Flames,Devin,Cooley,1,G,L,6-5,192
+CGY,Calgary Flames,Dustin,Wolf,32,G,L,6-0,166
+CAR,Carolina Hurricanes,Sebastian,Aho,20,C,L,6-0,189
+CAR,Carolina Hurricanes,Mark,Jankowski,77,C,L,6-4,200
+CAR,Carolina Hurricanes,Seth,Jarvis,24,C,R,5-10,184
+CAR,Carolina Hurricanes,Jesperi,Kotkaniemi,82,C,L,6-3,212
+CAR,Carolina Hurricanes,Jordan,Staal,11,C,L,6-4,220
+CAR,Carolina Hurricanes,Logan,Stankoven,22,C,R,5-8,165
+CAR,Carolina Hurricanes,Jackson,Blake,53,RW,R,5-11,185
+CAR,Carolina Hurricanes,William,Carrier,28,LW,L,6-2,214
+CAR,Carolina Hurricanes,Nicolas,Deslauriers,44,LW,L,6-1,218
+CAR,Carolina Hurricanes,Nikolaj,Ehlers,27,LW,L,6-0,168
+CAR,Carolina Hurricanes,Taylor,Hall,71,LW,L,6-1,210
+CAR,Carolina Hurricanes,Jordan,Martinook,48,LW,L,6-1,208
+CAR,Carolina Hurricanes,Eric,Robinson,50,LW,L,6-2,220
+CAR,Carolina Hurricanes,Andrei,Svechnikov,37,RW,L,6-3,200
+CAR,Carolina Hurricanes,Jalen,Chatfield,5,D,R,6-1,209
+CAR,Carolina Hurricanes,Shayne,Gostisbehere,4,D,L,5-11,183
+CAR,Carolina Hurricanes,K'Andre,Miller,19,D,L,6-5,210
+CAR,Carolina Hurricanes,Alexander,Nikishin,21,D,L,6-4,216
+CAR,Carolina Hurricanes,Jaccob,Slavin,74,D,L,6-3,207
+CAR,Carolina Hurricanes,Juuso,Valimaki,8,D,L,6-2,201
+CAR,Carolina Hurricanes,Sean,Walker,26,D,R,5-11,191
+CAR,Carolina Hurricanes,Brandon,Bussi,32,G,L,6-4,218
+CAR,Carolina Hurricanes,Pyotr,Kochetkov,52,G,L,6-3,196
+CHI,Chicago Blackhawks,Ryan,Donato,8,C,L,6-0,190
+CHI,Chicago Blackhawks,Anton,Frondell,16,C,L,6-1,198
+CHI,Chicago Blackhawks,Luke,Glendening,23,C,R,5-11,190
+CHI,Chicago Blackhawks,Ryan,Greene,20,C,R,6-1,195
+CHI,Chicago Blackhawks,Oliver,Moore,11,C,L,5-11,192
+CHI,Chicago Blackhawks,Frank,Nazar,91,C,R,5-10,190
+CHI,Chicago Blackhawks,Teuvo,Teravainen,86,C,L,5-11,191
+CHI,Chicago Blackhawks,Tyler,Bertuzzi,59,LW,L,6-2,200
+CHI,Chicago Blackhawks,Dillon,Boucher,36,LW,L,6-0,220
+CHI,Chicago Blackhawks,Jordan,Greenway,12,LW,L,6-6,231
+CHI,Chicago Blackhawks,Roman,Kantserov,80,RW,L,5-9,176
+CHI,Chicago Blackhawks,Andrew,Mangiapane,26,LW,L,5-10,183
+CHI,Chicago Blackhawks,Landon,Slaggert,84,LW,L,6-0,180
+CHI,Chicago Blackhawks,Cole,Smith,22,RW,L,6-3,195
+CHI,Chicago Blackhawks,Ian,Cole,28,D,L,6-1,237
+CHI,Chicago Blackhawks,Wyatt,Kaiser,44,D,L,6-0,190
+CHI,Chicago Blackhawks,Kevin,Korchinski,14,D,L,6-3,198
+CHI,Chicago Blackhawks,Artyom,Levshunov,55,D,R,6-2,208
+CHI,Chicago Blackhawks,Sam,Rinzel,6,D,R,6-4,200
+CHI,Chicago Blackhawks,Alex,Vlasic,72,D,L,6-6,225
+CHI,Chicago Blackhawks,Ethan,del Mastro,38,D,L,6-4,210
+CHI,Chicago Blackhawks,Drew,Commesso,33,G,L,6-2,180
+CHI,Chicago Blackhawks,Spencer,Knight,30,G,L,6-3,191
+COL,Colorado Avalanche,Matthew,DiMarsico,14,C,L,6-0,182
+COL,Colorado Avalanche,Nazem,Kadri,91,C,L,6-0,185
+COL,Colorado Avalanche,Parker,Kelly,17,C,L,6-1,185
+COL,Colorado Avalanche,Martin,Necas,88,C,R,6-3,195
+COL,Colorado Avalanche,Brock,Nelson,11,C,L,6-4,205
+COL,Colorado Avalanche,Nicolas,Roy,10,C,R,6-4,200
+COL,Colorado Avalanche,Fedor,Svechkov,9,C,L,6-0,187
+COL,Colorado Avalanche,T.J.,Hughes,13,RW,R,6-0,185
+COL,Colorado Avalanche,Zachary,L'Heureux,68,LW,L,5-11,197
+COL,Colorado Avalanche,Gabriel,Landeskog,92,LW,L,6-1,215
+COL,Colorado Avalanche,Artturi,Lehkonen,62,LW,L,5-11,179
+COL,Colorado Avalanche,Logan,O'Connor,25,RW,R,6-0,175
+COL,Colorado Avalanche,Jaden,Schwartz,71,LW,L,5-10,185
+COL,Colorado Avalanche,Brent,Burns,84,D,R,6-5,228
+COL,Colorado Avalanche,Noah,Juulsen,47,D,R,6-2,201
+COL,Colorado Avalanche,Brett,Kulak,27,D,L,6-1,192
+COL,Colorado Avalanche,Cale,Makar,8,D,R,6-0,187
+COL,Colorado Avalanche,Sam,Malinski,70,D,R,5-11,190
+COL,Colorado Avalanche,Mike,Reilly,5,D,L,6-2,191
+COL,Colorado Avalanche,Devon,Toews,7,D,L,6-1,191
+COL,Colorado Avalanche,MacKenzie,Blackwood,39,G,L,6-4,225
+COL,Colorado Avalanche,Ilya,Nabokov,30,G,,6-0,179
+COL,Colorado Avalanche,Scott,Wedgewood,41,G,L,6-2,201
+CBJ,Columbus Blue Jackets,Charlie,Coyle,3,C,R,6-3,215
+CBJ,Columbus Blue Jackets,Luca,Del Bel Belluz,93,C,L,6-1,188
+CBJ,Columbus Blue Jackets,Adam,Fantilli,19,C,L,6-2,205
+CBJ,Columbus Blue Jackets,Kent,Johnson,91,C,L,6-0,175
+CBJ,Columbus Blue Jackets,Isac,Lundestrom,21,C,L,6-1,199
+CBJ,Columbus Blue Jackets,Sean,Monahan,23,C,L,6-2,200
+CBJ,Columbus Blue Jackets,Cole,Sillinger,4,C,L,6-0,203
+CBJ,Columbus Blue Jackets,Jack,Williams,92,C,R,6-0,189
+CBJ,Columbus Blue Jackets,Conor,Garland,83,RW,R,5-10,175
+CBJ,Columbus Blue Jackets,Matthew,Knies,89,LW,L,6-3,227
+CBJ,Columbus Blue Jackets,Ryan,Lomberg,94,LW,L,5-9,179
+CBJ,Columbus Blue Jackets,Valeri,Nichushkin,43,RW,L,6-4,217
+CBJ,Columbus Blue Jackets,Mikael,Pyyhtia,82,LW,,6-0,177
+CBJ,Columbus Blue Jackets,Dmitri,Voronkov,10,LW,L,6-5,230
+CBJ,Columbus Blue Jackets,Jake,Christiansen,2,D,L,6-0,199
+CBJ,Columbus Blue Jackets,Dante,Fabbro,15,D,R,6-0,202
+CBJ,Columbus Blue Jackets,Erik,Gudbranson,44,D,R,6-5,222
+CBJ,Columbus Blue Jackets,Denton,Mateychuk,5,D,L,5-11,185
+CBJ,Columbus Blue Jackets,Ivan,Provorov,9,D,L,6-1,224
+CBJ,Columbus Blue Jackets,Damon,Severson,78,D,R,6-2,204
+CBJ,Columbus Blue Jackets,Zach,Werenski,8,D,L,6-2,216
+CBJ,Columbus Blue Jackets,Jet,Greaves,73,G,L,6-0,192
+CBJ,Columbus Blue Jackets,Cam,Talbot,33,G,L,6-3,205
+DAL,Dallas Stars,Oskar,Back,10,C,L,6-4,207
+DAL,Dallas Stars,Colin,Blackwell,15,C,R,5-8,181
+DAL,Dallas Stars,Roope,Hintz,24,C,L,6-3,217
+DAL,Dallas Stars,Justin,Hryckowian,49,C,L,5-11,198
+DAL,Dallas Stars,Wyatt,Johnston,53,C,R,6-1,187
+DAL,Dallas Stars,Tyler,Seguin,91,C,R,6-2,205
+DAL,Dallas Stars,Sam,Steel,18,C,L,6-0,185
+DAL,Dallas Stars,Jamie,Benn,14,LW,L,6-3,210
+DAL,Dallas Stars,Arttu,Hyry,25,RW,R,6-3,211
+DAL,Dallas Stars,Joel,Kiviranta,22,LW,L,5-11,185
+DAL,Dallas Stars,David,Perron,16,LW,R,6-0,202
+DAL,Dallas Stars,Mikko,Rantanen,96,RW,L,6-4,228
+DAL,Dallas Stars,Jason,Robertson,21,LW,L,6-3,204
+DAL,Dallas Stars,Kyle,Burroughs,28,D,R,6-0,193
+DAL,Dallas Stars,Kyle,Capobianco,20,D,L,6-3,194
+DAL,Dallas Stars,Thomas,Harley,55,D,L,6-3,214
+DAL,Dallas Stars,Miro,Heiskanen,4,D,L,6-2,197
+DAL,Dallas Stars,Esa,Lindell,23,D,L,6-3,217
+DAL,Dallas Stars,Nils,Lundkvist,5,D,R,6-1,194
+DAL,Dallas Stars,Tyler,Myers,57,D,R,6-8,229
+DAL,Dallas Stars,Casey,DeSmith,1,G,L,6-0,188
+DAL,Dallas Stars,Jake,Oettinger,29,G,L,6-6,225
+DET,Detroit Red Wings,Andrew,Copp,18,C,L,6-1,200
+DET,Detroit Red Wings,Kirby,Dach,17,C,R,6-4,221
+DET,Detroit Red Wings,Nate,Danielson,29,C,R,6-2,196
+DET,Detroit Red Wings,Emmitt,Finnie,58,C,L,6-2,196
+DET,Detroit Red Wings,Marco,Kasper,92,C,L,6-1,203
+DET,Detroit Red Wings,Michael,Rasmussen,27,C,L,6-6,220
+DET,Detroit Red Wings,Viktor,Arvidsson,33,LW,R,5-10,181
+DET,Detroit Red Wings,Michael,Brandsegg-Nygard,28,RW,R,6-1,205
+DET,Detroit Red Wings,J.T.,Compher,37,LW,R,6-0,192
+DET,Detroit Red Wings,Alex,DeBrincat,93,RW,R,5-8,177
+DET,Detroit Red Wings,Keegan,Kolesar,55,RW,R,6-2,218
+DET,Detroit Red Wings,Carter,Mazur,34,LW,R,6-1,200
+DET,Detroit Red Wings,Lucas,Raymond,23,LW,R,5-11,188
+DET,Detroit Red Wings,Jacob,Bryson,,D,L,5-9,177
+DET,Detroit Red Wings,Ben,Chiarot,8,D,L,6-3,224
+DET,Detroit Red Wings,Simon,Edvinsson,77,D,L,6-6,209
+DET,Detroit Red Wings,Justin,Faulk,72,D,R,6-0,209
+DET,Detroit Red Wings,Albert,Johansson,20,D,L,6-0,200
+DET,Detroit Red Wings,Anton,Johansson,42,D,R,6-4,203
+DET,Detroit Red Wings,Moritz,Seider,53,D,R,6-4,211
+DET,Detroit Red Wings,William,Wallinder,54,D,L,6-5,210
+DET,Detroit Red Wings,John,Gibson,36,G,L,6-3,209
+DET,Detroit Red Wings,Michal,Postava,35,G,,6-1,200
+DET,Detroit Red Wings,Daniil,Tarasov,80,G,L,6-5,204
+EDM,Edmonton Oilers,Colton,Dach,34,C,L,6-3,218
+EDM,Edmonton Oilers,Jason,Dickinson,16,C,L,6-2,204
+EDM,Edmonton Oilers,Leon,Draisaitl,29,C,L,6-3,215
+EDM,Edmonton Oilers,Trent,Frederic,10,C,L,6-3,218
+EDM,Edmonton Oilers,Connor,McDavid,97,C,L,6-2,190
+EDM,Edmonton Oilers,Ryan,Nugent-Hopkins,93,C,L,6-0,190
+EDM,Edmonton Oilers,Matthew,Savoie,22,C,R,5-9,180
+EDM,Edmonton Oilers,Justin,Brazeau,16,RW,R,6-7,236
+EDM,Edmonton Oilers,Alex,Formenton,26,LW,L,6-3,193
+EDM,Edmonton Oilers,Max,Jones,46,LW,L,6-3,225
+EDM,Edmonton Oilers,Mathieu,Joseph,21,RW,R,6-1,188
+EDM,Edmonton Oilers,Kasperi,Kapanen,42,RW,R,6-1,197
+EDM,Edmonton Oilers,Owen,Michaels,43,RW,,6-1,184
+EDM,Edmonton Oilers,Vasily,Podkolzin,92,RW,L,6-1,212
+EDM,Edmonton Oilers,Evan,Bouchard,2,D,R,6-2,196
+EDM,Edmonton Oilers,Mattias,Ekholm,14,D,L,6-4,211
+EDM,Edmonton Oilers,Ty,Emberson,49,D,R,6-1,202
+EDM,Edmonton Oilers,Shakir,Mukhamadullin,85,D,L,6-5,205
+EDM,Edmonton Oilers,Connor,Murphy,5,D,R,6-4,210
+EDM,Edmonton Oilers,Ryan,Shea,6,D,L,6-1,195
+EDM,Edmonton Oilers,Jake,Walman,96,D,L,6-1,210
+EDM,Edmonton Oilers,Tristan,Jarry,35,G,L,6-1,201
+EDM,Edmonton Oilers,Devon,Levi,27,G,L,6-0,187
+EDM,Edmonton Oilers,Matt,Tomkins,90,G,R,6-3,194
+FLA,Florida Panthers,Aleksander,Barkov,16,C,L,6-3,214
+FLA,Florida Panthers,Sam,Bennett,9,C,L,6-1,193
+FLA,Florida Panthers,Lars,Eller,20,C,L,6-2,207
+FLA,Florida Panthers,Anton,Lundell,15,C,L,6-1,196
+FLA,Florida Panthers,Eetu,Luostarinen,27,C,L,6-3,191
+FLA,Florida Panthers,Sam,Reinhart,13,C,R,6-1,196
+FLA,Florida Panthers,Carter,Verhaeghe,23,C,L,6-2,183
+FLA,Florida Panthers,Garnet,Hathaway,21,RW,R,6-2,212
+FLA,Florida Panthers,Bokondji,Imama,14,LW,L,6-1,223
+FLA,Florida Panthers,Brad,Marchand,63,LW,L,5-9,180
+FLA,Florida Panthers,Brady,Tkachuk,8,LW,L,6-4,226
+FLA,Florida Panthers,Matthew,Tkachuk,19,LW,L,6-2,202
+FLA,Florida Panthers,Sandis,Vilmanis,95,LW,L,6-1,192
+FLA,Florida Panthers,Uvis,Balinskis,26,D,L,6-0,196
+FLA,Florida Panthers,Aaron,Ekblad,5,D,R,6-4,220
+FLA,Florida Panthers,Gustav,Forsling,42,D,L,6-1,199
+FLA,Florida Panthers,Radko,Gudas,6,D,R,6-0,208
+FLA,Florida Panthers,Seth,Jones,3,D,R,6-4,213
+FLA,Florida Panthers,Dmitry,Kulikov,7,D,L,6-1,212
+FLA,Florida Panthers,Niko,Mikkola,77,D,L,6-6,204
+FLA,Florida Panthers,Jacob,Markstrom,25,G,L,6-6,207
+FLA,Florida Panthers,Akira,Schmid,40,G,L,6-5,190
+LAK,Los Angeles Kings,Samuel,Helenius,79,C,L,6-6,225
+LAK,Los Angeles Kings,Scott,Laughton,21,C,L,6-1,190
+LAK,Los Angeles Kings,Alex,Turcotte,15,C,L,5-11,195
+LAK,Los Angeles Kings,Joel,Armia,40,RW,R,6-3,215
+LAK,Los Angeles Kings,Quinton,Byfield,55,RW,L,6-5,230
+LAK,Los Angeles Kings,Kevin,Fiala,22,LW,L,6-0,205
+LAK,Los Angeles Kings,Erik,Haula,56,LW,L,5-11,191
+LAK,Los Angeles Kings,Adrian,Kempe,9,RW,L,6-2,205
+LAK,Los Angeles Kings,Alex,Laferriere,14,RW,R,6-1,205
+LAK,Los Angeles Kings,Andre,Lee,47,LW,,6-4,210
+LAK,Los Angeles Kings,Trevor,Moore,12,LW,L,5-11,195
+LAK,Los Angeles Kings,Artemi,Panarin,10,LW,R,6-0,176
+LAK,Los Angeles Kings,Corey,Perry,90,RW,R,6-3,210
+LAK,Los Angeles Kings,Mats,Zuccarello,36,RW,L,5-8,181
+LAK,Los Angeles Kings,Mikey,Anderson,44,D,L,6-0,195
+LAK,Los Angeles Kings,Cody,Ceci,5,D,R,6-3,210
+LAK,Los Angeles Kings,Brandt,Clarke,92,D,R,6-2,200
+LAK,Los Angeles Kings,Drew,Doughty,8,D,R,6-1,210
+LAK,Los Angeles Kings,Brian,Dumoulin,2,D,L,6-4,215
+LAK,Los Angeles Kings,Joel,Edmundson,6,D,L,6-5,220
+LAK,Los Angeles Kings,Erik,Gustafsson,64,D,L,6-0,190
+LAK,Los Angeles Kings,Anton,Forsberg,31,G,L,6-3,200
+LAK,Los Angeles Kings,Darcy,Kuemper,35,G,L,6-5,215
+MIN,Minnesota Wild,Joel,Eriksson Ek,14,C,L,6-3,207
+MIN,Minnesota Wild,Dylan,Gambrell,23,C,R,6-0,191
+MIN,Minnesota Wild,Michael,McCarron,47,C,R,6-6,232
+MIN,Minnesota Wild,Nico,Sturm,78,C,L,6-3,209
+MIN,Minnesota Wild,Matt,Boldy,12,LW,L,6-2,201
+MIN,Minnesota Wild,Bobby,Brink,10,RW,R,5-8,169
+MIN,Minnesota Wild,Blake,Coleman,20,LW,L,5-11,199
+MIN,Minnesota Wild,Marcus,Foligno,17,LW,L,6-3,226
+MIN,Minnesota Wild,Nick,Foligno,71,LW,L,6-0,210
+MIN,Minnesota Wild,Ryan,Hartman,38,RW,R,6-0,197
+MIN,Minnesota Wild,Maxim,Shabanov,49,RW,L,5-9,167
+MIN,Minnesota Wild,Danila,Yurov,22,RW,L,6-1,178
+MIN,Minnesota Wild,Zach,Bogosian,24,D,R,6-3,231
+MIN,Minnesota Wild,Jonas,Brodin,25,D,L,6-2,196
+MIN,Minnesota Wild,Brock,Faber,7,D,R,6-1,200
+MIN,Minnesota Wild,Quinn,Hughes,43,D,L,5-10,180
+MIN,Minnesota Wild,Matt,Kiersted,26,D,L,6-0,182
+MIN,Minnesota Wild,Olli,Maatta,3,D,L,6-2,207
+MIN,Minnesota Wild,David,Spacek,82,D,R,6-0,174
+MIN,Minnesota Wild,Jared,Spurgeon,46,D,R,5-9,166
+MIN,Minnesota Wild,Filip,Gustavsson,32,G,L,6-2,184
+MIN,Minnesota Wild,Jesper,Wallstedt,30,G,L,6-3,214
+MTL,Montreal Canadiens,Owen,Beck,62,C,R,6-0,199
+MTL,Montreal Canadiens,Phillip,Danault,24,C,L,6-1,200
+MTL,Montreal Canadiens,Jake,Evans,71,C,R,6-0,190
+MTL,Montreal Canadiens,Oliver,Kapanen,91,C,R,6-2,194
+MTL,Montreal Canadiens,Dylan,Larkin,89,C,L,6-1,199
+MTL,Montreal Canadiens,Alex,Newhook,15,C,L,5-11,200
+MTL,Montreal Canadiens,Nick,Suzuki,14,C,R,5-11,207
+MTL,Montreal Canadiens,Josh,Anderson,17,RW,R,6-3,226
+MTL,Montreal Canadiens,Zack,Bolduc,76,RW,L,6-0,187
+MTL,Montreal Canadiens,Cole,Caufield,13,RW,R,5-8,175
+MTL,Montreal Canadiens,Ivan,Demidov,93,RW,L,6-1,192
+MTL,Montreal Canadiens,Juraj,Slafkovsky,20,LW,L,6-3,225
+MTL,Montreal Canadiens,Alexandre,Texier,85,LW,L,6-1,196
+MTL,Montreal Canadiens,Florian,Xhekaj,63,LW,L,6-3,195
+MTL,Montreal Canadiens,Alexandre,Carrier,45,D,R,5-11,174
+MTL,Montreal Canadiens,Noah,Dobson,53,D,R,6-4,200
+MTL,Montreal Canadiens,Adam,Engstrom,42,D,L,6-2,193
+MTL,Montreal Canadiens,Lane,Hutson,48,D,L,5-9,162
+MTL,Montreal Canadiens,Mike,Matheson,8,D,L,6-2,196
+MTL,Montreal Canadiens,David,Reinbacher,64,D,R,6-2,194
+MTL,Montreal Canadiens,Arber,Xhekaj,72,D,L,6-4,240
+MTL,Montreal Canadiens,Jakub,Dobes,75,G,L,6-4,215
+MTL,Montreal Canadiens,Jacob,Fowler,32,G,R,6-1,223
+NSH,Nashville Predators,Mavrik,Bourque,22,C,R,5-11,187
+NSH,Nashville Predators,Ross,Colton,79,C,L,6-0,194
+NSH,Nashville Predators,Jack,Drury,18,C,L,5-11,186
+NSH,Nashville Predators,Adam,Edstrom,84,C,L,6-7,232
+NSH,Nashville Predators,Alexander,Kerfoot,14,C,L,5-11,185
+NSH,Nashville Predators,Jonathan,Marchessault,81,C,R,5-9,185
+NSH,Nashville Predators,Ryan,O'Reilly,90,C,L,6-1,207
+NSH,Nashville Predators,Vitali,Pinchuk,51,C,L,6-3,203
+NSH,Nashville Predators,Steven,Stamkos,91,C,R,6-1,193
+NSH,Nashville Predators,Shane,Wright,15,C,R,6-1,192
+NSH,Nashville Predators,Filip,Forsberg,9,LW,R,6-1,205
+NSH,Nashville Predators,Nils,Hoglander,21,LW,L,5-9,185
+NSH,Nashville Predators,Nino,Niederreiter,28,RW,L,6-2,218
+NSH,Nashville Predators,Reid,Schaefer,49,LW,L,6-5,226
+NSH,Nashville Predators,Nicolas,Hague,41,D,L,6-6,245
+NSH,Nashville Predators,Daemon,Hunt,52,D,L,6-1,193
+NSH,Nashville Predators,Roman,Josi,59,D,L,6-1,201
+NSH,Nashville Predators,Nicklaus,Perbix,48,D,R,6-4,206
+NSH,Nashville Predators,Brady,Skjei,76,D,L,6-3,210
+NSH,Nashville Predators,Jayden,Struble,3,D,L,6-0,207
+NSH,Nashville Predators,Adam,Wilsby,2,D,L,6-1,188
+NSH,Nashville Predators,Justus,Annunen,29,G,L,6-4,210
+NSH,Nashville Predators,Juuse,Saros,74,G,L,5-11,180
+NJD,New Jersey Devils,Jesper,Boqvist,70,C,L,6-1,191
+NJD,New Jersey Devils,Nico,Hischier,13,C,L,6-1,200
+NJD,New Jersey Devils,Jack,Hughes,86,C,L,5-11,175
+NJD,New Jersey Devils,Amadeus,Lombardi,93,C,L,5-11,180
+NJD,New Jersey Devils,Evan,Rodrigues,17,C,R,5-11,182
+NJD,New Jersey Devils,Jesper,Bratt,63,LW,L,5-10,175
+NJD,New Jersey Devils,Connor,Brown,16,RW,R,6-0,184
+NJD,New Jersey Devils,Luke,Evangelista,77,RW,R,6-0,183
+NJD,New Jersey Devils,Arseny,Gritsyuk,81,RW,L,6-0,195
+NJD,New Jersey Devils,Lenni,Hameenaho,29,RW,R,6-1,195
+NJD,New Jersey Devils,Anthony,Mantha,39,RW,L,6-5,240
+NJD,New Jersey Devils,Timo,Meier,28,RW,L,6-1,220
+NJD,New Jersey Devils,Stefan,Noesen,11,RW,R,6-1,205
+NJD,New Jersey Devils,Declan,Chisholm,47,D,L,6-1,205
+NJD,New Jersey Devils,Brenden,Dillon,5,D,L,6-4,225
+NJD,New Jersey Devils,Dougie,Hamilton,7,D,R,6-6,230
+NJD,New Jersey Devils,Luke,Hughes,43,D,L,6-2,198
+NJD,New Jersey Devils,Jonas,Siegenthaler,71,D,L,6-2,218
+NJD,New Jersey Devils,Anton,Silaev,52,D,L,6-7,211
+NJD,New Jersey Devils,Topias,Vilen,38,D,,6-1,194
+NJD,New Jersey Devils,Jake,Allen,34,G,L,6-2,197
+NJD,New Jersey Devils,Connor,Hellebuyck,37,G,L,6-4,207
+NYI,New York Islanders,Mathew,Barzal,13,C,R,6-1,190
+NYI,New York Islanders,Casey,Cizikas,53,C,L,5-11,190
+NYI,New York Islanders,Bo,Horvat,14,C,L,6-1,220
+NYI,New York Islanders,Jean-Gabriel,Pageau,44,C,R,5-11,181
+NYI,New York Islanders,Brayden,Schenn,10,C,L,6-1,202
+NYI,New York Islanders,Mitchell,Chaffee,26,RW,R,6-0,197
+NYI,New York Islanders,Victor,Eklund,38,RW,R,5-11,175
+NYI,New York Islanders,Pierre,Engvall,18,LW,L,6-6,213
+NYI,New York Islanders,Quinn,Finley,12,LW,,6-1,189
+NYI,New York Islanders,Emil,Heineman,51,LW,L,6-2,205
+NYI,New York Islanders,Simon,Holmstrom,92,RW,L,6-2,219
+NYI,New York Islanders,Matias,Maccelli,63,LW,L,6-0,184
+NYI,New York Islanders,Ondrej,Palat,81,LW,L,6-0,194
+NYI,New York Islanders,Tony,DeAngelo,77,D,R,5-11,189
+NYI,New York Islanders,Ben,Hutton,71,D,L,6-3,209
+NYI,New York Islanders,Matt,Kessel,4,D,R,6-3,215
+NYI,New York Islanders,Scott,Mayfield,24,D,R,6-5,215
+NYI,New York Islanders,Adam,Pelech,3,D,L,6-3,211
+NYI,New York Islanders,Ryan,Pulock,6,D,R,6-2,221
+NYI,New York Islanders,Matthew,Schaefer,48,D,L,6-3,193
+NYI,New York Islanders,Logan,Stanley,8,D,L,6-7,231
+NYI,New York Islanders,Ilya,Sorokin,30,G,L,6-2,195
+NYI,New York Islanders,Semyon,Varlamov,40,G,L,6-1,203
+NYR,New York Rangers,Cole,Beaudoin,24,C,,6-2,209
+NYR,New York Rangers,Glenn,Gawdin,15,C,R,6-1,191
+NYR,New York Rangers,Noah,Laba,42,C,R,6-3,218
+NYR,New York Rangers,Ryan,McLeod,71,C,L,6-3,198
+NYR,New York Rangers,J.T.,Miller,10,C,L,6-1,219
+NYR,New York Rangers,Matt,Rempe,73,C,R,6-9,268
+NYR,New York Rangers,Max,Sasson,63,C,L,6-1,181
+NYR,New York Rangers,Mika,Zibanejad,93,C,R,6-2,207
+NYR,New York Rangers,Anton,Blidh,25,LW,L,6-1,197
+NYR,New York Rangers,Jaroslav,Chmelar,49,RW,R,6-5,238
+NYR,New York Rangers,Will,Cuylle,50,LW,L,6-3,216
+NYR,New York Rangers,Tye,Kartye,24,LW,L,6-0,197
+NYR,New York Rangers,Alexis,Lafreniere,13,LW,L,6-1,193
+NYR,New York Rangers,Taylor,Raddysh,14,RW,R,6-3,200
+NYR,New York Rangers,Vladimir,Tarasenko,91,RW,L,6-1,219
+NYR,New York Rangers,Marc,Del Gaizo,27,D,L,5-11,188
+NYR,New York Rangers,Sean,Durzi,5,D,R,6-0,199
+NYR,New York Rangers,Adam,Fox,23,D,R,5-11,184
+NYR,New York Rangers,Vladislav,Gavrikov,44,D,L,6-3,222
+NYR,New York Rangers,Scott,Morrow,60,D,R,6-2,211
+NYR,New York Rangers,Marcus,Pettersson,26,D,L,6-4,179
+NYR,New York Rangers,Matthew,Robertson,29,D,L,6-4,218
+NYR,New York Rangers,Dylan,Garand,33,G,L,6-1,182
+NYR,New York Rangers,Joonas,Korpisalo,70,G,L,6-3,205
+OTT,Ottawa Senators,Nick,Cousins,21,C,L,5-11,191
+OTT,Ottawa Senators,Dylan,Cozens,24,C,R,6-3,205
+OTT,Ottawa Senators,Ridly,Greig,71,C,L,6-0,184
+OTT,Ottawa Senators,Stephen,Halliday,34,C,L,6-4,214
+OTT,Ottawa Senators,Shane,Pinto,12,C,R,6-3,206
+OTT,Ottawa Senators,Tim,Stutzle,18,C,L,6-0,187
+OTT,Ottawa Senators,Michael,Amadio,22,RW,R,6-1,206
+OTT,Ottawa Senators,Drake,Batherson,19,RW,R,6-3,209
+OTT,Ottawa Senators,Andre,Burakovsky,95,LW,L,6-3,203
+OTT,Ottawa Senators,Claude,Giroux,28,RW,R,5-11,186
+OTT,Ottawa Senators,Hayden,Hodgson,42,RW,R,6-2,221
+OTT,Ottawa Senators,Philip,Tomasino,62,RW,R,6-0,190
+OTT,Ottawa Senators,Fabian,Zetterlund,20,LW,R,5-11,208
+OTT,Ottawa Senators,Thomas,Chabot,72,D,L,6-2,203
+OTT,Ottawa Senators,Jorian,Donovan,56,D,,6-1,200
+OTT,Ottawa Senators,Tyler,Kleven,43,D,L,6-5,225
+OTT,Ottawa Senators,Nikolas,Matinpalo,33,D,R,6-3,213
+OTT,Ottawa Senators,Jake,Sanderson,85,D,L,6-2,202
+OTT,Ottawa Senators,Jordan,Spence,10,D,R,5-11,188
+OTT,Ottawa Senators,Carter,Yakemchuk,26,D,R,6-3,219
+OTT,Ottawa Senators,Artem,Zub,2,D,R,6-3,200
+OTT,Ottawa Senators,Samuel,Ersson,30,G,L,6-3,194
+OTT,Ottawa Senators,Jackson,Parsons,32,G,L,6-2,214
+OTT,Ottawa Senators,Linus,Ullmark,35,G,L,6-4,223
+PHI,Philadelphia Flyers,Noel,Acciari,52,C,R,5-11,204
+PHI,Philadelphia Flyers,Denver,Barkey,86,C,L,5-10,171
+PHI,Philadelphia Flyers,Sean,Couturier,14,C,L,6-4,210
+PHI,Philadelphia Flyers,Christian,Dvorak,22,C,L,6-1,190
+PHI,Philadelphia Flyers,Trevor,Zegras,46,C,L,6-0,185
+PHI,Philadelphia Flyers,Michael,Bunting,58,LW,L,6-0,186
+PHI,Philadelphia Flyers,Noah,Cates,27,LW,L,6-2,194
+PHI,Philadelphia Flyers,Tyson,Foerster,71,RW,R,6-2,215
+PHI,Philadelphia Flyers,Cole,Knuble,54,RW,R,5-10,184
+PHI,Philadelphia Flyers,Travis,Konecny,11,RW,R,5-10,192
+PHI,Philadelphia Flyers,Porter,Martone,94,RW,R,6-3,214
+PHI,Philadelphia Flyers,Matvei,Michkov,39,RW,L,5-10,172
+PHI,Philadelphia Flyers,Owen,Tippett,74,RW,R,6-1,210
+PHI,Philadelphia Flyers,Simon,Benoit,44,D,L,6-4,210
+PHI,Philadelphia Flyers,Oliver,Bonk,59,D,R,6-2,180
+PHI,Philadelphia Flyers,Jamie,Drysdale,9,D,R,5-11,185
+PHI,Philadelphia Flyers,David,Jiricek,5,D,R,6-4,204
+PHI,Philadelphia Flyers,Rasmus,Ristolainen,55,D,R,6-4,208
+PHI,Philadelphia Flyers,Travis,Sanheim,6,D,L,6-4,222
+PHI,Philadelphia Flyers,Nick,Seeler,24,D,L,6-3,197
+PHI,Philadelphia Flyers,Cam,York,8,D,L,6-0,194
+PHI,Philadelphia Flyers,Aleksei,Kolosov,35,G,L,6-1,185
+PHI,Philadelphia Flyers,Joseph,Woll,53,G,L,6-3,212
+PIT,Pittsburgh Penguins,Atley,Calvert,84,C,,6-1,203
+PIT,Pittsburgh Penguins,Sidney,Crosby,87,C,L,5-11,206
+PIT,Pittsburgh Penguins,Connor,Dewar,19,C,L,5-10,187
+PIT,Pittsburgh Penguins,Benjamin,Kindel,81,C,R,5-11,183
+PIT,Pittsburgh Penguins,Hendrix,Lapierre,22,C,L,6-0,191
+PIT,Pittsburgh Penguins,Blake,Lizotte,46,C,L,5-9,176
+PIT,Pittsburgh Penguins,Evgeni,Malkin,71,C,L,6-5,211
+PIT,Pittsburgh Penguins,Tommy,Novak,18,C,L,6-1,188
+PIT,Pittsburgh Penguins,Ville,Koivunen,41,RW,L,6-0,186
+PIT,Pittsburgh Penguins,Rutger,McGroarty,2,RW,L,6-2,212
+PIT,Pittsburgh Penguins,Rickard,Rakell,67,RW,R,6-1,190
+PIT,Pittsburgh Penguins,Nicholas,Robertson,14,LW,L,5-9,180
+PIT,Pittsburgh Penguins,Bryan,Rust,17,RW,R,5-11,206
+PIT,Pittsburgh Penguins,Declan,Carlile,72,D,L,6-3,192
+PIT,Pittsburgh Penguins,Samuel,Girard,49,D,L,5-10,184
+PIT,Pittsburgh Penguins,Erik,Karlsson,65,D,R,6-0,185
+PIT,Pittsburgh Penguins,Kaedan,Korczak,6,D,R,6-3,206
+PIT,Pittsburgh Penguins,Kris,Letang,58,D,R,6-0,199
+PIT,Pittsburgh Penguins,Ilya,Solovyov,7,D,L,6-3,229
+PIT,Pittsburgh Penguins,Spencer,Stastney,24,D,L,5-11,196
+PIT,Pittsburgh Penguins,Sergei,Murashov,1,G,R,6-2,186
+PIT,Pittsburgh Penguins,Arturs,Silovs,37,G,L,6-4,219
+SJS,San Jose Sharks,Macklin,Celebrini,71,C,L,6-0,190
+SJS,San Jose Sharks,Ty,Dellandrea,10,C,R,6-2,190
+SJS,San Jose Sharks,Barclay,Goodrow,23,C,L,6-2,210
+SJS,San Jose Sharks,Cameron,Lund,46,C,R,6-2,195
+SJS,San Jose Sharks,Michael,Misa,77,C,L,6-1,185
+SJS,San Jose Sharks,Zack,Ostapchuk,63,C,L,6-4,215
+SJS,San Jose Sharks,Will,Smith,2,C,R,6-0,180
+SJS,San Jose Sharks,Tyler,Toffoli,73,C,R,6-0,205
+SJS,San Jose Sharks,Alex,Wennberg,21,C,L,6-2,190
+SJS,San Jose Sharks,Adam,Gaudette,81,RW,R,6-1,190
+SJS,San Jose Sharks,Collin,Graf,51,RW,R,6-1,190
+SJS,San Jose Sharks,Mason,Marchment,27,LW,L,6-5,215
+SJS,San Jose Sharks,Kiefer,Sherwood,44,LW,R,6-0,195
+SJS,San Jose Sharks,Ivar,Stenberg,41,LW,,5-11,185
+SJS,San Jose Sharks,Nolan,Allan,5,D,L,6-2,195
+SJS,San Jose Sharks,Luca,Cagnoni,42,D,,5-9,180
+SJS,San Jose Sharks,Sam,Dickinson,6,D,L,6-3,200
+SJS,San Jose Sharks,Michael,Kesselring,7,D,R,6-5,215
+SJS,San Jose Sharks,Darnell,Nurse,25,D,L,6-4,215
+SJS,San Jose Sharks,Dmitry,Orlov,9,D,L,5-11,215
+SJS,San Jose Sharks,Jacob,Trouba,65,D,R,6-3,215
+SJS,San Jose Sharks,Yaroslav,Askarov,30,G,R,6-3,180
+SJS,San Jose Sharks,Alex,Nedeljkovic,33,G,L,6-0,205
+SEA,Seattle Kraken,Matty,Beniers,10,C,L,6-2,181
+SEA,Seattle Kraken,Curtis,Douglas,42,C,L,6-9,242
+SEA,Seattle Kraken,Oscar,Fisker Molgaard,78,C,,6-0,182
+SEA,Seattle Kraken,Frederick,Gaudreau,89,C,R,6-0,184
+SEA,Seattle Kraken,Bobby,McMann,74,C,L,6-2,217
+SEA,Seattle Kraken,Ben,Meyers,59,C,R,5-11,194
+SEA,Seattle Kraken,Chandler,Stephenson,9,C,L,6-0,201
+SEA,Seattle Kraken,Ryan,Winterton,26,C,R,6-2,175
+SEA,Seattle Kraken,Jordan,Eberle,7,RW,R,5-11,180
+SEA,Seattle Kraken,Jagger,Firkus,57,RW,,5-11,161
+SEA,Seattle Kraken,Kaapo,Kakko,84,RW,L,6-1,215
+SEA,Seattle Kraken,Jacob,Melanson,63,RW,R,6-0,207
+SEA,Seattle Kraken,Jani,Nyman,38,RW,L,6-2,212
+SEA,Seattle Kraken,Matthew,Wood,71,RW,R,6-4,202
+SEA,Seattle Kraken,Vince,Dunn,29,D,L,6-0,200
+SEA,Seattle Kraken,Ryker,Evans,41,D,L,6-0,195
+SEA,Seattle Kraken,Cale,Fleury,8,D,R,6-1,204
+SEA,Seattle Kraken,Adam,Larsson,6,D,R,6-3,207
+SEA,Seattle Kraken,Ryan,Lindgren,55,D,L,6-0,194
+SEA,Seattle Kraken,Josh,Mahura,28,D,L,6-0,193
+SEA,Seattle Kraken,Brandon,Montour,62,D,R,6-0,199
+SEA,Seattle Kraken,Joey,Daccord,35,G,L,6-2,201
+SEA,Seattle Kraken,Philipp,Grubauer,31,G,L,6-1,188
+STL,St. Louis Blues,Aleksanteri,Kaskimaki,41,C,L,6-0,195
+STL,St. Louis Blues,Mason,McTavish,83,C,L,6-1,219
+STL,St. Louis Blues,Otto,Stenberg,28,C,,5-11,188
+STL,St. Louis Blues,Pius,Suter,22,C,L,5-11,178
+STL,St. Louis Blues,Robert,Thomas,18,C,R,6-0,213
+STL,St. Louis Blues,Jonatan,Berggren,29,RW,L,5-11,198
+STL,St. Louis Blues,Pavel,Buchnevich,89,LW,L,6-2,202
+STL,St. Louis Blues,Dylan,Holloway,81,LW,L,6-1,207
+STL,St. Louis Blues,Ross,Johnston,49,LW,L,6-5,235
+STL,St. Louis Blues,Connor,McMichael,77,LW,L,6-0,180
+STL,St. Louis Blues,Jake,Neighbours,63,LW,L,6-0,201
+STL,St. Louis Blues,Jimmy,Snuggerud,21,RW,R,6-2,193
+STL,St. Louis Blues,Alexei,Toropchenko,13,RW,L,6-6,227
+STL,St. Louis Blues,Justin,Barron,72,D,R,6-2,198
+STL,St. Louis Blues,Philip,Broberg,6,D,L,6-3,210
+STL,St. Louis Blues,Brandon,Carlo,25,D,R,6-5,214
+STL,St. Louis Blues,Cam,Fowler,17,D,L,6-2,205
+STL,St. Louis Blues,Logan,Mailloux,23,D,R,6-3,212
+STL,St. Louis Blues,Colton,Parayko,55,D,R,6-6,228
+STL,St. Louis Blues,Calle,Rosen,43,D,L,6-1,186
+STL,St. Louis Blues,Jordan,Binnington,50,G,L,6-2,172
+STL,St. Louis Blues,Joel,Hofer,30,G,L,6-5,197
+TBL,Tampa Bay Lightning,Anthony,Cirelli,71,C,L,6-1,190
+TBL,Tampa Bay Lightning,Zemgus,Girgensons,28,C,L,6-3,200
+TBL,Tampa Bay Lightning,Gage,Goncalves,93,C,L,6-2,193
+TBL,Tampa Bay Lightning,Yanni,Gourde,37,C,L,5-10,175
+TBL,Tampa Bay Lightning,Jake,Guentzel,59,C,L,5-11,176
+TBL,Tampa Bay Lightning,Lucas,Mercuri,11,C,,6-3,227
+TBL,Tampa Bay Lightning,Brayden,Point,21,C,R,5-11,174
+TBL,Tampa Bay Lightning,Nikita,Kucherov,86,RW,L,5-11,172
+TBL,Tampa Bay Lightning,Ilya,Mikheyev,95,RW,L,6-2,200
+TBL,Tampa Bay Lightning,Sam,O'Reilly,23,RW,,6-1,178
+TBL,Tampa Bay Lightning,Scott,Sabourin,49,RW,R,6-3,210
+TBL,Tampa Bay Lightning,Jeffrey,Viel,25,LW,L,6-0,218
+TBL,Tampa Bay Lightning,John,Carlson,74,D,R,6-3,225
+TBL,Tampa Bay Lightning,Erik,Cernak,81,D,R,6-4,232
+TBL,Tampa Bay Lightning,Maxwell,Crozier,24,D,R,6-3,207
+TBL,Tampa Bay Lightning,Charle-Edouard,D'Astous,51,D,L,6-2,213
+TBL,Tampa Bay Lightning,Victor,Hedman,77,D,L,6-7,229
+TBL,Tampa Bay Lightning,Ryan,McDonagh,27,D,L,6-0,218
+TBL,Tampa Bay Lightning,Janis,Moser,90,D,L,6-2,182
+TBL,Tampa Bay Lightning,Dennis,Hildeby,35,G,L,6-6,227
+TBL,Tampa Bay Lightning,Andrei,Vasilevskiy,88,G,L,6-4,220
+TOR,Toronto Maple Leafs,Teddy,Blueger,73,C,L,6-0,185
+TOR,Toronto Maple Leafs,Dakota,Joshua,81,C,L,6-3,206
+TOR,Toronto Maple Leafs,Auston,Matthews,34,C,L,6-3,214
+TOR,Toronto Maple Leafs,Jack,Roslovic,96,C,R,6-1,195
+TOR,Toronto Maple Leafs,Colton,Sissons,15,C,R,6-1,207
+TOR,Toronto Maple Leafs,John,Tavares,91,C,L,6-1,211
+TOR,Toronto Maple Leafs,Easton,Cowan,53,RW,,6-0,189
+TOR,Toronto Maple Leafs,Brandon,Duhaime,24,LW,L,6-2,213
+TOR,Toronto Maple Leafs,Zack,MacEwen,19,RW,R,6-4,226
+TOR,Toronto Maple Leafs,Kirill,Marchenko,86,RW,R,6-3,201
+TOR,Toronto Maple Leafs,Gavin,McKenna,92,LW,L,5-11,164
+TOR,Toronto Maple Leafs,William,Nylander,88,RW,R,6-0,200
+TOR,Toronto Maple Leafs,Nick,Paul,20,LW,L,6-3,225
+TOR,Toronto Maple Leafs,Nick,Blankenburg,3,D,R,5-9,179
+TOR,Toronto Maple Leafs,Ben,Danford,38,D,,6-2,200
+TOR,Toronto Maple Leafs,Oliver,Ekman-Larsson,95,D,L,6-2,191
+TOR,Toronto Maple Leafs,Jake,McCabe,22,D,L,6-1,205
+TOR,Toronto Maple Leafs,Dakota,Mermis,36,D,L,6-0,197
+TOR,Toronto Maple Leafs,Darren,Raddysh,43,D,R,6-1,204
+TOR,Toronto Maple Leafs,Morgan,Rielly,44,D,L,6-1,224
+TOR,Toronto Maple Leafs,Troy,Stecher,28,D,R,5-11,184
+TOR,Toronto Maple Leafs,Sergei,Bobrovsky,72,G,L,6-2,187
+TOR,Toronto Maple Leafs,Anthony,Stolarz,41,G,L,6-6,248
+UTA,Utah Mammoth,Logan,Cooley,92,C,L,6-0,191
+UTA,Utah Mammoth,Barrett,Hayton,27,C,L,6-1,200
+UTA,Utah Mammoth,Jack,McBain,22,C,L,6-4,219
+UTA,Utah Mammoth,Liam,O'Brien,38,C,L,6-1,215
+UTA,Utah Mammoth,Nick,Schmaltz,8,C,R,6-0,184
+UTA,Utah Mammoth,Kevin,Stenlund,82,C,R,6-3,213
+UTA,Utah Mammoth,Vincent,Trocheck,16,C,R,5-11,187
+UTA,Utah Mammoth,Yegor,Borikov,65,RW,,6-1,187
+UTA,Utah Mammoth,Lawson,Crouse,67,LW,L,6-4,214
+UTA,Utah Mammoth,Dylan,Guenther,11,RW,R,6-1,191
+UTA,Utah Mammoth,Clayton,Keller,9,RW,L,5-10,175
+UTA,Utah Mammoth,Anders,Lee,72,LW,L,6-3,234
+UTA,Utah Mammoth,Kailer,Yamamoto,56,RW,R,5-9,178
+UTA,Utah Mammoth,Nick,DeSimone,57,D,R,6-2,194
+UTA,Utah Mammoth,John,Marino,6,D,R,6-1,200
+UTA,Utah Mammoth,Andrew,Peeke,20,D,R,6-3,214
+UTA,Utah Mammoth,Nate,Schmidt,88,D,L,6-0,197
+UTA,Utah Mammoth,Dmitriy,Simashev,26,D,L,6-4,198
+UTA,Utah Mammoth,MacKenzie,Weegar,52,D,R,6-0,206
+UTA,Utah Mammoth,Sebastian,Cossa,33,G,L,6-6,221
+UTA,Utah Mammoth,Karel,Vejmelka,70,G,R,6-4,221
+VAN,Vancouver Canucks,Linus,Karlsson,94,C,R,6-1,178
+VAN,Vancouver Canucks,Ty,Mueller,39,C,L,5-11,185
+VAN,Vancouver Canucks,Elias,Pettersson,40,C,L,6-2,176
+VAN,Vancouver Canucks,Jacob,Quillan,62,C,,6-1,204
+VAN,Vancouver Canucks,Marco,Rossi,23,C,L,5-9,182
+VAN,Vancouver Canucks,Chase,Wouters,21,C,R,6-0,182
+VAN,Vancouver Canucks,Arsh,Bains,13,LW,,6-0,184
+VAN,Vancouver Canucks,Brock,Boeser,6,RW,R,6-1,208
+VAN,Vancouver Canucks,Paul,Cotter,47,LW,L,6-2,213
+VAN,Vancouver Canucks,Brendan,Gallagher,7,RW,R,5-9,185
+VAN,Vancouver Canucks,Jonathan,Lekkerimaki,88,RW,R,5-11,172
+VAN,Vancouver Canucks,Drew,O'Connor,18,LW,L,6-4,209
+VAN,Vancouver Canucks,Liam,Ohgren,92,LW,L,6-0,187
+VAN,Vancouver Canucks,Cole,Reinhardt,29,LW,L,6-1,207
+VAN,Vancouver Canucks,Cam,Crotty,51,D,R,6-3,212
+VAN,Vancouver Canucks,Filip,Hronek,17,D,R,6-0,190
+VAN,Vancouver Canucks,Kirill,Kudryavtsev,59,D,,5-11,200
+VAN,Vancouver Canucks,Jamie,Oleksiak,4,D,L,6-7,252
+VAN,Vancouver Canucks,Elias,Pettersson,25,D,L,6-2,185
+VAN,Vancouver Canucks,Luke,Schenn,2,D,R,6-2,225
+VAN,Vancouver Canucks,Tom,Willander,5,D,R,6-1,180
+VAN,Vancouver Canucks,Kevin,Lankinen,32,G,R,6-2,190
+VAN,Vancouver Canucks,Leevi,Merilainen,31,G,L,6-3,186
+VGK,Vegas Golden Knights,Nic,Dowd,26,C,R,6-2,195
+VGK,Vegas Golden Knights,Jack,Eichel,9,C,R,6-2,205
+VGK,Vegas Golden Knights,Marc,Gatcomb,17,C,R,6-2,200
+VGK,Vegas Golden Knights,Tomas,Hertl,48,C,L,6-3,223
+VGK,Vegas Golden Knights,William,Karlsson,71,C,L,6-0,190
+VGK,Vegas Golden Knights,Tanner,Laczynski,28,C,R,6-1,200
+VGK,Vegas Golden Knights,Raphael,Lavoie,36,C,R,6-4,214
+VGK,Vegas Golden Knights,Ivan,Barbashev,49,LW,L,6-0,198
+VGK,Vegas Golden Knights,Braeden,Bowman,42,RW,R,6-1,200
+VGK,Vegas Golden Knights,Trevor,Connelly,24,LW,L,6-1,177
+VGK,Vegas Golden Knights,Alexander,Holtz,11,RW,R,6-0,192
+VGK,Vegas Golden Knights,Mitchell,Marner,93,RW,R,6-0,180
+VGK,Vegas Golden Knights,Victor,Olofsson,95,LW,L,5-11,181
+VGK,Vegas Golden Knights,Jonas,Rondbjerg,46,RW,L,6-2,202
+VGK,Vegas Golden Knights,Mark,Stone,61,RW,R,6-3,210
+VGK,Vegas Golden Knights,Rasmus,Andersson,4,D,R,6-1,202
+VGK,Vegas Golden Knights,Dylan,Coghlan,52,D,R,6-2,210
+VGK,Vegas Golden Knights,Noah,Hanifin,15,D,L,6-3,206
+VGK,Vegas Golden Knights,Jeremy,Lauzon,5,D,L,6-3,230
+VGK,Vegas Golden Knights,Brayden,McNabb,3,D,L,6-4,215
+VGK,Vegas Golden Knights,Shea,Theodore,27,D,L,6-2,200
+VGK,Vegas Golden Knights,Parker,Wotherspoon,29,D,L,6-1,195
+VGK,Vegas Golden Knights,Carter,Hart,79,G,L,6-2,196
+VGK,Vegas Golden Knights,Adin,Hill,33,G,L,6-4,218
+WSH,Washington Capitals,Pierre-Luc,Dubois,80,C,L,6-4,220
+WSH,Washington Capitals,Boone,Jenner,22,C,L,6-2,210
+WSH,Washington Capitals,Justin,Sourdif,34,C,R,6-0,200
+WSH,Washington Capitals,Dylan,Strome,17,C,L,6-4,200
+WSH,Washington Capitals,Anthony,Beauvillier,72,RW,L,5-11,185
+WSH,Washington Capitals,Ethen,Frank,53,RW,R,5-11,200
+WSH,Washington Capitals,Ryan,Leonard,9,RW,R,6-1,205
+WSH,Washington Capitals,Ivan,Miroshnichenko,63,LW,R,6-1,205
+WSH,Washington Capitals,Alex,Ovechkin,8,LW,R,6-3,238
+WSH,Washington Capitals,Aliaksei,Protas,21,LW,L,6-6,250
+WSH,Washington Capitals,Ilya,Protas,62,LW,L,6-6,230
+WSH,Washington Capitals,Alex,Tuch,89,RW,R,6-4,219
+WSH,Washington Capitals,Tom,Wilson,43,RW,R,6-4,230
+WSH,Washington Capitals,Vincent,Desharnais,73,D,R,6-7,230
+WSH,Washington Capitals,Martin,Fehervary,42,D,L,6-2,215
+WSH,Washington Capitals,Cole,Hutson,44,D,L,6-0,180
+WSH,Washington Capitals,Timothy,Liljegren,27,D,R,6-1,205
+WSH,Washington Capitals,Matt,Roy,3,D,R,6-2,220
+WSH,Washington Capitals,Rasmus,Sandin,38,D,L,5-11,189
+WSH,Washington Capitals,Jack,St. Ivany,6,D,R,6-4,197
+WSH,Washington Capitals,Charlie,Lindgren,79,G,R,6-2,190
+WSH,Washington Capitals,Logan,Thompson,48,G,R,6-4,205
+WPG,Winnipeg Jets,Morgan,Barron,36,C,L,6-4,220
+WPG,Winnipeg Jets,Viggo,Bjorck,61,C,R,5-9,177
+WPG,Winnipeg Jets,Adam,Lowry,17,C,L,6-5,210
+WPG,Winnipeg Jets,Dawson,Mercer,19,C,R,6-0,180
+WPG,Winnipeg Jets,Vladislav,Namestnikov,7,C,L,6-0,181
+WPG,Winnipeg Jets,Cole,Perfetti,91,C,L,5-11,185
+WPG,Winnipeg Jets,Mark,Scheifele,55,C,R,6-3,207
+WPG,Winnipeg Jets,Gabriel,Vilardi,13,C,R,6-3,216
+WPG,Winnipeg Jets,Brayden,Yager,29,C,R,5-11,180
+WPG,Winnipeg Jets,Kyle,Connor,81,LW,L,6-1,183
+WPG,Winnipeg Jets,Alex,Iafallo,9,LW,L,6-0,201
+WPG,Winnipeg Jets,Cole,Koepke,45,LW,L,6-1,207
+WPG,Winnipeg Jets,Isak,Rosen,27,RW,L,6-0,185
+WPG,Winnipeg Jets,Tyrel,Bauer,77,D,R,6-3,207
+WPG,Winnipeg Jets,Mario,Ferraro,38,D,L,5-11,200
+WPG,Winnipeg Jets,Haydn,Fleury,24,D,L,6-4,207
+WPG,Winnipeg Jets,Josh,Morrissey,44,D,L,6-0,195
+WPG,Winnipeg Jets,Neal,Pionk,4,D,R,6-0,190
+WPG,Winnipeg Jets,Elias,Salomonsson,57,D,,6-0,172
+WPG,Winnipeg Jets,Dylan,Samberg,54,D,L,6-4,216
+WPG,Winnipeg Jets,Nicolas,Daws,35,G,L,6-4,205
+WPG,Winnipeg Jets,Stuart,Skinner,74,G,L,6-4,215

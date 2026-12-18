@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Franchise audio check · NHL Hitz Pro</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#0d2338;--ink:#112d43;--quiet:#4e6575;--rule:#d4e0e6;--teal:#02695d;--ice:#edf4f6;--red:#bb353d;--blue:#135c9c}
+body{margin:0;font:15px/1.48 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--ice)}
+header{background:var(--navy);color:white;border-bottom:4px solid #da4c51}
+.wrap,main{width:min(960px,93vw);margin:auto}
+.wrap{padding:25px 0 24px;display:flex;align-items:center;gap:20px}
+svg{flex:none;width:104px}
+.brand, .kicker{font-size:11px;font-weight:750;letter-spacing:1.7px;text-transform:uppercase}
+.brand{color:#a8d7ee}.kicker{color:var(--blue)}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,37px);letter-spacing:-1px;line-height:1.17;margin-top:4px}
+h2{font-size:21px;letter-spacing:-.45px;margin:3px 0 7px}
+main{margin:21px auto 32px;display:grid;grid-template-columns:1.03fr 1fr;gap:18px;align-items:start}
+section{min-width:0;padding:23px;background:white;border:1px solid var(--rule);border-radius:13px}
+p,.muted{color:var(--quiet)}
+code{font:13px/1.6 Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
+.path{display:block;background:var(--ice);padding:10px 12px;margin:14px 0;border-radius:6px}
+button,select,textarea{font:inherit;border-radius:7px}
+button{padding:11px 16px;background:var(--blue);color:white;border:0;font-weight:650;cursor:pointer}
+button:hover{filter:brightness(1.1)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #db8317;outline-offset:2px}
+#save{background:var(--teal);width:100%}
+.small,details{font-size:13px}
+#msg{margin:13px 0 0;font-weight:600}
+.good{color:var(--teal)}.bad{color:var(--red)}
+details{margin-top:13px}summary{cursor:pointer;color:var(--blue);font-weight:650}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:9px 0}
+th,td{padding:7px 1px;text-align:left;font-size:13px;border-bottom:1px solid var(--rule)}
+th:last-child,td:last-child{text-align:right}th{color:var(--quiet)}
+.row{margin:15px 0 0}label{display:block;font-weight:650;font-size:14px;margin:0 0 5px}
+select,textarea{width:100%;border:1px solid #b7cbd7;background:white;color:var(--ink);padding:9px;font-size:14px}
+textarea{display:block;resize:vertical;min-height:61px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rule{border-top:1px solid var(--rule);margin-top:17px;padding-top:15px}
+.check{display:flex;align-items:baseline;gap:7px;font-weight:500;font-size:13px}
+input[type=checkbox]{accent-color:var(--teal);margin:0}
+footer{margin-top:12px;font-size:12px;color:var(--quiet)}
+#tip{margin-top:12px}
+@media(max-width:760px){main{grid-template-columns:1fr}svg{width:70px}.wrap{gap:12px}section{padding:18px}}
+@media(max-width:410px){.pair{grid-template-columns:1fr;gap:0}svg{display:none}}
+</style></head><body>
+<header><div class="wrap">
+<svg viewBox="0 0 110 66" fill="none" stroke-width="2" aria-hidden="true">
+<rect x="2" y="3" width="106" height="60" rx="22" stroke="#c3e5f3"/>
+<path d="M35 4v58M75 4v58" stroke="#599cd2"/><path d="M55 4v58" stroke="#f36769"/>
+<circle cx="55" cy="33" r="11" stroke="#c3e5f3"/>
+<g stroke="#f36769"><circle cx="21" cy="19" r="7"/><circle cx="21" cy="47" r="7"/><circle cx="89" cy="19" r="7"/><circle cx="89" cy="47" r="7"/></g>
+<g stroke="#fff" stroke-linecap="round"><path d="M48 31v4m4-7v10m4-13v16m4-12v8m4-6v4"/></g>
+</svg>
+<div><div class="brand">NHL Hitz Pro &nbsp; / &nbsp; Xbox USA &nbsp; + &nbsp; PC</div><h1>Franchise audio check</h1></div>
+</div></header>
+<main>
+<section>
+<div class="kicker">01 &nbsp; / &nbsp; Local files</div>
+<h2>Check the install</h2>
+<p>Choose the <code>game_files</code> folder. This page runs offline and leaves your game and saves untouched.</p>
+<code class="path">C:\Games\NHL Hitz Pro\game_files</code>
+<button id="open">Choose game_files</button>
+<input id="folder" type="file" webkitdirectory multiple hidden>
+<div id="msg" role="status" aria-live="polite"></div>
+<div id="results" hidden>
+<table><thead><tr><th>File</th><th>Result</th></tr></thead><tbody id="checks"></tbody></table>
+<h2 style="font-size:17px;margin-top:16px">Name search</h2>
+<div class="small" id="hits"></div>
+<p class="small" id="tip">A text match can help locate a name. Neither a match nor its absence tells us whether a voice line was recorded.</p>
+</div>
+<details id="scope"><summary>What does it read?</summary>
+<p style="margin-top:8px">The checker compares nine file sizes to the v1.1.6 installer manifest and checks the SHA-256 of default.xbe. It searches the executable, team and location tables, and three speech indexes for text. It only checks sizes for the large audio files. No saves, logs, account details or personal paths are collected.</p>
+</details>
+</section>
+<section>
+<div class="kicker">02 &nbsp; / &nbsp; Listening test</div>
+<h2>Sacramento Dragons</h2>
+<p>Turn Broadcast on and keep both Announcer and Broadcast volumes audible. Listen during the matchup intro or after a goal. For comparison, try the same logo with Boston as the city in a separate save slot.</p>
+<div class="row"><label for="voice">Which voice skipped the name?</label><select id="voice">
+<option>Unsure or untested</option><option>Broadcast commentary</option><option>Arena PA</option><option>Both</option><option>No gap on PC</option>
+</select></div>
+<div class="pair">
+<div class="row"><label for="sac">Sacramento Dragons</label><select id="sac"></select></div>
+<div class="row"><label for="bos">Boston Dragons</label><select id="bos"></select></div>
+</div>
+<div class="row"><label for="note">What did you hear on PC? <span class="muted">(optional)</span></label><textarea rows="2" id="note" maxlength="800" placeholder="Write the line using [gap] where the name cuts out."></textarea></div>
+<div class="rule">
+<label class="check"><input id="include" type="checkbox" disabled><span>Include the original five small data files for analysis (about 495 KB). <code>teams.db</code>, <code>location.cty</code> and the three speech indexes.</span></label>
+<p class="small" id="pack" style="margin:8px 0 12px">The ZIP contains the check results and listening notes. No audio or executable is included.</p>
+<button id="save" disabled>Save diagnostic ZIP</button>
+<footer id="out" role="status">The ZIP stays on your computer until you choose to share it.</footer>
+</div>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const expected={
+ 'default.xbe':3883008,'FE/teams.db':13176,'FE/location.cty':1656,
+ 'Sound/BaSpeech.hdr':384032,'Sound/BaSpeech.dat':306282496,
+ 'Sound/PlSpeech.hdr':12352,'Sound/PlSpeech.dat':27824128,
+ 'Sound/announcer.hdr':95280,'Sound/announcer.dat':95244288
+};
+const xbeHash='42b7f3f3e7487320aeee1445281c673313b904fe290bc6d1e2a5b69dc57efb1d';
+const names=['Sacramento','Dragons','Boston','Bruins'];
+const small=p=>/\.(hdr|db|cty)$/.test(p);
+const opts=['Untested','City and team','Team only','City only','Gap in sentence','Generic wording','No call heard','Other'];
+for(const id of ['sac','bos']) for(const item of opts) $(id).add(new Option(item,item));
+let findings=null, extras=new Map();
+function say(msg,style=''){$('msg').className=style;$('msg').textContent=msg}
+function cell(row,s,style=''){const c=row.insertCell();c.className=style;c.textContent=s}
+function reset(){
+ findings=null;extras.clear();$('save').disabled=true;$('results').hidden=true;
+ $('include').checked=false;$('include').disabled=true;$('out').textContent='The ZIP stays on your computer until you choose to share it.';
+ $('checks').replaceChildren();$('hits').replaceChildren();say('Checking local files…');
+}
+function search(raw){
+ const text=new TextDecoder('iso-8859-1').decode(raw).replace(/[A-Z]/g,c=>c.toLowerCase());
+ const matches={};
+ for(const word of names){
+  let q=word.toLowerCase();
+  for(const [encoding,needle] of [['ASCII',q],['UTF-16LE',q.split('').join('\0')+'\0']]){
+   if((matches[word]?.length??0)>=32)break;let pos=-1;
+   while((pos=text.indexOf(needle,pos+1))>=0){
+    const hits=matches[word]??=[]; hits.push({encoding,offset:pos}); if(hits.length>=32)break;
+   }
+  }
+ }
+ return matches;
+}
+async function check(files){
+ reset();$('open').disabled=true;
+ try{
+ if(!Object.keys(expected).some(p=>files.has(p.toLowerCase()))) {
+  say('No matching files. Choose game_files itself or the NHL Hitz Pro folder.','bad');return;
+ }
+ const report={manifest:'NHL Hitz Pro USA v1.1.6',labels:'Text matches only. Up to 32 offsets per name in each file. No audio decoded.',files:[]};
+ let warnings=0;
+ for(const [path,bytes] of Object.entries(expected)){
+  const f=files.get(path.toLowerCase());
+  const rec={path,expectedBytes:bytes,actualBytes:f?.size??null};
+  let result=!f?'Missing':f.size!==bytes?'Size differs':'Size OK';
+  if(f&&f.size===bytes&& !path.endsWith('.dat')){
+   try {
+    const data=new Uint8Array(await f.arrayBuffer());
+    if(data.every(b=>!b)) result='All zero';
+    else {
+     rec.text=search(data);
+     if(small(path))extras.set(path,data);
+     if(globalThis.crypto?.subtle){
+      const hash=await crypto.subtle.digest('SHA-256',data);
+      rec.sha256=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
+     }
+     if(path==='default.xbe') result=!rec.sha256?'Hash unavailable':rec.sha256===xbeHash?'Hash OK':'Hash differs';
+    }
+   }catch(e){result='Read error'}
+  }
+  rec.status=result;report.files.push(rec);
+  const good=result.endsWith(' OK');if(!good)warnings++;
+  const row=$('checks').insertRow();cell(row,path);cell(row,result,good?'good':'bad');
+  if(result==='Size differs') row.title='Expected '+bytes+' bytes. Found '+f.size+'.';
+ }
+ for(const name of names){
+  const where=report.files.filter(r=>r.text?.[name]).map(r=>r.path.split('/').pop());
+  const line=document.createElement('div'); const label=document.createElement('strong');
+  label.textContent=name+' · ';line.append(label,where.length?where.join(', '):'No text match');$('hits').append(line);
+ }
+ say(warnings?warnings+' of 9 checks '+(warnings===1?'needs':'need')+' attention.':'All 9 file checks passed. Playback still needs testing.',warnings?'bad':'good');
+ $('include').disabled=!extras.size;
+ $('pack').textContent='The ZIP includes results and listening notes. '+extras.size+' of 5 optional data files available. No audio or executable is included.';
+ $('results').hidden=false;findings=report;$('save').disabled=false;
+ }finally{$('open').disabled=false}
+}
+async function readFolder(root){
+ let dir=root;
+ if(root.name.toLowerCase()!=='game_files'){
+  try{dir=await root.getDirectoryHandle('game_files')}catch(e){if(e.name!=='NotFoundError') throw e}
+ }
+ const files=new Map();
+ for(const p of Object.keys(expected)){
+  try{
+   const parts=p.split('/'),file=parts.pop();let folder=dir;
+   if(parts.length) folder=await dir.getDirectoryHandle(parts[0]);
+   const h=await folder.getFileHandle(file);
+   files.set(p.toLowerCase(),await h.getFile());
+  }catch(e){if(e.name!=='NotFoundError') throw e}
+ }
+ await check(files);
+}
+$('open').onclick=async()=>{
+ if(!window.showDirectoryPicker){$('folder').click();return}
+ try{const dir=await showDirectoryPicker({mode:'read'});await readFolder(dir)}
+ catch(e){
+  if(e.name==='AbortError')return;
+  reset();say('Use the fallback folder picker. The browser may say “Upload” but the files stay on this page.','bad');
+  $('folder').hidden=false;
+ }
+};
+$('folder').onchange=async e=>{
+ const files=new Map();
+ for(const file of e.target.files){
+  const parts=file.webkitRelativePath.split('/').slice(1);
+  if(parts[0]?.toLowerCase()==='game_files')parts.shift();
+  files.set(parts.join('/').toLowerCase(),file);
+ }
+ e.target.value='';await check(files);
+};
+// ZIP stored entries. Only fixed ASCII paths and small data buffers are allowed.
+function makeZip(entries){
+ const contents=[],index=[];let offset=0,dirSize=0;
+ for(const [key,data] of entries){
+  const name=new TextEncoder().encode(key);
+  let crc=0xffffffff;
+  for(const byte of data){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  crc=(crc^0xffffffff)>>>0;
+  const a=new DataView(new ArrayBuffer(30)),b=new DataView(new ArrayBuffer(46));
+  a.setUint32(0,0x04034b50,true);a.setUint16(4,20,true);a.setUint16(12,0x21,true);
+  a.setUint32(14,crc,true);a.setUint32(18,data.length,true);a.setUint32(22,data.length,true);a.setUint16(26,name.length,true);
+  b.setUint32(0,0x02014b50,true);b.setUint16(4,20,true);
+  new Uint8Array(b.buffer,6,26).set(new Uint8Array(a.buffer,4,26));b.setUint32(42,offset,true);
+  contents.push(a.buffer,name,data);index.push(b.buffer,name);offset+=30+name.length+data.length;dirSize+=46+name.length;
+ }
+ const end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);
+ end.setUint16(8,entries.size,true);end.setUint16(10,entries.size,true);
+ end.setUint32(12,dirSize,true);end.setUint32(16,offset,true);
+ return new Blob([...contents,...index,end.buffer],{type:'application/zip'});
+}
+$('save').onclick=()=>{
+ if(!findings)return;
+ const bundle=$('include').checked?new Map(extras):new Map();
+ const report={...findings,pcTest:{voice:$('voice').value,sacramentoDragons:$('sac').value,bostonDragons:$('bos').value,notes:$('note').value},included:[...bundle.keys()]};
+ bundle.set('report.json',new TextEncoder().encode(JSON.stringify(report,null,2)));
+ const link=document.createElement('a');link.href=URL.createObjectURL(makeZip(bundle));
+ link.download='Hitz_Franchise_Diagnostic.zip';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ $('out').textContent='ZIP prepared with report.json and '+(bundle.size-1)+' data files. Share it in the project chat when ready.';
+};
+</script></body></html>

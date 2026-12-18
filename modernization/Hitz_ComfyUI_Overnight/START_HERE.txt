@@ -1,0 +1,166 @@
+OVERNIGHT BATCH RECORDING
+Start with OVERNIGHT.txt for workflows 06 and 07, including updates to a previous kit.
+
+COMFYUI AND PLAYBACK-ONLY EXPORTS
+See COMFY_START.txt for the workflow files, installation and offline playback.
+
+HITZ ERAS    /    ANNOUNCER STUDIO
+Windows edition for the RTX 4090    •    Exhibition pilot
+
+FIRST LISTEN
+
+1. Extract this whole folder to a short writable path, such as C:\Games\Hitz_ComfyUI_Overnight.
+   Use 64-bit Python 3.12 or 3.11 with the Windows Python launcher and a current NVIDIA
+   driver. Close other GPU-heavy programs while rendering.
+
+2. Run Setup_4090.cmd once with Internet access. It creates a private .venv here,
+   installs PyTorch with CUDA 12.8 and qwen-tts, and downloads about 9 GB of model
+   files plus the runtime. Allow extra space for package caches. No payment, account
+   or API key is needed. After setup you can disconnect. Speech stays on this PC.
+
+3. Run Make_Pilot.cmd. Choose 3 for both casts, then 1 for the quick audition.
+   The first run designs Len and Gus and loads the speech model. Let it finish.
+   Play Listen_box.wav and Listen_hitz.wav in this folder. Both reels cover the
+   second-period opener, McDavid in a rush, two replay calls and the arena goal name.
+   The reels are listening copies. The game gets one WAV per cue.
+
+4. Like the voices? Run Make_Pilot.cmd again and choose your cast, then 2.
+   That builds 33 situation cues and 16 player calls per cast, including the first
+   five cues. It skips saved WAVs, so you can stop and resume. The player sample
+   covers McDavid, Draisaitl, Crosby and Carlsson. Check any hard-to-pronounce names.
+
+THE THREE BROADCAST CHOICES
+
+1   The Penalty Box
+    Len Calvert, a retired linesman, sees every infraction. Gus Bell, a rink
+    mechanic, sees every repair bill. Their exchanges share a single game cue so
+    the punchline follows the setup. They use the Hitz-style arena PA for names.
+
+2   Hitz reference
+    New lines use nine short clips and transcripts prepared from your BaSpeech
+    and announcer recordings. Play-by-play, analyst and arena reads have separate
+    references, with different options for a rush, a goal and ordinary play.
+    The result is synthetic. Listen for skipped words, accent drift or flat reads.
+
+3   Regular Eras
+    Available in Play_With_Voices.cmd. Opens the regular Eras working copy with
+    its normal audio. You can also keep using your usual Eras.cmd.
+
+EDIT A PERFORMANCE
+
+Open Studio.cmd. Keep its console open and use the local browser page it opens.
+Opening Studio.html directly will not start the speech engine. Close the batch
+renderer before using Studio so two models do not compete for GPU memory.
+
+Choose a cast, a situation or a player and a read. Use Reference to hear the
+source for that part. Len and Gus get their reference WAVs during first casting.
+Edit the words and the speaker for each part. To fix a name, spell it the way
+you want it spoken. This changes only the audio. Add up to four parts per cue.
+
+Start with Voice + delivery. If the voice copies stray words from a reference or
+overdoes the inflection, try Voice only. Generate A and B to compare. For a joke,
+try a 250 ms pause between speakers. Adjust the pause before generating. Start
+short on live play and give longer exchanges to replays.
+
+Use In and Out, then Preview. Use in game makes the chosen trim active. The player
+and WAV download retain the full take. The Studio A/B cards and draft edits live
+in this browser session. Rendered takes and their script sidecars stay on disk.
+Only mapped events and roster calls can go in the game. The 15 extra audition
+scenes are writing and voice tests for future event logic.
+
+PLAY AN EXHIBITION
+
+Use an extracted copy of Hitz Eras Test 05, 04 or 03 and your clean US Windows
+recomp. No game executable or Eras installation is included. Test 05 supports
+saved lineups and goalie changes. You can audition voices without any game files.
+
+Close the game and any Eras picker. Run Play_With_Voices.cmd and choose 1 or 2
+for a generated cast. If asked for Hitz_Eras, paste the extracted folder containing
+Eras.cmd. Its location is remembered in eras-path.txt. If the game path is requested,
+paste the clean folder that contains nhl_hitz_pro_recomp.exe. The default is
+C:\Games\NHL Hitz Pro. To change the selected Eras install, run this in cmd.exe
+from the voice folder, substituting your own path.
+
+    Play_With_Voices.cmd --eras "C:\Games\Eras05\Hitz_Eras"
+
+The voice options use a dedicated Hitz Eras - Voice Booth copy beside the clean
+game. Allow about 2 GB for the copy plus space for additional audio and about 5 GB
+more if you elect to copy a full texture pack. Your existing Eras picker controls
+the matchup. Test 05 shares its normal saved lineup file. Try modern Pittsburgh
+visiting modern Edmonton, then start a fresh offline Exhibition with those teams.
+
+The launcher converts active WAVs to the game's 22,050 Hz Xbox ADPCM format
+and remaps existing speech entries. The two casts take turns using the same
+test copy. Close both the game and the picker and relaunch to change casts or
+hear edits. The game still controls cue selection. Original Eras lines remain
+for all untouched calls. The pilot adds no new engine triggers or midgame menu.
+Keep this test to offline Exhibition.
+
+ON A DIFFERENT WINDOWS PC
+
+Run Pack_For_Play.cmd on the rendering PC. It creates a dated Hitz_Playback ZIP
+with both available packs, prepared game audio and a small launcher. Extract it
+on the other Windows PC and run Play_With_Voices.cmd. That PC only needs the game,
+Eras and Python 3.9 or later for the launcher. The export omits models, source WAV
+references, unused takes and game files. Keep Cache and GamePacks together there.
+After edits, make a fresh export and extract it into its own folder.
+
+WHERE YOUR WORK LIVES
+
+GamePacks\box and GamePacks\hitz  —  active WAVs and take information.
+Takes\box and Takes\hitz          —  full renders and scripts with random seeds.
+Takes\<cast>\Stems               —  each separate part of a multi-speaker call.
+Cast                             —  reusable Len and Gus voices and transcripts.
+References                       —  nine prepared original clips and their index.
+Models and .venv                 —  downloaded models and the synthesis runtime.
+
+Generated WAVs use 24 kHz, mono, 16-bit PCM. To use a personal recording instead,
+back up the active cue, replace the WAV in GamePacks under the same ID and move
+its old JSON sidecar aside. Use an ordinary mono or stereo WAV at 8 to 96 kHz.
+A new Studio selection replaces the active cue. Keep your own recordings elsewhere too.
+
+STYLES AND BATCHES
+
+To try other original characters, close Studio. Back up Cast_Designs.json, edit
+the style, words or seed in it and keep the role keys len and gus. Move Cast and
+GamePacks\box to a backup location and run the small audition again. Restoring
+the old folders restores the old duo. The other cast is independent.
+
+The catalog has 736 modern player slots with nine readings each. For a first team,
+use the following examples in cmd.exe from the extracted voice folder. The plan
+flag lists counts without generating. A full run is 6,624 names PER CAST and
+can take considerable time. Audition names before committing to a full roster.
+
+    Make_Pilot.cmd --pack hitz --player EDM-00
+    Make_Pilot.cmd --pack box --team ANA
+    Make_Pilot.cmd --pack hitz --scope events --mode tone
+    Make_Pilot.cmd --pack both --scope roster --plan
+
+Remove --plan to render all remaining names. Existing active WAVs are always
+kept by the batch tool. Use Studio to replace one. Rerunning the quick audition
+also refreshes the Listen reels from your active WAVs.
+
+TROUBLESHOOTING
+
+If setup is interrupted, run it again. For Hitz reference alone, use
+Setup_4090.cmd --reference-only and choose cast 2. Run full setup before designing
+any new characters. If CUDA is unavailable, check your NVIDIA driver and close
+other graphics workloads. Avoid moving the installed .venv between computers.
+
+If the console skips a WAV, look at the cue ID and reason. Keep live names under
+2.2 seconds, arena names under 3.2 seconds and event reads near the old duration.
+The launcher rejects excessively long reads to avoid cutting them off. Shorten
+the text or trim the silence in Studio. If the console reports changed base game
+files, use an unmodified installation. Leave any existing game or saves intact.
+
+Checks here covered the scripts, file mapping, audio conversion and switching
+between casts using sample signals, your source banks and Eras Tests 03–05.
+The model calls were simulated in those checks. Actual voice quality, timing
+and Windows game playback still need a listen on the PC. New performances are
+generated there. This ZIP contains the original reference WAVs and written lines.
+
+Model and runtime references
+https://github.com/QwenLM/Qwen3-TTS
+https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base
+https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign
+https://pytorch.org/get-started/previous-versions/

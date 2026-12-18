@@ -1,0 +1,559 @@
+diff --git a/native/overrides/apu_xaudio2.c b/native/overrides/apu_xaudio2.c
+index f013087..49b3ee3 100644
+--- a/native/overrides/apu_xaudio2.c
++++ b/native/overrides/apu_xaudio2.c
+@@ -215,6 +215,10 @@ int xa2_submit_samples(const int16_t *samples, int num_samples)
+         if ((int)state.BuffersQueued >= XA2_NUM_BUFS) { ok = 0; continue; }
+ 
+         memset(&xbuf, 0, sizeof(xbuf));
++        {
++            extern void eras_ambience(int16_t *,int);
++            eras_ambience(&g_xa2_bufs[idx][0][0], XA2_BUF_SAMPLES);
++        }
+         xbuf.AudioBytes = XA2_BUF_SAMPLES * XA2_CHANNELS * sizeof(int16_t);
+         xbuf.pAudioData = (const BYTE *)g_xa2_bufs[idx];
+         hr = IXAudio2SourceVoice_SubmitSourceBuffer(g_xa2_source, &xbuf, NULL);
+diff --git a/native/overrides/kernel_file.c b/native/overrides/kernel_file.c
+index 2b032ed..23c0453 100644
+--- a/native/overrides/kernel_file.c
++++ b/native/overrides/kernel_file.c
+@@ -601,6 +601,10 @@ NTSTATUS __stdcall xbox_NtReadFile(
+             IoStatusBlock->Status = STATUS_END_OF_FILE;
+             return STATUS_END_OF_FILE;
+         }
++        if (bytes_read >= 128) {
++            extern void eras_audio_read(unsigned,const void *,unsigned);
++            eras_audio_read(ByteOffset && !ByteOffset->HighPart ? ByteOffset->LowPart : 0xffffffffu,Buffer,bytes_read);
++        }
+         IoStatusBlock->Status = STATUS_SUCCESS;
+         if (Event) SetEvent(Event);
+         return STATUS_SUCCESS;
+@@ -651,6 +655,10 @@ NTSTATUS __stdcall xbox_NtReadFile(
+                         IoStatusBlock->Status = STATUS_END_OF_FILE;
+                         return STATUS_END_OF_FILE;
+                     }
++                    if (got >= 128) {
++                        extern void eras_audio_read(unsigned,const void *,unsigned);
++                        eras_audio_read(ByteOffset && !ByteOffset->HighPart ? ByteOffset->LowPart : 0xffffffffu,Buffer,got);
++                    }
+                     IoStatusBlock->Status = STATUS_SUCCESS;
+                     if (Event) SetEvent(Event);
+                     return STATUS_SUCCESS;
+diff --git a/native/src/backend_d3d11.c b/native/src/backend_d3d11.c
+index 624e46f..5aa4524 100644
+--- a/native/src/backend_d3d11.c
++++ b/native/src/backend_d3d11.c
+@@ -42,6 +42,8 @@
+ #include "nv2a_backend.h"
+ #include "nv2a_pbx.h"        /* project: combiner state for batches that have it */
+ #include "widescreen.h"
++#include "hitz_eras.h"
++#include "eras_arena.h"
+ #include "online_menu.h"   /* the F1 menu's ONLINE tab */
+ 
+ /* Graphics thread (RECOMP_GFX_THREAD, on by default): the executor only records each draw, clear, flip and
+@@ -267,7 +269,8 @@ static int s_set_active, s_set_sel, s_set_armed;
+ extern volatile int nhl_input_block;           /* usb_gamepad.c override: the game sees neutral pads */
+ static int s_pad_valid, s_unblock_wait;   /* controller 1 driving the overlay / waiting for its buttons to be released */
+ static DWORD s_unblock_t;
+-static int s_page;             /* 0 VIDEO, 1 CONTROLS, 2 ONLINE (online_menu.c) */
++static HitzEras s_eras;
++static int s_page;             /* 0 VIDEO, 1 CONTROLS, 2 ONLINE or offline ERAS */
+ static int s_col, s_listen;    /* controls page: key slot, and whether it waits for a key */
+ static unsigned char s_keys[NHL_KEYMAP_COUNT][2];
+ static char s_set_msg[96];
+@@ -489,6 +492,8 @@ static void settings_load(void)
+         for (i = 0; i < 5; i++) s_cat_on[i] = cfg_get_s("textures", k[i], 1) != 0;
+         pack_init();
+     }
++    eras_init(&s_eras, getenv("NHL_HITZ_ERAS"));
++    if(s_eras.active) ar_start();
+     om_init(cfg_path, NULL);   /* [online]; NULL: online_menu.c restarts the game itself */
+ }
+ 
+@@ -628,7 +633,7 @@ static void overlay_show(int panel_w, int panel_h, float mw, float mh, int quit)
+         NuiSettings u;
+         memset(&u, 0, sizeof u);
+         u.f1 = 1;
+-        u.tabs[0] = "VIDEO"; u.tabs[1] = "CONTROLS"; u.tabs[2] = "ONLINE";
++        u.tabs[0] = "VIDEO"; u.tabs[1] = "CONTROLS"; u.tabs[2] = s_eras.active ? "ERAS" : "ONLINE";
+         u.ntabs = 3;
+         u.tab = s_page;
+         u.page = s_page == 1 ? NUI_PAGE_CONTROLS : NUI_PAGE_VIDEO;
+@@ -650,7 +655,8 @@ static void overlay_show(int panel_w, int panel_h, float mw, float mh, int quit)
+         u.help = s_set_msg[0] ? s_set_msg
+                : s_page ? "Enter picks a slot, Del clears  -  F1 or Esc closes"
+                         : "F1 or Esc closes  -  saved at once";
+-        if (s_page == 2) om_fill(&u);   /* rows, buttons, selection and help */
++        if (s_page == 2 && s_eras.active) eras_fill(&s_eras, &u);
++        else if (s_page == 2) om_fill(&u);   /* rows, buttons, selection and help */
+         nui_settings(&panel.c, &u, &s_q_hits);
+     }
+     GdiFlush();
+@@ -709,7 +715,8 @@ static void set_page(int page)
+ {
+     s_page = (page + 3) % 3;
+     if (s_set_sel >= 0) s_set_sel = 0;
+-    if (s_page == 2) { om_open(); if (s_set_sel < 0) om_set_sel(-1); }
++    s_eras.armed = 0;
++    if (s_page == 2 && !s_eras.active) { om_open(); if (s_set_sel < 0) om_set_sel(-1); }
+     s_col = 0; s_listen = 0; s_set_armed = 0; s_set_msg[0] = 0;
+ }
+ 
+@@ -791,6 +798,18 @@ static void online_key(WPARAM w, int repeat)
+     if (ch) { om_char(ch); set_draw(); }
+ }
+ 
++static void eras_input(int dx, int dy, int enter)
++{
++    int action = eras_action(&s_eras, &s_set_sel, dx, dy, enter);
++    if (action == ERAS_CLOSE) { quit_close(); return; }
++    if (action == ERAS_SUBMIT) {
++        NHL_NOTE_EXIT("offline exhibition roster restart requested");
++        TerminateProcess(GetCurrentProcess(), eras_result(&s_eras));
++        return;
++    }
++    set_draw();
++}
++
+ static int set_key(WPARAM w, LPARAM l, int down)
+ {
+     int repeat = (l & (1L << 30)) != 0;
+@@ -801,11 +820,15 @@ static int set_key(WPARAM w, LPARAM l, int down)
+     if (s_set_sel < 0) {                                     /* the tab row */
+         if (w == VK_LEFT) { if (s_page > 0) set_page(s_page - 1); }
+         else if (w == VK_RIGHT) { if (s_page < 2) set_page(s_page + 1); }
+-        else if (w == VK_DOWN || w == VK_RETURN || w == VK_SPACE) { s_set_sel = 0; if (s_page == 2) om_set_sel(0); }
+-        else if (s_page == 2 && om_chat() && ((w >= 'A' && w <= 'Z') || (w >= '0' && w <= '9'))) {
++        else if (w == VK_DOWN || w == VK_RETURN || w == VK_SPACE) { s_set_sel = 0; if (s_page == 2 && !s_eras.active) om_set_sel(0); }
++        else if (s_page == 2 && !s_eras.active && om_chat() && ((w >= 'A' && w <= 'Z') || (w >= '0' && w <= '9'))) {
+             s_set_sel = 0; om_set_sel(0); online_key(w, repeat);          /* the chat: typing goes to the message */
+         }
+         set_draw();
++    } else if (s_page == 2 && s_eras.active) {
++        eras_input(w == VK_LEFT ? -1 : w == VK_RIGHT ? 1 : 0,
++                   w == VK_UP ? -1 : w == VK_DOWN ? 1 : 0,
++                   (w == VK_RETURN || w == VK_SPACE) && !repeat);
+     } else if (s_page == 2) {                                /* ONLINE */
+         online_key(w, repeat);
+     } else if (s_page) {                                     /* CONTROLS */
+@@ -847,6 +870,18 @@ static void overlay_click(int x, int y, int right)
+         return;
+     }
+     s_set_msg[0] = 0;
++    if (s_page == 2 && s_eras.active && h->kind != NUI_HIT_TAB) {
++        if (h->kind == NUI_HIT_BUTTON) {
++            if (right) return;
++            s_set_sel = ERAS_CANCEL + h->id;
++            eras_input(0, 0, 1);
++        } else if (h->id >= 0 && h->id < ERAS_ROWS) {
++            s_set_sel = h->id;
++            s_eras.armed = 0;
++            eras_input(h->kind == NUI_HIT_ROW ? 0 : h->kind == NUI_HIT_PREV || right ? -1 : 1, 0, 0);
++        }
++        return;
++    }
+     if (s_page == 2 && h->kind != NUI_HIT_TAB) {             /* ONLINE */
+         s_set_sel = 0;
+         online_after(om_click(h->kind, h->id, right));
+@@ -1132,7 +1167,7 @@ static void pad_overlay_poll(void)
+         int sty = hitz_PadStyle(0);
+         if (sty != -2 && sty != style) { style = sty; nui_pad_style(sty); if (s_set_active) set_draw(); }
+     }
+-    if (s_set_active && s_page == 2 && s_set_sel >= 0) {          /* ONLINE: the letter dial takes the pad */
++    if (s_set_active && s_page == 2 && !s_eras.active && s_set_sel >= 0) {          /* ONLINE: the letter dial takes the pad */
+         int r = om_pad(st.buttons, st.lx, st.ly, st.rx, st.ry, st.lt, st.rt);
+         if (r & OM_PAD_USED) { if (r & OM_PAD_REDRAW) set_draw(); s_pad_prev = b; return; }
+     }
+@@ -1143,7 +1178,7 @@ static void pad_overlay_poll(void)
+         s_pad_prev = b;
+         return;
+     }
+-    if (s_set_active && s_page == 2 && s_set_sel >= 0) {          /* ONLINE: A adds a character, X deletes one */
++    if (s_set_active && s_page == 2 && !s_eras.active && s_set_sel >= 0) {          /* ONLINE: A adds a character, X deletes one */
+         if (press & 0x1000) { online_after(om_action(OM_PAD_A)); press &= (WORD)~0x1000; }
+         if (press & 0x4000) online_after(om_action(OM_BACKSPACE));
+     }
+@@ -1180,7 +1215,8 @@ static void set_open(void)
+ {
+     s_set_active = 1; s_set_sel = 0; s_set_armed = 0;
+     s_col = 0; s_listen = 0; s_set_msg[0] = 0;
+-    if (s_page == 2) om_open();
++    if (s_eras.active) eras_reset(&s_eras);
++    else if (s_page == 2) om_open();
+     nui_keys_load(s_keys);
+     quit_open();
+ }
+@@ -1213,7 +1249,7 @@ static void quit_tick(void)
+     if (!s_q_active || !g.hwnd) return;
+     if (s_upd_active) { upd_tick(); if (!s_q_active) return; }
+     if (IsIconic(g.hwnd)) return;
+-    if (s_set_active && s_page == 2 && om_tick()) set_draw();   /* the ONLINE tab's status line */
++    if (s_set_active && s_page == 2 && !s_eras.active && om_tick()) set_draw();   /* the ONLINE tab's status line */
+     if (s_q_hwnd && !s_ov_swap && !IsWindowVisible(s_q_hwnd)) {   /* hidden behind our back: show it again, on top, redrawn */
+         ShowWindow(s_q_hwnd, SW_SHOWNOACTIVATE);
+         SetWindowPos(s_q_hwnd, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+@@ -1288,6 +1324,15 @@ static LRESULT CALLBACK wndproc(HWND h, UINT m, WPARAM w, LPARAM l)
+             if (!(l & (1L << 30))) set_listen_key((int)w);
+             return 0;
+         }
++        if (ar_read(&ar_ready) && !s_q_active && !s_build_active && w>=VK_F5 && w<=VK_F8) {
++            if (!(l & (1L << 30))) {
++                if(w==VK_F5) InterlockedExchange(&ar_force,!ar_read(&ar_force));
++                if(w==VK_F6) InterlockedExchange(&ar_lights,!ar_read(&ar_lights));
++                if(w==VK_F7) InterlockedExchange(&ar_sound,!ar_read(&ar_sound));
++                if(w==VK_F8) ar_event(5,GetTickCount());
++            }
++            return 0;
++        }
+         if (w == VK_F11 && f11_on()) {  /* RECOMP_F11_FULLSCREEN: ours, never the game's */
+             if (!(l & (1L << 30))) user_toggle_fullscreen(h);
+             return 0;
+@@ -2740,6 +2785,9 @@ static TexEntry *get_texture(const Nv2aTexture *t)
+         static const char *dir; static int init; static uint64_t seen[65536]; static int nseen;
+         if (!init) {
+             init = 1; dir = getenv("RECOMP_TEXDUMP_ALL");
++            /* Explicit opt-in for the offline Eras launcher. It supplies the working directory. */
++            if (!dir && s_eras.active && getenv("NHL_HITZ_RINK_CAPTURE"))
++                dir = "data/rink_capture";
+             if (dir) {   /* textures already in the folder (earlier runs) are not written again */
+                 WIN32_FIND_DATAA fd; char pat[MAX_PATH + 8]; HANDLE fh;
+                 snprintf(pat, sizeof pat, "%s/*.bmp", dir);
+@@ -4404,7 +4452,7 @@ static RenderTarget *s_asp_last;     /* the last presented game image (valid bet
+ static const char k_hlsl_aspect[] =
+ "Texture2D t0 : register(t0);\n"
+ "SamplerState s0 : register(s0);\n"
+-"cbuffer C : register(b0) { float4 src; };\n"
++"cbuffer C : register(b0) { float4 src; float4 club; float4 pulse; };\n"
+ "struct V { float4 p : SV_Position; float2 uv : TEXCOORD0; };\n"
+ "V vs_a(uint id : SV_VertexID) { V o; float2 p = float2((id << 1) & 2, id & 2);\n"
+ "  o.uv = p; o.p = float4(p * float2(2, -2) + float2(-1, 1), 0, 1); return o; }\n"
+@@ -4415,7 +4463,32 @@ static const char k_hlsl_aspect[] =
+ "  for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) {\n"
+ "    float2 o = ((float2(x, y) + 0.5) / float2(nx, ny) - 0.5) * r;\n"
+ "    sum += t0.Sample(s0, (c + o) / src.xy).rgb; }\n"
+-"  return float4(sum / (nx * ny), 1.0); }\n"
++"  float3 rgb = sum / (nx * ny);\n"
++"  if (club.w <= 0.0) return float4(rgb,1);\n"
++"  float2 uv = i.uv;\n"
++"  float2 d = (uv-0.5)*2;\n"
++"  float l = dot(rgb,float3(.2126,.7152,.0722));\n"
++"  float chroma = max(rgb.r,max(rgb.g,rgb.b))-min(rgb.r,min(rgb.g,rgb.b));\n"
++"  float ice = smoothstep(.52,.85,l)*(1-smoothstep(.07,.24,chroma));\n"
++"  float2 dx=float2(.0036,0),dy=float2(0,.0055);\n"
++"  float3 nearCol=(t0.SampleLevel(s0,uv+dx,0).rgb+t0.SampleLevel(s0,uv-dx,0).rgb+\n"
++"                  t0.SampleLevel(s0,uv+dy,0).rgb+t0.SampleLevel(s0,uv-dy,0).rgb)*.25;\n"
++"  float glow=smoothstep(.73,1,dot(nearCol,float3(.2126,.7152,.0722)));\n"
++"  float textureDetail=smoothstep(.055,.30,length(nearCol-rgb));\n"
++"  float rim=smoothstep(.45,.93,max(abs(d.x),abs(d.y)));\n"
++"  float crowd=rim*(1-ice)*smoothstep(.10,.31,l)*(1-smoothstep(.59,.83,l));\n"
++"  float chase=.5+.5*cos(11*uv.x-2.00*pulse.x+3*uv.y);\n"
++"  float section=floor(uv.x*28)+floor(uv.y*22)*41;\n"
++"  float wave=.5+.5*sin(section*31.3+pulse.x*3);\n"
++"  float3 cool=float3(.80,.92,1);\n"
++"  float3 lit=lerp(l.xxx,rgb,1.065);\n"
++"  lit+=.038*(rgb-nearCol)*(1-ice);\n"
++"  lit*=1-.047*rim*(1-ice);\n"
++"  lit+=ice*(float3(-.014,.001,.016)+.019*(1-dot(d,d)*.6));\n"
++"  lit+=cool*glow*.048*smoothstep(.20,.64,l)*(1-l);\n"
++"  lit+=crowd*(.35+.65*textureDetail)*(club.rgb*(.035+.09*pulse.y+.16*pulse.z)*chase+\n"
++"           cool*(.018+.095*pulse.y)*wave);\n"
++"  return float4(lerp(rgb,saturate(lit),club.w),1); }\n"
+ "float4 ps_o(V i) : SV_Target { return t0.Sample(s0, i.uv) * src.x; }\n";
+ static ID3D11Buffer *s_asp_cb;
+ 
+@@ -4439,7 +4512,7 @@ static int aspect_init(void)
+         SUCCEEDED(ID3D11Device_CreateSamplerState(g.dev, &d, &s_asp_smp))) {
+         D3D11_BUFFER_DESC bd;
+         memset(&bd, 0, sizeof bd);
+-        bd.ByteWidth = 16; bd.Usage = D3D11_USAGE_DYNAMIC; bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
++        bd.ByteWidth = 48; bd.Usage = D3D11_USAGE_DYNAMIC; bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+         bd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+         if (SUCCEEDED(ID3D11Device_CreateBuffer(g.dev, &bd, NULL, &s_asp_cb)))
+             s_asp_fail = 0;
+@@ -4700,7 +4773,8 @@ static int present_aspect(RenderTarget *r)
+     {   /* source size and how many source pixels one output pixel covers */
+         D3D11_MAPPED_SUBRESOURCE mp;
+         if (SUCCEEDED(ID3D11DeviceContext_Map(g.ctx, (ID3D11Resource *)s_asp_cb, 0, D3D11_MAP_WRITE_DISCARD, 0, &mp))) {
+-            float c[4];
++            float c[12];
++            ar_constants(c+4,GetTickCount());
+             c[0] = (float)(r->w * (uint32_t)s_scale); c[1] = (float)(r->h * (uint32_t)s_scale);
+             c[2] = c[0] / (float)vw; c[3] = c[1] / (float)vh;
+             memcpy(mp.pData, c, sizeof c);
+@@ -4887,7 +4961,7 @@ static void be_flip(void)
+ #endif
+     if (best) s_net_pic = best;                       /* the connection screen is drawn over it while the game is held */
+     toast_tick();                                     /* the chat pop-up: drawn by present_aspect */
+-    if (best && (aspect_on() || s_scale > 1 || s_stretch || s_smaa_on || (s_q_active && s_ov_swap) || s_ts_on) && !s_asp_fail) {   /* online the menu is drawn over live frames */
++    if (best && (ar_read(&ar_lights) || aspect_on() || s_scale > 1 || s_stretch || s_smaa_on || (s_q_active && s_ov_swap) || s_ts_on) && !s_asp_fail) {   /* online the menu is drawn over live frames */
+         s_asp_busy = 1;
+         if (g.dump_prefix && g.dump_every && (g.flips % g.dump_every) == 0)
+             dump_tex(best->tex, NULL, 0);                 /* the game image, as without the switch */
+diff --git a/native/src/eras_arena.h b/native/src/eras_arena.h
+new file mode 100644
+index 0000000..492b8c4
+--- /dev/null
++++ b/native/src/eras_arena.h
+@@ -0,0 +1,123 @@
++/* Offline presentation only. Disk reads feed short-lived cues, never game state.
++   The graphics and output threads consume the same atomic timestamps. */
++#include <math.h>
++typedef struct { unsigned offset, hash, type; } ArenaCue;
++static ArenaCue ar_list[768];
++static int ar_count;
++static volatile LONG ar_ready,ar_lights,ar_sound,ar_seen,ar_press,ar_home,ar_away,ar_force;
++static float ar_colour[3];
++static LONG ar_read(volatile LONG *p){return InterlockedCompareExchange(p,0,0);}
++static void ar_start(void){
++    const char *mode=getenv("NHL_ERAS_FX"),*c=getenv("NHL_ERAS_COLOR"),*p=getenv("NHL_ERAS_CUES");
++    unsigned rgb=c?(unsigned)strtoul(c,NULL,16):0x87cfff;
++    int i;
++    if(!mode || !strcmp(mode,"off") || ar_read(&ar_ready))return;
++    for(i=0;i<3;i++)ar_colour[i]=(float)((rgb>>(16-8*i))&255)/255.f;
++    if(p){
++        size_t left=strlen(p);
++        while(left>=17 && ar_count<768){
++            ArenaCue a;
++            if(sscanf(p,"%8x%8x%1u",&a.offset,&a.hash,&a.type)!=3 || a.type<1 || a.type>5)break;
++            ar_list[ar_count++]=a;
++            p+=17;left-=17;
++        }
++    }
++    InterlockedExchange(&ar_lights,strcmp(mode,"crowd")!=0);
++    InterlockedExchange(&ar_sound,strcmp(mode,"lights")!=0);
++    InterlockedExchange(&ar_ready,1);
++}
++static void ar_event(unsigned type,DWORD now){
++    if(!now)now=1;
++    InterlockedExchange(&ar_seen,(LONG)now);
++    if(type==2 || type==3)InterlockedExchange(&ar_press,(LONG)now);
++    if(type>=4){
++        volatile LONG *slot=type==5?&ar_home:&ar_away;
++        DWORD last=(DWORD)ar_read(slot);
++        if(!last || now-last>6000)InterlockedExchange(slot,(LONG)now);
++    }
++}
++void eras_audio_read(unsigned offset,const void *buf,unsigned count){
++    int lo=0,hi,i;
++    const unsigned char *b=(const unsigned char*)buf;
++    unsigned h=2166136261u;
++    if(!ar_read(&ar_ready)||count<128||!b||memcmp(b,"RIFF",4))return;
++    if(offset==0xffffffffu){
++        unsigned kind=0;
++        for(i=0;i<128;i++)h=(h^b[i])*16777619u;
++        for(i=0;i<ar_count;i++)if(ar_list[i].hash==h){
++            if(kind && kind!=ar_list[i].type)return;
++            kind=ar_list[i].type;
++        }
++        if(kind) ar_event(kind,GetTickCount());
++        return;
++    }
++    hi=ar_count;
++    while(lo<hi){int mid=lo+(hi-lo)/2;if(ar_list[mid].offset<offset)lo=mid+1;else hi=mid;}
++    if(lo>=ar_count||ar_list[lo].offset!=offset)return;
++    for(i=0;i<128;i++)h=(h^b[i])*16777619u;
++    while(lo<ar_count&&ar_list[lo].offset==offset){
++        if(ar_list[lo].hash==h){ar_event(ar_list[lo].type,GetTickCount());break;}
++        lo++;
++    }
++}
++static float ar_env(volatile LONG *stamp,DWORD now,float duration){
++    DWORD start=(DWORD)ar_read(stamp);
++    float t=(float)(now-start);
++    if(!start || t>=duration)return 0.f;
++    return (t<350.f?t/350.f:1.f)*(1.f-t/duration);
++}
++static float ar_live(DWORD now){
++    DWORD s=(DWORD)ar_read(&ar_seen);
++    float age=(float)(now-s);
++    if(ar_read(&ar_force))return 1.f;
++    if(!s||age>=35000.f)return 0.f;
++    return age<=32000.f?1.f:(35000.f-age)/3000.f;
++}
++static float ar_energy(DWORD now){
++    float goal=ar_env(&ar_home,now,8100.f);
++    float v=goal+.34f*ar_env(&ar_away,now,5100.f)+.23f*ar_env(&ar_press,now,2300.f);
++    return v>1.f?1.f:v;
++}
++static void ar_constants(float *v,DWORD now){
++    int i;
++    for(i=0;i<3;i++)v[i]=ar_colour[i];
++    v[3]=ar_read(&ar_lights)?ar_live(now):0.f;
++    v[4]=(float)(now%120000)*.001f;
++    v[5]=ar_energy(now);v[6]=ar_env(&ar_home,now,8100.f);v[7]=0;
++}
++/* Stereo early reflections and a soft crowd swell. Excitation follows the
++   original mix. No noise is injected into silent samples after the tail dies. */
++void eras_ambience(int16_t *pcm,int frames){
++    static float ring[8192][2],smooth[2],low[2],level,fast,slow,impact,wet;
++    static unsigned pos,rng=13797;
++    DWORD now;
++    float live,excitement;
++    int i,c;
++    if(!ar_read(&ar_ready))return;
++    now=GetTickCount();live=ar_read(&ar_sound)?ar_live(now):0;
++    if(!live && !wet)return;
++    excitement=ar_energy(now);
++    for(i=0;i<frames;i++,pos=(pos+1)&8191){
++        float l=pcm[i*2],r=pcm[i*2+1],amp=.5f*(fabsf(l)+fabsf(r));
++        fast+=.0015f*(amp-fast);slow+=.000028f*(amp-slow);
++        if(fast>slow*2.4f+900.f)impact=.14f;
++        impact*=.999969f;
++        wet+=.00018f*(live-wet);
++        level+=.00014f*((excitement+impact)*wet-level);
++        for(c=0;c<2;c++){
++            float x=c?r:l;
++            float early=ring[(pos-(c?1831:1423))&8191][1-c];
++            float tail=ring[(pos-(c?5347:6089))&8191][c];
++            float space=.55f*early+.45f*tail;
++            float y,noise;
++            ring[pos][c]=.64f*x+.36f*space;
++            rng=1664525u*rng+1013904223u;
++            noise=((float)(rng>>16)-32768.f)/32768.f;
++            smooth[c]+=.19f*(noise-smooth[c]);low[c]+=.052f*(smooth[c]-low[c]);
++            y=x+wet*(.06f+.13f*level)*space+
++                level*(smooth[c]-low[c])*(slow>3600.f?3600.f:slow)*.72f;
++            pcm[2*i+c]=(int16_t)(y>32767.f?32767.f:y< -32768.f?-32768.f:y);
++        }
++    }
++    if(!live && wet<.0001f){wet=level=slow=fast=impact=0;memset(ring,0,sizeof ring);}
++}
+diff --git a/native/src/hitz_eras.h b/native/src/hitz_eras.h
+new file mode 100644
+index 0000000..48b0afd
+--- /dev/null
++++ b/native/src/hitz_eras.h
+@@ -0,0 +1,132 @@
++/* Offline exhibition roster picker. Enabled only for children of play_eras.py.
++ * The guest caches team data early. Submit two IDs on a deliberate restart,
++ * and let the launcher verify the new tables before the next process starts. */
++#ifndef HITZ_ERAS_H
++#define HITZ_ERAS_H
++
++#include "../ui/nhl_ui.h"
++#include <stdio.h>
++#include <string.h>
++
++enum { ERAS_CLASSIC=30, ERAS_TOTAL=62, ERAS_ROWS=5, ERAS_CANCEL=7, ERAS_APPLY=8 };
++enum { ERAS_REDRAW=0, ERAS_CLOSE=1, ERAS_SUBMIT=2 };
++typedef struct {
++    int active, initial[2], pick[2], base, initial_base, armed;
++    char live[2][64];
++} HitzEras;
++
++/* Stable order shared with eras.KEYS. */
++static const char *const eras_code[ERAS_TOTAL] = {
++    "ANA","ATL","BOS","BUF","CGY","CAR","CHI","COL","CBJ","DAL","DET","EDM","FLA","LAK","MIN",
++    "MTL","NSH","NJD","NYI","NYR","OTT","PHI","PHX","PIT","SJS","STL","TBL","TOR","VAN","WSH",
++    "ANA","BOS","BUF","CAR","CBJ","CGY","CHI","COL","DAL","DET","EDM","FLA","LAK","MIN","MTL",
++    "NJD","NSH","NYI","NYR","OTT","PHI","PIT","SEA","SJS","STL","TBL","TOR","UTA","VAN","VGK","WPG","WSH"
++};
++static const char *const eras_name[ERAS_TOTAL] = {
++    "Mighty Ducks","Atlanta","Boston","Buffalo","Calgary","Carolina","Chicago","Colorado","Columbus","Dallas",
++    "Detroit","Edmonton","Florida","Los Angeles","Minnesota","Montreal","Nashville","New Jersey","NY Islanders",
++    "NY Rangers","Ottawa","Philadelphia","Phoenix","Pittsburgh","San Jose","St. Louis","Tampa Bay","Toronto",
++    "Vancouver","Washington",
++    "Anaheim Ducks","Boston","Buffalo","Carolina","Columbus","Calgary","Chicago","Colorado","Dallas",
++    "Detroit","Edmonton","Florida","Los Angeles","Minnesota","Montreal","New Jersey","Nashville","NY Islanders",
++    "NY Rangers","Ottawa","Philadelphia","Pittsburgh","Seattle","San Jose","St. Louis","Tampa Bay","Toronto",
++    "Utah","Vancouver","Vegas","Winnipeg","Washington"
++};
++
++static const char *eras_season(int club)
++{
++    return club<ERAS_CLASSIC ? "2003-04" : "2026-27";
++}
++
++static void eras_reset(HitzEras *e)
++{
++    e->pick[0]=e->initial[0];
++    e->pick[1]=e->initial[1];
++    e->base=e->initial_base;
++    e->armed=0;
++}
++
++static void eras_init(HitzEras *e,const char *request)
++{
++    int a,b,base;
++    char check[32];
++    memset(e,0,sizeof *e);
++    if (!request || sscanf(request,"v1,%2d,%2d,%1d",&a,&b,&base)!=3 ||
++        a<0 || a>=ERAS_TOTAL || b<0 || b>=ERAS_TOTAL || a==b || (base!=0 && base!=1)) return;
++    snprintf(check,sizeof check,"v1,%d,%d,%d",a,b,base);
++    if (strcmp(request,check)!=0) return;
++    e->initial[0]=a;
++    e->initial[1]=b;
++    e->initial_base=base;
++    e->active=1;
++    snprintf(e->live[0],sizeof e->live[0],"%s   %s",eras_season(a),eras_name[a]);
++    snprintf(e->live[1],sizeof e->live[1],"%s   %s",eras_season(b),eras_name[b]);
++    eras_reset(e);
++}
++
++static void eras_fill(HitzEras *e,NuiSettings *u)
++{
++    int i;
++    static const char *const labels[]={"Away season","Away club","Home season","Home club","Other clubs","Loaded away","Loaded home"};
++    for (i=0;i<7;i++) u->rows[i].label=labels[i];
++    for (i=0;i<2;i++) {
++        int pick=e->pick[i];
++        u->rows[2*i].value=eras_season(pick);
++        u->rows[2*i+1].value=eras_name[pick];
++        u->rows[2*i+1].note=eras_code[pick];
++        u->rows[5+i].note=e->live[i];
++    }
++    u->rows[4].value=e->base?"2026-27":"2003-04";
++    u->nrows=7;
++    u->buttons[0]="CANCEL";
++    u->buttons[1]=e->armed?"PRESS AGAIN":"RESTART";
++    u->nbuttons=2;
++    u->help=e->pick[0]==e->pick[1]?"Choose different clubs or seasons.":
++            e->armed?"Unsaved play will be lost. Restart?":"Restart to load teams. Pick them in Exhibition.";
++}
++
++static void eras_change(HitzEras *e,int row,int step)
++{
++    int side,old,lo,count,j;
++    e->armed=0;
++    if (row==4) { e->base=!e->base; return; }
++    if (row<0 || row>=4) return;
++    side=row/2;
++    old=e->pick[side];
++    if ((row&1)==0) {
++        lo=old<ERAS_CLASSIC?ERAS_CLASSIC:0;
++        count=lo?ERAS_TOTAL-ERAS_CLASSIC:ERAS_CLASSIC;
++        for (j=lo;j<lo+count;j++) {
++            if (!strcmp(eras_code[old],eras_code[j])) { e->pick[side]=j; return; }
++        }
++        e->pick[side]=lo;
++    } else {
++        lo=old<ERAS_CLASSIC?0:ERAS_CLASSIC;
++        count=lo?ERAS_TOTAL-ERAS_CLASSIC:ERAS_CLASSIC;
++        e->pick[side]=lo+(old-lo+count+step)%count;
++    }
++}
++
++/* Move the focus, adjust a value, or activate a button. Row -1 is the tab bar. */
++static int eras_action(HitzEras *e,int *sel,int dx,int dy,int enter)
++{
++    if (dy) {
++        e->armed=0;
++        if (dy<0) *sel=(*sel>=ERAS_CANCEL)?ERAS_ROWS-1:*sel-1;
++        else if (*sel<ERAS_CANCEL) *sel=(*sel==ERAS_ROWS-1)?ERAS_CANCEL:*sel+1;
++    } else if (*sel>=ERAS_CANCEL) {
++        if (dx) { *sel=dx<0?ERAS_CANCEL:ERAS_APPLY; e->armed=0; }
++        if (enter && *sel==ERAS_CANCEL) return ERAS_CLOSE;
++        if (enter && *sel==ERAS_APPLY && e->pick[0]!=e->pick[1]) {
++            if (e->armed) return ERAS_SUBMIT;
++            e->armed=1;
++        }
++    } else if (dx || enter) eras_change(e,*sel,dx?dx:1);
++    return ERAS_REDRAW;
++}
++
++static unsigned eras_result(const HitzEras *e)
++{
++    return 0x45520000u | (unsigned)(e->base<<12) | (unsigned)(e->pick[0]<<6) | (unsigned)e->pick[1];
++}
++#endif

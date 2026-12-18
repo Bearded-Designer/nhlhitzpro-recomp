@@ -1,0 +1,128 @@
+{
+  "id": "45cb06c4-dc6f-56c5-8d5e-e246e56f9ba0",
+  "revision": 0,
+  "last_node_id": 3,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "HitzListenV1",
+      "title": "Source   /   Original Hitz audio",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        420,
+        96
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "source",
+          "type": "AUDIO",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HitzListenV1"
+      },
+      "widgets_values": [
+        "finish  /  Broadcast • goal shout"
+      ],
+      "color": "#17374e",
+      "bgcolor": "#142639"
+    },
+    {
+      "id": 2,
+      "type": "PreviewAudio",
+      "title": "Listen   /   Goal call",
+      "pos": [
+        500,
+        0
+      ],
+      "size": [
+        360,
+        121
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
+      "widgets_values": [],
+      "color": "#196051",
+      "bgcolor": "#13322d"
+    },
+    {
+      "id": 3,
+      "type": "Note",
+      "title": "00   /   Audio check",
+      "pos": [
+        0,
+        211
+      ],
+      "size": [
+        860,
+        135
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "Run once and press play. You should hear an original goal call. Try groan for the analyst or home for the arena PA.\n\nThis only checks the connection to your reference recordings. Open 01 to generate a new performance."
+      ],
+      "color": "#293843",
+      "bgcolor": "#19242e"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1,
+      "offset": [
+        65,
+        95
+      ]
+    }
+  },
+  "version": 0.4
+}

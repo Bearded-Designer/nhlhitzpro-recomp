@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home ice • Hitz Eras 26–27</title>
+<style>
+*{box-sizing:border-box}body{--hl:#fb5c16;--base:#201e21;color:white;background:#070f19;font-family:Inter,"Segoe UI",Arial,sans-serif;margin:0;min-height:100vh}
+.wrap{max-width:1210px;margin:auto;width:94%}header{border-bottom:1px solid #2a3643;background:#0f1a28}header .wrap,.top,nav,.switch,.strip,.meta,.foot,.toggles{display:flex;align-items:center;justify-content:space-between;gap:10px}header .wrap{min-height:58px}strong{font-size:22px;letter-spacing:-1px;font-weight:1000;font-style:italic}strong b{color:#9fd9ef}small,.caps,.idx{font:bold 11px/1.4 "Segoe UI",sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#a5bbce}
+.top{padding:25px 0 19px;flex-wrap:wrap;gap:20px}.pre{display:flex;gap:10px;align-items:center}.pre:before{content:'';display:inline-block;width:22px;height:6px;transform:skew(-22deg);background:var(--hl)}
+h1{font-size:clamp(25px,3.5vw,45px);font-weight:800;letter-spacing:-1.5px;margin:4px 0 2px;line-height:1.1}#city{color:#abc3d6;font-size:15px}
+button,select{background:#132234;border:1px solid #324960;color:#f5f9fe;border-radius:8px;padding:11px 14px;cursor:pointer;font:600 14px "Segoe UI",Arial,sans-serif;min-height:42px}
+select{width:225px;max-width:100%}button:hover,select:hover{background:#253f58}button:focus-visible,select:focus-visible{outline:3px solid #b7edff;outline-offset:3px}
+nav{gap:6px}nav button{font-size:20px;padding:7px 14px}.strip{align-items:stretch;flex-direction:column;gap:0;border-radius:16px;overflow:hidden;background:#111f2e;border:1px solid #273a4c}.meta{padding:10px 17px;background:linear-gradient(115deg,var(--base),#112034 65%)}.idx{color:white;letter-spacing:2px}.switch{gap:4px}.switch button{font-size:13px;min-height:33px;padding:6px 13px;background:#10192588;border:1px solid #6f8da666}.switch [aria-pressed=true]{background:#eaf6ff;color:#0e1925}
+#rink{background:#07101a}#rink>svg,img{width:100%;display:block}.meta strong{font-size:18px}#rink>svg{width:auto;max-width:100%;height:auto;max-height:63vh;display:block;margin:auto}
+#arts{display:grid;grid-template-columns:36% 1fr;gap:4%;align-items:center;padding:30px;background:radial-gradient(ellipse at left,#273b56,#0c1827)}#arts[hidden],#rink[hidden]{display:none}
+#arts img{margin:10px 0 18px}#arts div>img:last-child{margin-bottom:0}#arts span{display:block}.foot{padding:14px 18px;flex-wrap:wrap;font-size:14px;line-height:1.5}.foot b{font-size:14px}.foot span{color:#8facc3;padding-right:7px}p{font-size:13px;line-height:1.6;color:#a9bdce;margin:15px 4px 27px}a{color:#cae6fa}#grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-bottom:24px}#grid button{padding:9px 8px;font-size:11px;letter-spacing:1.5px}#grid img{width:78%;margin:0 auto 6px}#grid [aria-current=true]{border-color:var(--hl);box-shadow:inset 0 -4px var(--hl)}#grid[hidden]{display:none}#viewAll{min-height:33px;padding:6px 12px;font-size:12px}
+@media(max-width:780px){.top{gap:15px;padding:16px 0}nav{width:100%}select{flex:1;width:110px}.meta{padding:10px}.meta strong{font-size:14px}.switch button{padding:5px 9px}.foot{font-size:13px;gap:4px;padding:11px 14px;display:grid}.foot b{font-size:13px}.foot span{display:inline}#arts{grid-template-columns:100%;gap:13px;padding:17px}#arts>div:first-child img{max-width:260px;margin:auto;padding:14px 0}#grid{grid-template-columns:repeat(4,1fr)}small{font-size:10px}.idx{font-size:10px;letter-spacing:1px}strong{font-size:18px}}
+</style>
+<header><div class="wrap"><strong>HITZ <b>ERAS</b></strong><small>Home ice &nbsp; / &nbsp; 2026–27</small><button id="viewAll" aria-expanded="false">All 32 teams</button></div></header>
+<main class="wrap">
+<div class="top"><div aria-live="polite"><div class="pre caps" id="team"></div><h1 id="venue">Home ice</h1><div id="city"></div></div>
+<nav aria-label="Team selection"><button id="prev" aria-label="Previous club">←</button><select id="choose" aria-label="Home club"></select><button id="next" aria-label="Next club">→</button></nav></div>
+<div id="grid" hidden></div>
+<section class="strip"><div class="meta"><span id="count" class="idx"></span><div class="switch"><button id="view" aria-pressed="true">Full rink</button><button id="detail" aria-pressed="false">Artwork</button></div></div>
+<div id="rink"></div><div id="arts" hidden>
+<div><span class="caps">Center ice &nbsp; · &nbsp; 1024 × 1024</span><img id="center" alt="Center ice artwork"></div>
+<div><span class="caps">Arena ribbon &nbsp; · &nbsp; 2048 × 256</span><img id="ribbon" alt="Home team ribbon"><span class="caps">Dasherboards &nbsp; · &nbsp; 2048 × 256</span><img id="boards" alt="Custom sponsor strip"></div></div>
+<div class="foot"><div><span>Club partner</span><b id="partner"></b></div><div><span>League partners</span><b>Expedia &nbsp; / &nbsp; DoorDash</b></div></div></section>
+<p>Design preview for the Windows mod. These original marks and sponsor layouts illustrate the graphics before they are matched to the game’s surfaces. The rink drawing shows suggested placement. Club partners include jersey and helmet sponsors. Use ← and → to change teams.</p>
+</main>
+<template id="layout"><!--RINK--></template>
+<script>
+'use strict';
+const cards=/*CARDS*/[];
+const $=s=>document.getElementById(s);
+let index=0;
+function selectTeam(n){
+ index=(n+cards.length)%cards.length;
+ const t=cards[index];
+ document.body.style.setProperty('--hl','#'+t.accent);
+ document.body.style.setProperty('--base','#'+t.primary);
+ $('count').textContent=t.code+'   /   '+String(index+1).padStart(2,'0')+' OF 32';
+ $('choose').selectedIndex=index;
+ $('team').textContent=t.name;
+ $('venue').textContent=t.venue;
+ $('city').textContent=t.city+', '+t.region;
+ $('partner').textContent=t.partner;
+ const drawing=$('layout').content.firstElementChild.cloneNode(true);
+ for(const el of drawing.querySelectorAll('[stroke="%%ACCENT%%"]'))el.setAttribute('stroke','#'+t.accent);
+ for(const el of drawing.querySelectorAll('image')){
+   const k=el.getAttributeNS('http://www.w3.org/1999/xlink','href').replaceAll('%','').toLowerCase();
+   el.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',t[k]);
+ }
+ $('rink').replaceChildren(drawing);
+ for(const r of ['center','ribbon','boards']) $(r).src=t[r];
+ [...$('grid').children].forEach((b,j)=>b.setAttribute('aria-current',j===index));
+}
+function tog(on){
+ $('arts').hidden=!on;$('rink').hidden=on;$('view').setAttribute('aria-pressed',!on);$('detail').setAttribute('aria-pressed',on);
+}
+function grid(on){$('grid').hidden=!on;$('viewAll').setAttribute('aria-expanded',on);$('viewAll').textContent=on?'Close teams':'All 32 teams'}
+cards.forEach((v,j)=>{
+ $('choose').add(new Option(v.name,v.code));
+ const b=document.createElement('button'),img=new Image();
+ img.src=v.center;img.alt='';b.append(img,v.code);b.title=v.name;b.setAttribute('aria-label',v.name);
+ b.onclick=()=>{selectTeam(j);grid(false);$('choose').focus({preventScroll:true});window.scrollTo(0,0)};$('grid').append(b);
+});
+$('viewAll').onclick=()=>grid($('grid').hidden);
+$('choose').onchange=()=>selectTeam($('choose').selectedIndex);
+$('prev').onclick=()=>selectTeam(index-1);$('next').onclick=()=>selectTeam(index+1);
+$('view').onclick=()=>tog(false);$('detail').onclick=()=>tog(true);
+window.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowRight')selectTeam(index+1);
+ if(e.key==='ArrowLeft')selectTeam(index-1);
+ if(e.key==='Escape')grid(false);
+});
+selectTeam(0);
+</script></html>

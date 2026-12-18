@@ -1,0 +1,223 @@
+{
+  "id": "7b05b247-678d-5984-8f86-23a8934e2706",
+  "revision": 0,
+  "last_node_id": 5,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "HitzBanterV1",
+      "title": "01   /   Len and Gus    •    Replay",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        460,
+        340
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "len_voice",
+          "type": "HITZ_ACTOR",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "gus_voice",
+          "type": "HITZ_ACTOR",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "script",
+          "type": "HITZ_SCRIPT",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HitzBanterV1"
+      },
+      "widgets_values": [
+        "The Penalty Box",
+        "react-1506  /  Ugly goal • replay  /  7.4 s",
+        "Len | Can we see that goal again?\nGus | Give the goalie a minute. He missed it the first time.",
+        1,
+        "Voice + delivery"
+      ],
+      "color": "#17374e",
+      "bgcolor": "#142639"
+    },
+    {
+      "id": 2,
+      "type": "HitzMixV1",
+      "title": "Render   /   Timing and destination",
+      "pos": [
+        525,
+        0
+      ],
+      "size": [
+        365,
+        205
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "script",
+          "type": "HITZ_SCRIPT",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HitzMixV1"
+      },
+      "widgets_values": [
+        260,
+        0,
+        0,
+        "Audition only"
+      ],
+      "color": "#453464",
+      "bgcolor": "#2b243e"
+    },
+    {
+      "id": 3,
+      "type": "PreviewAudio",
+      "title": "Listen   /   Your take",
+      "pos": [
+        950,
+        0
+      ],
+      "size": [
+        310,
+        121
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
+      "widgets_values": [],
+      "color": "#196051",
+      "bgcolor": "#13322d"
+    },
+    {
+      "id": 4,
+      "type": "Note",
+      "title": "Writing the exchange",
+      "pos": [
+        0,
+        419
+      ],
+      "size": [
+        460,
+        174
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "Use one to four lines. Try 300 ms before the punchline. To try another read, raise take_number.\n\nFor a different situation, clear the dialogue box to load its built-in script or write your own."
+      ],
+      "color": "#293843",
+      "bgcolor": "#19242e"
+    },
+    {
+      "id": 5,
+      "type": "Note",
+      "title": "Keep the read you heard",
+      "pos": [
+        525,
+        308
+      ],
+      "size": [
+        365,
+        197
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "Run with Audition only, then play the result.\n\nTo keep it, change only destination to Use in game and run again. Reset to Audition only before editing.\n\nNew WAVs appear in GamePacks/box."
+      ],
+      "color": "#293843",
+      "bgcolor": "#19242e"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "HITZ_SCRIPT"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        65,
+        95
+      ]
+    }
+  },
+  "version": 0.4
+}

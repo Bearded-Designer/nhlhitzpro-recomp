@@ -1,0 +1,161 @@
+{
+  "id": "cb6cbb14-da2a-5e1b-a8b7-258e143275a6",
+  "revision": 0,
+  "last_node_id": 4,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "HitzOvernightV2",
+      "title": "06   /   Sound check     •     24 per cast",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        490,
+        320
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "listen",
+          "type": "AUDIO",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HitzOvernightV2"
+      },
+      "widgets_values": [
+        "Both casts",
+        "Sound check (24 per cast)",
+        "4",
+        "Voice + delivery",
+        210,
+        2,
+        "WAVs only",
+        true
+      ],
+      "color": "#17374e",
+      "bgcolor": "#142639"
+    },
+    {
+      "id": 2,
+      "type": "PreviewAudio",
+      "title": "Listen   /   Sound check",
+      "pos": [
+        580,
+        0
+      ],
+      "size": [
+        440,
+        121
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
+      "widgets_values": [],
+      "color": "#196051",
+      "bgcolor": "#13322d"
+    },
+    {
+      "id": 3,
+      "type": "Note",
+      "title": "Start here",
+      "pos": [
+        580,
+        218
+      ],
+      "size": [
+        440,
+        206
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "Run once to hear six reactions and 18 player calls per cast. Listen for clipped names or a flat delivery.\n\nEdit Spoken_first or Spoken_last in Overnight/Pronunciations.csv and rerun to hear a correction.\n\nWorkflow 07 reuses these reads when the settings match."
+      ],
+      "color": "#293843",
+      "bgcolor": "#19242e"
+    },
+    {
+      "id": 4,
+      "type": "Note",
+      "title": "Your existing kit",
+      "pos": [
+        0,
+        410
+      ],
+      "size": [
+        490,
+        121
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "Use the same cast and delivery in the overnight workflow. The sound check stays in Overnight/SoundCheck. Existing game recordings are preserved."
+      ],
+      "color": "#293843",
+      "bgcolor": "#19242e"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.95,
+      "offset": [
+        65,
+        95
+      ]
+    }
+  },
+  "version": 0.4
+}

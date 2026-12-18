@@ -1,0 +1,8 @@
+# Preserve exact hashes in the packaged media manifest and original scripts.
+*.json -text
+*.patch -text
+*.extra.part* binary
+*.dds.z binary
+*.cmd -text
+*.ps1 -text
+*.command text eol=lf

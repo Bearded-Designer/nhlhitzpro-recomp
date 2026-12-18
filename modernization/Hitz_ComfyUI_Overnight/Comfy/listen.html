@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hitz Eras • Listen to recordings</title>
+<style>
+*{box-sizing:border-box}body{background:#0b121a;color:#eef3fa;font:15px/1.5 system-ui;margin:0}main{width:min(1050px,94vw);margin:0 auto;padding:30px 0}
+header,.row,.tools,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid #304157;padding:0 0 17px;font-weight:600}header b{font:italic 950 30px/1.2 system-ui;letter-spacing:-1.4px}em,small,#pos{color:#b4f861}small{letter-spacing:1.2px;font-weight:700}
+.tools{margin:22px auto}.tools input{flex:2 1 230px;min-width:130px}.tools select{flex:1 0 auto}button,select,input{font:inherit;border-radius:8px;padding:10px 13px;border:1px solid #35475c;color:inherit;background:#172538}button{font-weight:620;cursor:pointer}button:hover{background:#253c51}button:disabled{opacity:.4;cursor:auto}input:focus,select:focus,button:focus-visible{outline:2px solid #b4f861}
+#next{background:#b4f861;color:#0b181e;border-color:transparent}.frame{background:#132133;padding:25px;border-radius:14px;border:1px solid #27384c}h1{font-size:clamp(25px,5vw,38px);margin:9px 0 16px;line-height:1.2;letter-spacing:-1.2px}#script{white-space:pre-line;font-size:18px;margin-bottom:12px}#note{color:#ffc984;font-weight:600}audio{width:100%;margin:10px 0 14px}#tag,footer{color:#a7bacf}#tag{font-size:13px;letter-spacing:.4px}#matches{display:grid;gap:6px;margin-top:18px}#matches button{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:8px;text-align:left;font-size:14px}#matches button span:last-child{color:#a7bacf;text-align:right}#matches .playing{border-color:#b4f861;background:#203933}footer{margin:18px 0 0;font-size:13px}#metadata{overflow-wrap:anywhere}input[type=checkbox]{accent-color:#b4f861}label{cursor:pointer}@media(max-width:620px){#matches button{grid-template-columns:110px 1fr}#matches button span:last-child{display:none}.frame{padding:15px}}
+</style></head>
+<body><main>
+<header><b>HITZ <em>ERAS</em></b><small>RECORDING REVIEW</small></header>
+<div class="tools"><input id="query" placeholder="Search player, team, cue or script" aria-label="Search"><select id="cast" aria-label="Cast"><option value="">All casts</option><option value="hitz">Hitz reference</option><option value="box">The Penalty Box</option></select>
+<select id="style" aria-label="Type"><option value="all">All recordings</option><option value="flag">Needs review</option><option value="name">Last names</option><option value="up">Excited names</option><option value="goal">Arena goal names</option><option value="full">Full names</option><option value="reaction">Game reactions</option><option value="scene">Preview scenes</option></select></div>
+<section class="frame"><div class="row"><b id="tag"></b><span id="pos"></span></div>
+<h1 id="label"></h1><div id="script"></div><div id="note"></div>
+<audio controls id="audio" preload="metadata"></audio><div class="row"><div class="row"><button id="prev">Previous</button><button id="next">Next read →</button></div><label><input type="checkbox" id="auto"> Play through list</label></div></section>
+<div id="matches"></div>
+<footer><span id="metadata"></span><span>Reads the WAVs in the active kit</span></footer></main>
+<script>
+const data=__JOB_ROWS__;
+const $=id=>document.getElementById(id),audio=$('audio'),who=p=>p==='box'?'The Penalty Box':'Hitz reference';
+let rows=[],ix=0;
+const exists=r=>r&&r[3]!=='Failed'&&r[3]!=='Protected issue';
+function render(play=false){
+ audio.pause();audio.removeAttribute('src');audio.load();
+ let r=rows[ix];$('pos').textContent=(r?ix+1:0)+' / '+rows.length;
+ $('label').textContent=r?r[2]:'No matching recordings';
+ $('tag').textContent=r?who(r[0])+'   /   '+r[1]+'   /   '+r[3]:'';
+ $('script').textContent=r?r[8].split(' / ').join('\n'):'Change the search or filter to see more.';
+ $('note').textContent=r?r[5]:'';
+ $('metadata').textContent=r?r[7]:'';
+ $('prev').disabled=ix===0;$('next').disabled=ix>=rows.length-1;
+ if(exists(r)){audio.src='../../../'+r[7].replaceAll('\\','/');if(play)audio.play().catch(()=>{});}
+ let list=$('matches');list.replaceChildren();
+ for(let i=Math.max(0,ix-2);i<Math.min(rows.length,ix+8);i++){
+  let item=rows[i],btn=document.createElement('button');if(i===ix)btn.className='playing';
+  for(let val of [item[1],item[2]+(item[5]?'   •   Check':''),who(item[0])]){let el=document.createElement('span');el.textContent=val;btn.append(el);}
+  btn.onclick=()=>{ix=i;render(true)};list.append(btn)
+ }
+}
+function filter(){
+ const c=$('cast').value,t=$('style').value,q=$('query').value.toLowerCase().trim();
+ rows=data.filter(r=>(!c||r[0]===c)&&(!q||(r[1]+' '+r[2]+' '+r[8]).toLowerCase().includes(q))&&
+ (t==='all'||(t==='flag'&&!!r[5])||(t==='reaction'&&r[1].startsWith('react-'))||(t==='scene'&&r[2]==='Preview only')||(/^[A-Z]+-\d+-/.test(r[1])&&r[1].endsWith('-'+t))));
+ ix=0;render()
+}
+$('query').oninput=filter;$('cast').onchange=filter;$('style').onchange=filter;
+$('prev').onclick=()=>{if(ix>0){ix--;render(true)}};$('next').onclick=()=>{if(ix<rows.length-1){ix++;render(true)}};
+audio.onended=()=>{if($('auto').checked){let n=ix+1;while(n<rows.length&&!exists(rows[n]))n++;if(n<rows.length){ix=n;render(true)}}};
+filter();
+</script></body></html>

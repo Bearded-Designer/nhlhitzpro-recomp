@@ -1,0 +1,145 @@
+OVERNIGHT BATCH RECORDING
+Start with OVERNIGHT.txt for workflows 06 and 07, including updates to a previous kit.
+
+HITZ ERAS    /    COMFYUI AND PRERECORDED COMMENTARY
+Windows • Local RTX 4090 recording • Offline Exhibition playback
+
+THE SHORT VERSION
+
+Make a WAV on the 4090, listen to it, then keep the exact take. Export once
+with Pack_For_Play.cmd. Close ComfyUI. The game picks prerecorded clips
+using its existing speech events. No speech engine runs during the game.
+
+FIRST SETUP
+
+1. Extract this entire ZIP to a short, writable folder. Keep the folder there.
+   A fresh setup needs 64-bit Python 3.12 or 3.11 and an NVIDIA driver. Run
+   Setup_4090.cmd once. It downloads about 9 GB of Qwen model files plus the
+   Python runtime packages. Generation then works offline, with no API key.
+
+   Already set up Hitz_Voices_4090? Skip Setup here. The installer below can
+   point to your existing kit and reuse its models, voices and WAVs.
+
+2. Close ComfyUI. Run Install_ComfyUI.cmd in this folder. If there is no .venv
+   here, paste the full path to your previously installed Hitz_Voices_4090
+   folder when prompted, or press Enter to use this folder for the audio check.
+   Select your active ComfyUI custom_nodes folder in the folder picker.
+   On Windows portable this is usually ComfyUI_windows_portable\ComfyUI\custom_nodes.
+   For Desktop choose the custom_nodes folder under your ComfyUI user installation.
+
+   The installer copies three Python files and a local path setting into
+   custom_nodes\HitzAnnouncerStudio. It makes no pip changes to ComfyUI.
+   The recording kit runs speech generation separately, then exits. To reconnect
+   after moving the kit, rerun Install_ComfyUI.cmd. Windows Python environments
+   are best installed in their final location.
+
+3. Restart local ComfyUI. Open the Workflows folder in this download and drag
+   00_Check_Audio.json onto the canvas. Press Run, then press play in the
+   preview. You should hear a Hitz goal call from the supplied game recordings.
+   This checks the node connection and audio preview without loading a model.
+
+4. Drag 01_Len_and_Gus.json onto the canvas. Keep destination at Audition only.
+   Press Run once. The first new take builds the cast and loads the speech model.
+   Play the result. For a different read, raise take_number. To change only
+   the comic timing, edit pause_ms. Unchanged speech is reused from disk.
+
+5. Like that take? Change ONLY destination to Use in game and press Run again.
+   The approved WAV is copied exactly from your audition into the active kit.
+   For the first workflow the path is GamePacks\box\react-1506.wav.
+   Go back to Audition only before editing. If the voice, dialogue, trims or
+   pause have changed, run an audition first. Replaced files are backed up in
+   Backups\Comfy. An audition stays in Takes even if you never approve it.
+
+6. For more lines, use Make_Pilot.cmd in the active kit. Choose 1 for Len and
+   Gus, 2 for Hitz reference or 3 for both. Then choose 2 for all 49 pilot cues
+   per cast. This batch automatically fills unsaved cues and preserves your
+   active WAVs. Listen to Listen_box.wav or Listen_hitz.wav. The batch step is
+   optional. Even one approved line can be exported. For a whole team, see
+   START_HERE.txt. Close other recording tools before a batch.
+
+PLAY WITHOUT THE RECORDING SOFTWARE
+
+7. In THIS new download run Pack_For_Play.cmd. It also works when the installer
+   points at your earlier kit. Find the dated Hitz_Playback ZIP in the active
+   kit folder shown in the console. The export contains the approved 24 kHz
+   PCM WAVs, their prepared Xbox ADPCM equivalents, a small launcher and
+   WAV_Index.csv. It leaves out all speech models, generation code, ComfyUI
+   and unused takes. The index reports any files skipped for timing or format.
+
+8. Close ComfyUI, Studio and any other Eras picker. Extract the playback ZIP
+   into a new folder on the same PC or a different Windows gaming PC.
+   Run Play_With_Voices.cmd inside Hitz_Playback. Choose the broadcast, then
+   the extracted Hitz_Eras folder from Test 03, 04 or 05 and your clean US
+   recomp folder if prompted. This uses Windows Python 3.9+ for the launcher.
+   The playback copy needs no model downloads, pip packages or Internet access.
+
+   Start a fresh offline Exhibition in the Eras picker. For the 49-cue pilot,
+   try modern Pittsburgh visiting modern Edmonton. The voice launcher makes
+   a separate Hitz Eras - Voice Booth game copy. The Eras picker may stay open
+   for matchup selection. The game plays clips from its normal sound banks.
+   It does not synthesize words or poll an audio server. Keep the output WAVs
+   and Cache together. If you want to change something, edit in the recording
+   kit, export again and extract the new ZIP separately.
+
+   It is also fine to launch straight from the full kit after recording.
+   Pack_For_Play is useful when you want a clean playback-only installation.
+
+WHAT THE OTHER WORKFLOWS DO
+
+02_Hitz_Reference    Hear the original goal voice and a new call side by side.
+                     Choose Voice only if the delivery copies unwanted words.
+03_Player_Names      Choose from 736 slots and nine reading styles. Use a spoken
+                     override for pronunciation. It replaces the whole read.
+04_Design_A_Cast     Edit the two original actor descriptions, sample sentences
+                     or casting numbers. The sample sets the voice. The dialogue
+                     field contains what you will hear in the game.
+05_Home_Crowd        Try a biased local radio host and an ex-goalie. This is an
+                     alternate design in the same two role slots as Len and Gus.
+
+In the dialogue box use one to four lines. Each line begins with a role, a
+vertical bar and the words. Clear the box to load the chosen event's default.
+When you choose another event, clear the example text or replace it.
+
+    Len | Gus, what do you call that defensive formation?
+    Gus | Open house.
+    Len | How do you beat it?
+    Gus | Just walk in.
+
+Voice tags for Hitz reference are flow, intro, rush, finish, explain, groan,
+laugh, pa and home. The two arena voices are shared across both casts.
+The full exchange is one game cue so the punchline follows the setup.
+Separate parts are in Takes\<pack>\Stems. The audition WAV includes your trim.
+
+Use in game activates only this cue. In workflows 04 and 05 the longer
+destination ending in "keep designed voices for future batches" also saves
+the connected actors as the defaults for new Len and Gus lines. It does not
+redub previously saved calls. Save your edited ComfyUI graph with a new name
+if you want to keep your settings. Casting drafts stay in Cast\Options.
+
+LIMITS AND TROUBLESHOOTING
+
+• This is a pilot using 33 existing reaction slots and the modern roster.
+  Untouched calls continue with the Eras audio. The game decides which
+  variation to play. A line may not fire in every game. There is no new
+  live conversational logic or mid-game cast switch.
+• If a node is missing, check that HitzAnnouncerStudio is in the custom_nodes
+  directory used by the running local instance. Restart the backend and reload
+  the interface. Leave Preview Audio connected when running each workflow.
+• If CUDA memory is low, unload large video or image models and queue one
+  voice job at a time. The first job for each new take can take longer because
+  it loads the model. The worker exits after the job to release VRAM.
+• Keep live names within 2.2 s and arena calls within 3.2 s. Match event timing
+  to the displayed duration. Shorten the line or trim silence if a save fails.
+• To remove the ComfyUI integration, close ComfyUI and move HitzAnnouncerStudio
+  out of custom_nodes. Your kit and exported WAVs stay where they are.
+
+Validation included the workflow schema, node wiring, WAV approvals, timing,
+export and Eras speech tables with sample audio. Actual GPU synthesis, the
+live ComfyUI interface and Windows game audio were not run on the build host.
+This download provides source reference clips and scripts. Your PC creates
+the new performances.
+
+Reference material
+https://docs.comfy.org/installation/install_custom_node
+https://docs.comfy.org/built-in-nodes/PreviewAudio
+https://github.com/QwenLM/Qwen3-TTS

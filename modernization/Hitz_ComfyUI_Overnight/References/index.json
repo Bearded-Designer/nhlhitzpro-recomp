@@ -1,0 +1,85 @@
+{
+ "flow": {
+  "title": "Live play • conversational",
+  "source": "BaSpeech",
+  "indices": [
+   1370
+  ],
+  "words": "Holds on to the puck and gets a much needed break for his team.",
+  "sha256": "03b54f46700f24cdd556caa77e9de8900a3ade7951dff533414d2a276c30cd8f"
+ },
+ "intro": {
+  "title": "Broadcast • period opener",
+  "source": "BaSpeech",
+  "indices": [
+   130
+  ],
+  "words": "Get ready for more fireworks as we start the second period.",
+  "sha256": "58cddf688c2e951e1d9c1d9cb739b331fa49bef9b066788b69b7a1cc55f7eda6"
+ },
+ "rush": {
+  "title": "Broadcast • breakaway",
+  "source": "BaSpeech",
+  "indices": [
+   0,
+   644
+  ],
+  "words": "In all alone! Tie it up in the dying seconds of the game!",
+  "sha256": "3c25cf7edfdf1308e59c0623a7fd8f8e802e7366da9ca223cf9844a3f02949c2"
+ },
+ "finish": {
+  "title": "Broadcast • goal shout",
+  "source": "BaSpeech",
+  "indices": [
+   520,
+   530
+  ],
+  "words": "Yes! It's in! Scores! It's over! It's over!",
+  "sha256": "5752f44ad75681468ab7e9422e948f1e14f7dfcd60eaaa4ce180719b3733508b"
+ },
+ "explain": {
+  "title": "Analyst • measured",
+  "source": "BaSpeech",
+  "indices": [
+   415
+  ],
+  "words": "That's okay! When you're hemmed in your own end, it's never a bad play to throw it down the ice to alleviate the pressure.",
+  "sha256": "14fc8c4ed2b6252d0cb754649846093cfad38c31c274573c450911367505f3d1"
+ },
+ "groan": {
+  "title": "Analyst • exasperated",
+  "source": "BaSpeech",
+  "indices": [
+   420
+  ],
+  "words": "That's just not good enough. You can't go offside like that on the power play! I mean, come on! Wake up out there!",
+  "sha256": "8bbc0efc7cbe319ddd27e37a12c55364980fe4640f1834982b04030e11b71c57"
+ },
+ "laugh": {
+  "title": "Analyst • wry",
+  "source": "BaSpeech",
+  "indices": [
+   1506
+  ],
+  "words": "Well, they don't get much uglier than this. I mean, come on! He's gonna have to send the goalie a thank you card after that one.",
+  "sha256": "5ef82adb91ceab32a7e40978c8ae827976a4caa7ddcb472b78a570761b1e97c6"
+ },
+ "pa": {
+  "title": "Arena • matter-of-fact",
+  "source": "announcer",
+  "indices": [
+   1420
+  ],
+  "words": "Penalty shot awarded to number twelve.",
+  "sha256": "dbbdb2a7a4d9f5092de0b7e6e7275e1e4e1614df61fa3894b28fca5dda951536"
+ },
+ "home": {
+  "title": "Arena • home goal",
+  "source": "announcer",
+  "indices": [
+   435
+  ],
+  "words": "Scored on the power play by number thirty-four!",
+  "sha256": "0d7b747fdb45096ab107eb98651d3c217f35feb95bca30fff319cde682091eda"
+ }
+}

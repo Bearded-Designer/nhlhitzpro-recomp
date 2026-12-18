@@ -1,0 +1,152 @@
+HITZ ERAS     /     LOCAL VOICE BOOTH     /     AUDITION 01
+==========================================================
+
+Hear three voices first
+-----------------------
+1. Extract the entire ZIP into a short, writable path. Keep the folder separate
+   from the game and any ComfyUI installation. Install 64-bit Python 3.12 or 3.11
+   from https://www.python.org/downloads/ if needed.
+
+2. Run the setup file for your computer once. It creates a private Python
+   environment and downloads the free Qwen3-TTS 1.7B CustomVoice model.
+   This step needs internet access unless you already have the offline files
+   described at the end. No API key, paid plan or account is required.
+
+   Windows (x64)     Setup_Windows.cmd        then Start_Windows.cmd
+   Mac (M series)    Setup_Mac.command        then Start_Mac.command
+
+   On Mac use a native Apple silicon Python. If Finder won't run the scripts,
+   open Terminal in this folder and run these commands individually.
+       bash Setup_Mac.command
+       bash Start_Mac.command
+
+   Windows uses a CUDA 12.8 build when nvidia-smi is detected. Other Windows
+   machines use the CPU, which may be slow. Mac uses MLX. The model alone is
+   about 4.52 GB on Windows or 3.08 GB on Mac. Leave additional room for the
+   Python environment, installer cache, and recordings. Reserve roughly 15–20 GB
+   for the project on Windows or 8–10 GB on Mac as an initial planning estimate.
+
+3. Disconnect from the internet if desired. Run Start and keep its terminal
+   window open. It prints a 127.0.0.1 address and opens the booth in your
+   default browser. If it doesn't open, paste that address into Chrome.
+   Only this computer can connect. Close the terminal or press Ctrl+C to stop.
+
+4. Choose Generate opening 3. The first take loads the model. Leave the window
+   open until the status reports completion. Choose Play opening. You should hear
+   a rush, an analyst's reply and a separate home goal announcement. The first
+   two calls are at New York. The third is an Edmonton home game.
+
+   Ryan        Play-by-play     Start quiet and accelerate into the goal.
+   Aiden       Color analyst    Deliver the line directly to your partner.
+   Uncle Fu    Arena PA         Let the surname ring. Check the pronunciation.
+
+   Ryan and Aiden are the two native English presets. Uncle Fu is a lower
+   voiced audition choice with Chinese as his native language. If the English
+   vowels don't fit your arena, try Aiden with slow, projected diction or
+   record that role yourself. Nine presets are available in Cast & direction.
+
+5. For the first line, choose Cast & direction. Change only the line direction
+   to “He has just spotted the pass. Start halfway through a thought, almost
+   whisper the setup, accelerate through the breakaway and finally let go on
+   the word scores.” Generate B, then Play A → B and pick one. Each new take
+   uses a fresh random seed. Voice settings and delivery notes are separate
+   from what the model speaks. Generations are synthetic and quality varies.
+
+6. Try Off the iron, Give it a star, Overtime winner, and Give it an assist.
+   Pick your favorite takes and click Review picks. The scene cues describe
+   when the reactions should play. They are audition scripts, without a live
+   connection to Hitz. New lines do not trigger inside the game yet.
+
+Making the names feel natural
+------------------------------
+Under Player calls, search for McDavid. Compare Possession, Pass received
+and Scoring chance. Use Test 03 for the previous synthetic recording.
+Generate the sentence “In alone… McDavid! What a chance!” Select In and Out
+to keep just “McDavid!” Leave the consonants and the natural falloff intact.
+Generate a second version with Short call. Listen at similar playback levels.
+An urgent call should be convincing at low volume. Reject versions that sound
+sung, clipped or overacted. Edit words to try phonetic spelling in context.
+Keep names on screen unchanged. Use the recording sheet for a mic session.
+
+For a genuinely human delivery, record original takes from yourself or a
+willing performer. Opening Voice_Booth.html directly works as an offline
+recorder and editor even without setup. The mic records the actual performance.
+No voice conversion is applied. Use headphones, a quiet room and a little
+distance from the mic on the loudest calls. You can also record in Ableton Live
+and load the dry WAVs. Keep rink ambience and PA reverb on separate tracks.
+
+Saving your work
+----------------
+Each generated take is automatically written to Takes with a JSON file
+containing its words, voice, direction and seed. Existing generations stay
+in that folder. The browser holds mic and imported takes, edits, choices and
+role settings in memory for the current tab only. Before closing or changing
+sessions, use WAV to save individual alternates and Export picks for your
+chosen takes. Load previously saved WAVs into A or B in a new session.
+
+The exported ZIP contains mono 16-bit PCM WAVs, plus audition.json. Files
+under players use the IDs from Hitz Eras Exhibition Test 03. For example,
+EDM-00-up.wav is the excited McDavid read. The 736 player slots each have
+seven broadcast and two PA reads, plus 15 separate audition scenes. The
+provided reference audio is the old synthetic version for nine players.
+Player calls need game-format conversion and speech-bank integration.
+This kit never writes to your game, saves or original sound banks.
+
+Optional batch generation
+-------------------------
+For a few lines at once, close the booth first to free up memory. Open a
+terminal in this folder. On Windows run the following commands.
+
+  .venv\Scripts\python.exe batch.py --player EDM-00 --context --styles name,to,up --run
+  .venv\Scripts\python.exe batch.py --scenes --run
+  .venv\Scripts\python.exe batch.py --team EDM
+
+On Mac the corresponding commands are
+
+  .venv/bin/python batch.py --player EDM-00 --context --styles name,to,up --run
+  .venv/bin/python batch.py --scenes --run
+  .venv/bin/python batch.py --team EDM
+
+Omit --run for a preview. Choose --player EDM-00, --team EDM, --scenes or
+--league. For players the default reads the short phrase. Add --context for
+the surrounding sentence and trim later in the booth. --take B creates an
+alternative. Specify --call Ryan --color Aiden --pa Uncle_Fu to change the
+cast. The command line reads Calls.json independently of edits in your tab.
+Batch WAVs, metadata and completion markers are stored in Takes/Batch.
+Rerunning skips matching completed requests. Ctrl+C stops the job. Test a
+few players first, since a full league pass has 6,624 reads. The booth can
+be used to change a single take outside a batch.
+
+Checks and troubleshooting
+---------------------------
+• Start_Windows.cmd --check or bash Start_Mac.command --check renders one
+  short line into Takes and exits. The first start may be slow.
+• If you see a CUDA memory or driver error, close other GPU software or try
+  Start_Windows.cmd --cpu. If setup missed your NVIDIA GPU on a clean install,
+  use Setup_Windows.cmd --nvidia. A compatible NVIDIA driver is needed.
+• If setup was interrupted, run it again from the same folder. If you move
+  the folder after setup, recreate its virtual environment at the new location.
+• Microphone access is optional. Use Load audio if the browser cannot record.
+  Use mono or stereo PCM WAV for easy import. The limit per take is 60 seconds
+  and 32 MB. The in-browser recorder stops after about 55 seconds.
+• To prepare a disconnected computer, copy the appropriate complete model
+  snapshot to models/torch or models/mlx and supply a wheel folder for that
+  operating system and Python version, including all dependencies. Run
+  python install.py --wheelhouse PATH_TO_WHEELS. For a pre-existing local
+  model snapshot, set HITZ_MODEL to its directory during setup and start.
+• The runtime uses the on-disk model, enables the Hugging Face and Transformers
+  offline flags and binds the server to loopback. The HTML includes its own
+  scripts, fonts and reference clips. No external audio endpoint is configured.
+
+Model and runtime references
+----------------------------
+https://github.com/QwenLM/Qwen3-TTS
+https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit
+https://pypi.org/project/mlx-audio/0.6.12/
+https://pypi.org/project/qwen-tts/0.1.1/
+https://pytorch.org/get-started/previous-versions/
+
+The package includes no model weights, original game audio, or game executable.
+Embedded Inter and Barlow Condensed font subsets include their OFL notices
+inside the HTML file.

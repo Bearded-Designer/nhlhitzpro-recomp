@@ -1,0 +1,709 @@
+{
+ "react-1506": {
+  "title": "Ugly goal • replay",
+  "header": 85068,
+  "offset": 39667712,
+  "size": 92220,
+  "seconds": 7.414,
+  "hitz": [
+   [
+    "laugh",
+    "I don't know who got the last touch. I do know the goalie wants that one back."
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Can we see that goal again?"
+   ],
+   [
+    "gus",
+    "Hang on. The goalie hasn't seen it the first time."
+   ]
+  ]
+ },
+ "react-1510": {
+  "title": "Defensive breakdown",
+  "header": 85116,
+  "offset": 40013824,
+  "size": 125628,
+  "seconds": 10.082,
+  "hitz": [
+   [
+    "groan",
+    "You can say the goalie should have had it. Where were the other five guys? You give them that much room, they're gonna score."
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Gus, what do you call that defensive formation?"
+   ],
+   [
+    "gus",
+    "Open house."
+   ],
+   [
+    "len",
+    "How do you beat it?"
+   ],
+   [
+    "gus",
+    "Just walk in."
+   ]
+  ]
+ },
+ "react-0420": {
+  "title": "Offside on the power play",
+  "header": 48372,
+  "offset": 13207552,
+  "size": 91068,
+  "seconds": 7.331,
+  "hitz": [
+   [
+    "groan",
+    "Offside on a power play! You've got an extra man. Send him ahead to read the sign!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Offside. On their own power play."
+   ],
+   [
+    "gus",
+    "Look at that. They killed the penalty themselves."
+   ]
+  ]
+ },
+ "react-0130": {
+  "title": "Second period begins",
+  "header": 25044,
+  "offset": 3123200,
+  "size": 46140,
+  "seconds": 3.643,
+  "hitz": [
+   [
+    "intro",
+    "Here we go! The second period is underway!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "We're back for the second."
+   ],
+   [
+    "gus",
+    "We lost the appeal."
+   ]
+  ]
+ },
+ "react-1511": {
+  "title": "No hustle • replay",
+  "header": 85128,
+  "offset": 40140800,
+  "size": 112956,
+  "seconds": 9.087,
+  "hitz": [
+   [
+    "groan",
+    "Look at those guys standing around. You'd think the whistle went five minutes ago. Somebody's gotta move their feet!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Any word on whether the coach is pulling the goalie?"
+   ],
+   [
+    "gus",
+    "Yeah. He's starting with the other five."
+   ]
+  ]
+ },
+ "react-1575": {
+  "title": "Open net after a pass",
+  "header": 85896,
+  "offset": 46360576,
+  "size": 119868,
+  "seconds": 9.601,
+  "hitz": [
+   [
+    "laugh",
+    "That's a pass that makes you look good! All you have to do is get your stick down and enjoy the goal."
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Even I could've scored that one."
+   ],
+   [
+    "gus",
+    "You'd have to get over the boards first."
+   ],
+   [
+    "len",
+    "They used to be lower."
+   ]
+  ]
+ },
+ "react-1585": {
+  "title": "Teamwork • replay",
+  "header": 86016,
+  "offset": 47302656,
+  "size": 106044,
+  "seconds": 8.485,
+  "hitz": [
+   [
+    "explain",
+    "Go back and look at the pass that started all this. He was two moves ahead of everybody on the ice."
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Look at the way those two communicate."
+   ],
+   [
+    "gus",
+    "We should try that."
+   ],
+   [
+    "len",
+    "What?"
+   ]
+  ]
+ },
+ "react-1710": {
+  "title": "Big hit leads to a goal",
+  "header": 87516,
+  "offset": 60780544,
+  "size": 115260,
+  "seconds": 9.229,
+  "hitz": [
+   [
+    "groan",
+    "First he takes the man, then he takes the puck, and then he takes the goalie apart! That's a full shift right there."
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "First the hit, then the goal. What a shift!"
+   ],
+   [
+    "gus",
+    "I gotta fix the glass AND the goal light. I hate this kid."
+   ]
+  ]
+ },
+ "react-0416": {
+  "title": "Defensive scramble",
+  "header": 48324,
+  "offset": 12881920,
+  "size": 92220,
+  "seconds": 7.389,
+  "hitz": [
+   [
+    "groan",
+    "Look at all those guys chasing the puck. Who's watching the man in front? Nobody!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Who was covering the slot?"
+   ],
+   [
+    "gus",
+    "I was. I had a terrific view."
+   ]
+  ]
+ },
+ "react-0415": {
+  "title": "Clearing the zone",
+  "header": 48312,
+  "offset": 12810240,
+  "size": 71484,
+  "seconds": 5.686,
+  "hitz": [
+   [
+    "explain",
+    "They needed a breather. Put it down the ice, get organized, and start again."
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "That clears the zone."
+   ],
+   [
+    "gus",
+    "Nearly cleared the parking lot."
+   ]
+  ]
+ },
+ "react-2950": {
+  "title": "Halfway through the second",
+  "header": 102996,
+  "offset": 99735552,
+  "size": 27708,
+  "seconds": 2.206,
+  "hitz": [
+   [
+    "flow",
+    "Halfway through period two."
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Halfway through the second."
+   ],
+   [
+    "gus",
+    "Feels longer."
+   ]
+  ]
+ },
+ "react-0530": {
+  "title": "Game-winning goal",
+  "header": 50796,
+  "offset": 15028224,
+  "size": 35772,
+  "seconds": 2.811,
+  "hitz": [
+   [
+    "finish",
+    "Scores! And that's the game!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "It's over!"
+   ],
+   [
+    "gus",
+    "Best call all night."
+   ]
+  ]
+ },
+ "react-3700": {
+  "title": "Shootout announced",
+  "header": 111996,
+  "offset": 130779136,
+  "size": 27708,
+  "seconds": 2.174,
+  "hitz": [
+   [
+    "rush",
+    "We're going to a shootout!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Shootout!"
+   ],
+   [
+    "gus",
+    "Park close?"
+   ]
+  ]
+ },
+ "react-2790": {
+  "title": "Fight brewing",
+  "header": 101076,
+  "offset": 95961088,
+  "size": 31164,
+  "seconds": 2.507,
+  "hitz": [
+   [
+    "rush",
+    "Somebody's looking for a fight!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Trouble brewing."
+   ],
+   [
+    "gus",
+    "That's my coffee."
+   ]
+  ]
+ },
+ "react-1110": {
+  "title": "Shot misses wide",
+  "header": 80316,
+  "offset": 27422720,
+  "size": 26556,
+  "seconds": 2.068,
+  "hitz": [
+   [
+    "flow",
+    "Missed by a mile!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Try the big red thing!"
+   ]
+  ]
+ },
+ "react-1230": {
+  "title": "Heavy check",
+  "header": 81756,
+  "offset": 29880320,
+  "size": 17340,
+  "seconds": 1.387,
+  "hitz": [
+   [
+    "rush",
+    "What a collision!"
+   ]
+  ],
+  "box": [
+   [
+    "gus",
+    "My good glass!"
+   ]
+  ]
+ },
+ "react-0424": {
+  "title": "Obvious offside",
+  "header": 48420,
+  "offset": 13488128,
+  "size": 31164,
+  "seconds": 2.449,
+  "hitz": [
+   [
+    "groan",
+    "That's not even close to onside."
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Offside by a bus ride."
+   ]
+  ]
+ },
+ "react-0435": {
+  "title": "Turnover",
+  "header": 49656,
+  "offset": 13682688,
+  "size": 17340,
+  "seconds": 1.387,
+  "hitz": [
+   [
+    "rush",
+    "Oh, a giveaway!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Free samples!"
+   ]
+  ]
+ },
+ "react-0644": {
+  "title": "Last-second equalizer",
+  "header": 52212,
+  "offset": 18030592,
+  "size": 28860,
+  "seconds": 2.291,
+  "hitz": [
+   [
+    "finish",
+    "Ties it with seconds left!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Tied!"
+   ],
+   [
+    "gus",
+    "There goes dinner."
+   ]
+  ]
+ },
+ "react-1370": {
+  "title": "Goalie freezes the puck",
+  "header": 83436,
+  "offset": 33026048,
+  "size": 39228,
+  "seconds": 3.125,
+  "hitz": [
+   [
+    "flow",
+    "He hangs on, and they finally get a breather."
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "He hangs on."
+   ],
+   [
+    "gus",
+    "First sensible thing all night."
+   ]
+  ]
+ },
+ "react-0750": {
+  "title": "Routine save",
+  "header": 53484,
+  "offset": 20221952,
+  "size": 11580,
+  "seconds": 0.884,
+  "hitz": [
+   [
+    "flow",
+    "Easy save."
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "No sweat."
+   ]
+  ]
+ },
+ "react-0880": {
+  "title": "Goalie stays perfect",
+  "header": 55596,
+  "offset": 22439936,
+  "size": 19644,
+  "seconds": 1.535,
+  "hitz": [
+   [
+    "rush",
+    "A brick wall!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Try the back door!"
+   ]
+  ]
+ },
+ "react-0985": {
+  "title": "Hard shot",
+  "header": 78816,
+  "offset": 25233408,
+  "size": 12732,
+  "seconds": 0.949,
+  "hitz": [
+   [
+    "rush",
+    "A rocket!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Duck!"
+   ]
+  ]
+ },
+ "react-0000": {
+  "title": "Clean breakaway",
+  "header": 16884,
+  "offset": 0,
+  "size": 16188,
+  "seconds": 1.238,
+  "hitz": [
+   [
+    "rush",
+    "In alone!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Just him!"
+   ]
+  ]
+ },
+ "react-0001": {
+  "title": "Breakaway • second read",
+  "header": 16896,
+  "offset": 16384,
+  "size": 13884,
+  "seconds": 1.072,
+  "hitz": [
+   [
+    "rush",
+    "He's loose!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "No help!"
+   ]
+  ]
+ },
+ "react-0002": {
+  "title": "Alone on goal",
+  "header": 16908,
+  "offset": 30720,
+  "size": 13884,
+  "seconds": 1.025,
+  "hitz": [
+   [
+    "rush",
+    "All alone!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Uh-oh!"
+   ]
+  ]
+ },
+ "react-0003": {
+  "title": "Chance in front",
+  "header": 16920,
+  "offset": 45056,
+  "size": 10428,
+  "seconds": 0.752,
+  "hitz": [
+   [
+    "rush",
+    "In tight!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Look out!"
+   ]
+  ]
+ },
+ "react-0006": {
+  "title": "Net-front chance",
+  "header": 16956,
+  "offset": 86016,
+  "size": 12732,
+  "seconds": 1.007,
+  "hitz": [
+   [
+    "rush",
+    "Right at the net!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Front row!"
+   ]
+  ]
+ },
+ "react-0027": {
+  "title": "Chance to finish",
+  "header": 17760,
+  "offset": 391168,
+  "size": 16188,
+  "seconds": 1.286,
+  "hitz": [
+   [
+    "rush",
+    "A chance to win it!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "End it here!"
+   ]
+  ]
+ },
+ "react-0028": {
+  "title": "Last chance",
+  "header": 17772,
+  "offset": 407552,
+  "size": 16188,
+  "seconds": 1.269,
+  "hitz": [
+   [
+    "rush",
+    "Is this it?!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Please score!"
+   ]
+  ]
+ },
+ "react-0500": {
+  "title": "Goal • short",
+  "header": 50436,
+  "offset": 14512128,
+  "size": 10428,
+  "seconds": 0.747,
+  "hitz": [
+   [
+    "finish",
+    "Goal!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "In!"
+   ]
+  ]
+ },
+ "react-0520": {
+  "title": "Goal • excited",
+  "header": 50676,
+  "offset": 14802944,
+  "size": 21948,
+  "seconds": 1.692,
+  "hitz": [
+   [
+    "finish",
+    "Yes! He scores!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "Count it!"
+   ]
+  ]
+ },
+ "react-0540": {
+  "title": "Goal • team",
+  "header": 50916,
+  "offset": 15284224,
+  "size": 13884,
+  "seconds": 1.059,
+  "hitz": [
+   [
+    "finish",
+    "They score!"
+   ]
+  ],
+  "box": [
+   [
+    "len",
+    "It counts!"
+   ]
+  ]
+ }
+}

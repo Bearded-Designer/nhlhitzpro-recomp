@@ -1,0 +1,287 @@
+{
+  "id": "c7ac59c8-05d4-53d1-af69-babbf2bed51b",
+  "revision": 0,
+  "last_node_id": 6,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "HitzActorV1",
+      "title": "Actor 1   /   Len slot",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        425,
+        312
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "actor",
+          "type": "HITZ_ACTOR",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HitzActorV1"
+      },
+      "widgets_values": [
+        "Original male hockey commentator in his early sixties. Lean, bright, clearly articulated, slightly nasal Canadian Great Lakes accent, an impatient retired linesman. Quick sporting rhythm, precise consonants and a dry ironic finish. Close, clean radio studio microphone, solo speech.",
+        "There's the blue line. Now, if somebody could kindly point it out to the fellow with the puck, we could get on with the game.",
+        481008
+      ],
+      "color": "#184d45",
+      "bgcolor": "#142f30"
+    },
+    {
+      "id": 2,
+      "type": "HitzActorV1",
+      "title": "Actor 2   /   Gus slot",
+      "pos": [
+        0,
+        404
+      ],
+      "size": [
+        425,
+        312
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "actor",
+          "type": "HITZ_ACTOR",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HitzActorV1"
+      },
+      "widgets_values": [
+        "Original male rink mechanic in his late fifties, broad northern Minnesota English accent. Deep, sturdy, slightly gravelly bass voice. Casual conversational pacing, a wry amused undertone, very dry deadpan comic timing. Intimate clear broadcast mic, one speaker, quiet room.",
+        "I spent all morning fixing that gate. First shift, they put a defenseman through it. Somebody get me my wrench.",
+        297122
+      ],
+      "color": "#56422b",
+      "bgcolor": "#352a24"
+    },
+    {
+      "id": 3,
+      "type": "HitzBanterV1",
+      "title": "04   /   Cast a replay",
+      "pos": [
+        490,
+        125
+      ],
+      "size": [
+        460,
+        340
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "len_voice",
+          "type": "HITZ_ACTOR",
+          "link": 1,
+          "shape": 7
+        },
+        {
+          "name": "gus_voice",
+          "type": "HITZ_ACTOR",
+          "link": 2,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "script",
+          "type": "HITZ_SCRIPT",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HitzBanterV1"
+      },
+      "widgets_values": [
+        "The Penalty Box",
+        "react-1510  /  Defensive breakdown  /  10.1 s",
+        "Len | Gus, what do you call that defensive formation?\nGus | Open house.\nLen | How do you beat it?\nGus | Just walk in.",
+        1,
+        "Voice + delivery"
+      ],
+      "color": "#17374e",
+      "bgcolor": "#142639"
+    },
+    {
+      "id": 4,
+      "type": "HitzMixV1",
+      "title": "Render   /   Timing and destination",
+      "pos": [
+        1015,
+        125
+      ],
+      "size": [
+        365,
+        205
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "script",
+          "type": "HITZ_SCRIPT",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HitzMixV1"
+      },
+      "widgets_values": [
+        265,
+        0,
+        0,
+        "Audition only"
+      ],
+      "color": "#453464",
+      "bgcolor": "#2b243e"
+    },
+    {
+      "id": 5,
+      "type": "PreviewAudio",
+      "title": "Listen   /   Your take",
+      "pos": [
+        1015,
+        410
+      ],
+      "size": [
+        365,
+        121
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
+      "widgets_values": [],
+      "color": "#196051",
+      "bgcolor": "#13322d"
+    },
+    {
+      "id": 6,
+      "type": "Note",
+      "title": "Audition a different cast",
+      "pos": [
+        490,
+        550
+      ],
+      "size": [
+        460,
+        167
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "Change the direction or casting_number to recast one actor. The sample sentence helps establish their voice. Change take_number for another performance by the same cast.\n\nUse in game saves just this cue. The longer keep option also makes these actors the defaults for future reads."
+      ],
+      "color": "#293843",
+      "bgcolor": "#19242e"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      0,
+      "HITZ_ACTOR"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      1,
+      "HITZ_ACTOR"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "HITZ_SCRIPT"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.76,
+      "offset": [
+        65,
+        95
+      ]
+    }
+  },
+  "version": 0.4
+}

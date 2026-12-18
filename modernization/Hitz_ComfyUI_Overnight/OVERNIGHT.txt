@@ -1,0 +1,143 @@
+HITZ ERAS    /    OVERNIGHT RECORDING
+Windows • RTX 4090 • ComfyUI • Prerecorded commentary
+
+TONIGHT
+
+1. Extract this entire folder to a short, permanent, writable location such as
+   C:\Games\HitzNight. Always run Install_ComfyUI.cmd from THIS new folder.
+
+   Already set up Hitz_ComfyUI_4090 or Hitz_Voices_4090? Skip the model setup.
+   Close the ComfyUI server. Run Install_ComfyUI.cmd and paste the earlier
+   folder containing .venv, Models and voices.py. Select the custom_nodes folder
+   used by your local ComfyUI. This updates the Hitz nodes, backs up the earlier
+   node files and uses your existing kit for models, audio and output. Keep both
+   folders. This installer makes no changes to the packages inside ComfyUI.
+
+   First installation? Use 64-bit Windows Python 3.12 or 3.11 with a recent
+   NVIDIA driver. Run Setup_4090.cmd once for the local Qwen models and runtime.
+   Then close ComfyUI, run Install_ComfyUI.cmd and select custom_nodes. If you
+   previously installed only the Base model, run the full Setup_4090.cmd in
+   that kit before using Len and Gus. Local synthesis works offline after setup.
+
+2. Restart ComfyUI. On a fresh installation, drag Workflows\00_Check_Audio.json
+   onto the canvas and run once. Verify that the original goal call plays.
+   Then open Workflows\06_Sound_Check.json. Press Run once. Leave the ComfyUI
+   queue count at 1. This test uses actual synthesis on the 4090. The first
+   run loads the models and establishes Len and Gus if needed.
+
+   The sample is six reactions plus 18 calls for McDavid, Shesterkin, Draisaitl,
+   Pastrnak, Carlsson and Crosby per selected cast. Listen in Preview Audio or
+   run Overnight_Status.cmd and choose Browse recordings after the run ends.
+   Sound-check WAVs are separate until workflow 07 uses the matching takes.
+
+3. Open Workflows\07_Overnight.json. Choose Hitz reference, The Penalty Box,
+   or the default Both casts. Press Run ONCE. The batch node runs the complete
+   job. Keep the ComfyUI server open and leave the computer on. You can turn
+   off the monitor. Avoid other GPU-heavy jobs such as video generation.
+   There is no requirement to keep an Internet connection open.
+
+   Default controls
+   • All names + commentary + preview scenes covers the entire authored set.
+   • gpu_batch_size 4 starts with four similar reads at a time where possible.
+     Try 8 with a separate sound check for more throughput. If you run short
+     on VRAM, the job splits the group and reduces the subsequent batch size.
+   • Voice + delivery uses speech and its transcript. Voice only places less
+     emphasis on the source phrasing. Use the same setting in both workflows.
+   • pause_ms 210 sets the gap between replies. It has no effect on names.
+   • extra_tries 2 gives each failed read up to three attempts.
+   • Make playback ZIP automatically builds a dated offline package at the end.
+     WAVs only skips that step. You can use Pack_For_Play.cmd later.
+   • keep_windows_awake requests that Windows suspend idle sleep during the
+     job. You can turn it off. This does not block a manual shutdown or sleep.
+
+   The sound check and full job reuse matching recordings. If you prefer to
+   prioritize coverage in a single night, pick one cast. Rendering time depends
+   on the actual GPU, model, clip lengths, retries and batch size. No overnight
+   finish time is guaranteed. Keep several GB free for WAVs and ZIPs.
+
+WHILE IT RUNS
+
+Open Overnight_Status.cmd in this download. The local status page updates about
+every six seconds while work is progressing. It reports the processed count,
+new reads, existing recordings, review count and an estimate after several
+groups. Early estimates fluctuate, especially while recording the longer jokes.
+Encoding the playback ZIP takes extra time after speech generation.
+
+Run Pause_Overnight.cmd for a clean stop after a group. Wait for Paused on the
+status page. To resume, run the same workflow with the same settings. It checks
+the saved WAVs and records missing or invalid automatic takes. If ComfyUI quits
+unexpectedly, first check the status timestamp. An existing worker may finish
+the queue independently. A file lock prevents overlapping batches in one kit.
+Leave the kit and voices alone during recording. Close any separate Studio or
+Make_Pilot session first. Return to the same job settings after a power loss.
+
+WHAT GETS RECORDED
+
+Per cast, the supplied modern roster has 736 slots and nine different readings
+each, for 6,624 name WAVs. There are 33 mapped game commentary slots and 15
+extra audition scenes. The full run covers 6,672 cues per cast. The 6,657
+playable ones are eligible for the game pack. Both casts together give 13,314
+playable files plus 30 audition scenes if all reads pass. Identical calls can
+share a performance but each gets its own named WAV. The original PA voice is
+shared by both casts. A complete banter exchange is one timing-safe game cue.
+The game still chooses its own events and retains original unmodified audio.
+
+If you created a new duo using workflows 04 or 05, first use their longer
+destination option to keep the designed voices for future batches. Otherwise,
+The Penalty Box uses Len and Gus or your previously saved actors. The batch
+uses the saved catalog scripts. Unsaved text edits in other ComfyUI graphs
+are local to those graphs. Use in game on a custom line preserves that edit.
+
+The overnight run automatically activates new mapped WAVs without prompting for
+every line. It preserves separately approved recordings, manual WAVs and earlier
+pilot takes. Changing a voice, pronunciation, delivery, text or pause can replace
+the affected automatic batch WAVs. Previous automatic versions are backed up in
+the new job's Replaced directory. Existing manual recordings flagged as damaged
+must be replaced in Studio or moved aside if you want them regenerated.
+
+IN THE MORNING
+
+• Open Overnight_Status.cmd. Choose Browse recordings to listen by player,
+  cast, team, call type or review flag. Select Last names and a single cast,
+  then Play through list for an audio roll call. The page reads the kit's
+  active WAV paths, so it reflects later replacements. The report is local.
+• Inspect Review.csv for failed, unusually short, long or overlapping reads.
+  Automated checks measure format, signal and duration. They cannot confirm
+  pronunciation, humor, or that the spoken words are correct. Twelve consecutive
+  failures stop the run to avoid wasting time on a broken setup.
+• To fix names, edit Spoken_first and/or Spoken_last in Overnight\Pronunciations.csv
+  in the active kit. Preserve Player_ID and save as UTF-8 CSV. Leave either
+  spelling blank to use the roster spelling. Run the same graph again. Only
+  changed automatic reads need to be rendered again. For a single handpicked
+  performance use workflow 03 and select Use in game after auditioning.
+• Find the Hitz_Playback_*.zip in the active voice kit. Check WAV_Index.csv in
+  the ZIP for any skips. Extract the entire playback ZIP on your gaming PC.
+  Close ComfyUI. Use Play_With_Voices.cmd and select a cast before Exhibition.
+  You need Eras Test 03, 04 or 05, your clean US Windows recomp and standard
+  Python for the launcher. No speech model, ComfyUI, Internet or AI service is
+  needed to play. The game uses its existing sound banks and event triggers.
+  The ZIP includes all available mapped WAVs for the selected cast or casts,
+  even if you ran a narrower scope to finish a previous job.
+
+ACTIVE KIT FILES
+
+GamePacks\hitz and GamePacks\box      Approved game WAVs, 24 kHz mono PCM16
+Overnight\SoundCheck                 Samples created by workflow 06
+Overnight\Previews                   Extra scenes with no mapped game event
+Overnight\Parts                      Separate speakers in the banter
+Overnight\Pronunciations.csv         Optional player reading corrections
+Overnight\Jobs\<run>                 Summary, console log, CSVs and listening page
+Hitz_Playback_*.zip                  WAVs, prepared ADPCM and offline launcher
+
+If your kit is linked, the active kit is the original folder you selected
+during installation. Keep this new download for its node and export helpers.
+The older single-take instructions are in COMFY_START.txt and START_HERE.txt.
+
+The recommended speech model is Qwen3-TTS-12Hz-1.7B-Base with reusable prompts.
+VoiceDesign 1.7B establishes the original characters. Only one speech model
+is loaded at a time. No cloud voice or training service is required.
+https://github.com/QwenLM/Qwen3-TTS
+
+Build checks used sample signals and simulated model calls. A real ComfyUI
+session, Windows playback, performance and GPU synthesis still need testing
+on the target computer. The new lines are generated on that computer.

@@ -1,0 +1,62 @@
+{
+ "rush": {
+  "line": "Draisaitl waits… slides it through. McDavid’s in alone! Backhand… HE SCORES!",
+  "voice": "rush"
+ },
+ "rush-answer": {
+  "line": "I watched that pass twice, and I still have no idea how he saw him.",
+  "voice": "laugh"
+ },
+ "home-goal": {
+  "line": "Edmonton goal! Scored by number ninety-seven… Connor McDavid!",
+  "voice": "home"
+ },
+ "robs": {
+  "line": "Stopped by Shesterkin! The rebound… no! AGAIN! Where is the puck?!",
+  "voice": "rush"
+ },
+ "glove": {
+  "line": "I think it’s in his glove. I’m not sure he knows it’s in his glove.",
+  "voice": "explain"
+ },
+ "post": {
+  "line": "McDavid beats him clean… off the post! That’s twice tonight!",
+  "voice": "rush"
+ },
+ "post-reply": {
+  "line": "You keep track of the three stars. I’ve got the post penciled in.",
+  "voice": "laugh"
+ },
+ "winner": {
+  "line": "McDavid… in off the post! HE SCORES! And Edmonton wins it!",
+  "voice": "finish"
+ },
+ "payoff": {
+  "line": "Well, there you go. Two saves and an assist for the post.",
+  "voice": "laugh"
+ },
+ "rempe": {
+  "line": "Wait a minute. Rempe’s turning around… and there go the gloves again!",
+  "voice": "rush"
+ },
+ "gloves": {
+  "line": "At this point, why does he even bother putting them back on?",
+  "voice": "groan"
+ },
+ "eras": {
+  "line": "Lemieux to the backhand… scores! Pittsburgh takes the lead!",
+  "voice": "rush"
+ },
+ "era-reply": {
+  "line": "You’re gonna have to be a little more specific tonight.",
+  "voice": "laugh"
+ },
+ "era-payoff": {
+  "line": "Crosby scores! And Pittsburgh… the OTHER Pittsburgh… ties it up!",
+  "voice": "finish"
+ },
+ "quiet": {
+  "line": "Edmonton takes its time. Both teams getting a change. Now McDavid…",
+  "voice": "flow"
+ }
+}

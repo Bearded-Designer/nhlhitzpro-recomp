@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hitz Eras · Lineups</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#10213a;font:15px/1.4 "Segoe UI",Arial,sans-serif;min-height:100vh}
+button,select{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none;padding:0}button:focus-visible,select:focus-visible{outline:3px solid #2382f5;outline-offset:3px}
+button:hover:not([disabled]){filter:brightness(1.1)}button:disabled{cursor:default;opacity:.55}
+.wrap{width:min(1040px,94%);margin:auto}header{color:#fff;background:#0b1b30;border-bottom:4px solid #2461d9}
+header .wrap,.row,.match,.tags,.title,.bar,.choices,.side,.foot,.intro,.stripe{display:flex;align-items:center;justify-content:space-between}
+header .wrap{height:60px}.logo{font:italic 1000 25px/1 Arial,sans-serif;letter-spacing:-.8px;display:flex;gap:7px;align-items:center}.logo span{color:#85baff}
+.mark{display:inline-block;background:repeating-linear-gradient(90deg,#78aeff 0 5px,transparent 5px 8px);width:21px;height:20px;transform:skew(-23deg);margin:0 6px 0 4px}
+.small, .meta,.num,th,.position,.year,.teamid{font-size:11px;font-weight:750;letter-spacing:1.35px;text-transform:uppercase}.small{color:#c0d0e5}
+header .end{color:#fff;border-left:1px solid #566278;margin-left:15px;padding:4px 0 4px 15px;font-size:13px}
+.intro{padding:28px 0 20px;gap:10px}h1,h2,p{margin:0}h1{letter-spacing:-1.2px;font-size:clamp(26px,3vw,34px);line-height:1.1}.sub{color:#53657b;margin-top:6px;font-size:14px}
+.tools{display:flex;gap:10px}.minor,.tools button,.swap,.close{font-weight:650;font-size:14px;border:1px solid #c7d3e1;border-radius:8px;padding:9px 14px;background:white;white-space:nowrap}
+.tools button:hover,.minor:hover{border-color:#5277b4}.match{gap:24px;position:relative;align-items:stretch}.team{width:calc(50% - 12px);border-radius:15px;border:1px solid #cfdae8;background:#fff;overflow:hidden;box-shadow:0 5px 16px #2038530a}
+.side{padding:16px 20px 12px;gap:10px}.side .meta{font-size:13px;letter-spacing:2px}.choices{padding:3px;background:#edf2f7;border-radius:8px;gap:3px}
+.choices button{font-size:13px;font-weight:680;color:#53657b;padding:6px 13px;border-radius:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.choices [aria-pressed=true]{color:#fff;background:#183e77;box-shadow:0 1px 3px #08265419}
+.pick{margin:0 20px 16px}.pick select{background:#fff;border:1px solid #bfcedf;border-radius:8px;padding:9px 10px;font-size:18px;font-weight:700;width:100%;letter-spacing:-.3px}
+.hero{background-color:var(--main);background-image:linear-gradient(118deg,var(--shade) 0 57%,#ffffff0a 57% 64%,#0002 64% 67%,#ffffff0a 67% 74%,#ffffff00 74%);color:white;position:relative;min-height:146px;isolation:isolate;overflow:hidden;display:flex;justify-content:space-between;align-items:center;padding:16px 15px 14px 23px;box-shadow:inset 0 -4px 0 var(--trim)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 3px,#06101d1a 3px 4px)}
+.hero:after{content:"";position:absolute;z-index:-1;right:-46px;width:217px;height:217px;transform:rotate(13deg);border-radius:50%;border:2px solid #ffffff20;box-shadow:0 0 0 10px #fff1}
+.hero svg{width:135px;height:131px;transform:rotate(9deg);position:absolute;right:26px;top:8px;filter:drop-shadow(5px 7px 5px #0004)}
+.teamid{color:#e1eaff;font-size:11px;letter-spacing:1.5px}.code{font:italic 1000 72px/.97 Arial,sans-serif;letter-spacing:-3px;margin:4px 0 5px}
+.hero .num{letter-spacing:1px;font-size:11px;color:#fff}.roster{padding:16px 21px 8px}.stripe{padding-bottom:9px}.stripe .meta{color:#566982}
+.link{font-size:13px;color:#124fb8;font-weight:700;white-space:nowrap}.link:hover{text-decoration:underline}
+.line{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}.person{min-width:0;border-left:2px solid #ced9e7;padding:1px 6px 1px 10px}.person b{display:block;font-size:15px;font-weight:670;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{color:#576a82;letter-spacing:.35px;font-size:11px}.swap{position:absolute;z-index:2;top:177px;left:50%;transform:translateX(-50%);font-size:23px;font-weight:650;padding:0;width:47px;height:47px;border-radius:50%;border:4px solid #edf2f7;box-shadow:0 2px 6px #0b1b3020;line-height:1;color:#142e53}
+.bar{background:#0b203a;color:white;border-radius:13px;margin:18px 0 0;padding:16px 20px;gap:12px;flex-wrap:wrap}
+.bar .row{gap:14px}.bar select{font-size:14px;color:#fff;background:#1d385a;border:1px solid #466080;padding:9px 12px;border-radius:7px;font-weight:650}
+.bar .link{color:#adcdff}.go{display:flex;align-items:center;justify-content:center;gap:22px;color:#fff;background:#225fd8;min-width:215px;line-height:1.4;padding:13px 24px;border-radius:8px;font-weight:720;font-size:16px}
+.go:after{content:"→";font-size:20px;line-height:1}.status{font-size:14px;line-height:1.5;color:#40536d;padding:14px 2px 6px}.status.warn{color:#823200}.status strong{color:#142c4b}
+.foot{font-size:12px;color:#597089;margin:7px 0 20px}.foot b{color:#1c426f}
+dialog{border:1px solid #c8d6e4;border-radius:15px;padding:0;width:min(630px,96vw);max-height:88vh;color:inherit;box-shadow:0 20px 100px #0a1d4366}
+dialog::backdrop{background:#08192db0}.title{background:#fff;position:sticky;top:0;border-bottom:1px solid #dae3ef;padding:17px 22px;gap:10px}dialog h2{font-size:22px;letter-spacing:-.5px}dialog .meta{color:#45668c}.close{font-size:20px;padding:2px 11px}
+details{margin:14px 20px;color:#42516b;font-size:13px}summary{cursor:pointer}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th{color:#536882;background:#ecf3fa}th,td{padding:8px 14px}th:first-child,td:first-child{padding-left:22px}td{border-bottom:1px solid #e7eef5}tr.important{background:#e8f2ff}td:nth-child(2){font-weight:650}.modalbody{padding-bottom:6px}.modalbody>p{padding:15px 22px 16px;font-size:14px;color:#445570}.modalbody strong{color:#103c85}
+@media(max-width:850px){.pick select{font-size:16px}.side{padding:14px}.pick{margin:0 14px 14px}.hero svg{right:15px;width:112px}.code{font-size:61px}.person b{font-size:13px}.roster{padding:13px 13px 6px}.person{padding-left:5px}.line{gap:3px}.go{min-width:auto}.bar .row{gap:8px}.match{gap:18px}.team{width:calc(50% - 9px)}}
+@media(max-width:710px){.wrap{width:94%}header .wrap{height:53px}.logo{font-size:21px}.intro{padding:18px 0 14px;flex-wrap:wrap;gap:12px}.tools{width:100%}.tools button{flex:1;padding:7px 10px}.match{display:grid;grid-template-columns:100%;gap:15px}.team{width:100%}.swap{top:50%;transform:translate(-50%,-50%) rotate(90deg);height:35px;width:35px;left:50%;font-size:18px}.side{padding:10px 14px}.pick{margin-bottom:10px}.hero{min-height:104px;padding:10px 16px 13px}.hero svg{top:3px;width:101px;height:99px;right:25px}.code{font-size:48px}.hero .num,.teamid{font-size:10px}.bar{margin-top:14px;padding:14px}.bar .row{width:100%;justify-content:space-between;flex-wrap:wrap}.bar .go{width:100%}.foot{align-items:flex-start;gap:8px}.person b{font-size:14px}.small{font-size:10px;letter-spacing:1px}.mark{display:none}header .end{margin-left:8px;padding-left:8px}td,th{padding:7px}th:first-child,td:first-child{padding-left:10px}table{font-size:13px}.line{margin-bottom:8px}}
+@media(max-width:420px){.bar .meta{display:none}.side .meta{font-size:12px}.side .choices button{padding:6px 10px}.logo{font-size:18px}.person b{font-size:13px}.hero svg{right:13px}.num{font-size:10px}.sub{font-size:13px}.foot{flex-wrap:wrap}.small{font-size:9px}}
+.cover{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:#f9fbfe;border-top:1px solid #e3eaf3}
+.cover label,.bank label,.savebox label{font-size:12px;font-weight:700;color:#374f6b;min-width:0}
+.cover select,.savebox select,.savebox input{background:white;color:#173254;outline-offset:1px;border:1px solid #b5c7df;font-size:14px;font-weight:600;border-radius:7px;min-height:39px;padding:8px}
+.cover select{width:min(194px,39vw);font-size:14px;font-weight:650}.cover label{display:flex;align-items:center;gap:8px}
+.editbtn,.primary{background:#184cad;border-radius:8px;padding:10px 15px;font-weight:720;font-size:14px;color:#fff}
+.bank{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:14px;padding:12px 16px;border:1px solid #cedaea;border-radius:12px;background:#fff}
+.bank small{display:block;color:#4a6080;font-size:13px}.bank .minor{padding:8px 12px}.bank b{font-size:14px;color:#153764}.bank .row{gap:8px}
+#libraryNote{font-weight:600;color:#143c82}.roster .line{grid-template-columns:repeat(3,minmax(0,1fr))}
+.iceEdit{width:min(880px,96vw);max-height:94vh;overscroll-behavior:contain}
+.iceEdit .title{z-index:4;padding:13px 20px;background:#0b213c;color:white;border-bottom:4px solid var(--color,#2860b5)}
+.iceEdit .title .meta{color:#a8caef}.iceEdit .close{background:#203c5c;border-color:#4d6786}
+.iceEdit .modalbody{padding-bottom:0;background:#f0f5fa}
+.iceEdit h2{font-size:21px}
+.pad{padding:12px 18px}.pad .minor{padding:7px 10px;font-size:13px}
+.pad .row{gap:8px;flex-wrap:wrap}.pad .row,.savebox .row{justify-content:start}
+.pad .minor.saved{border-color:#66a4ff;box-shadow:inset 0 -2px #5687e7}.pad .danger{margin-left:auto;color:#9b361e}
+#pickhint{font-size:14px;font-weight:600;line-height:1.45;color:#123d79;margin:0 0 10px}
+.chart{display:grid;grid-template-columns:1fr;gap:6px;margin-top:11px}
+.unit{display:grid;grid-template-columns:104px 1fr;align-items:stretch;gap:8px}
+.unitname{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-size:13px;color:#304664;font-weight:bold;padding:0 3px}
+.unitname small{font-size:11px;font-weight:650;color:#2c61ae}
+.unitname button{font-size:12px;line-height:1.6;color:#184eac;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.seats{display:grid;gap:6px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.ply{padding:6px 9px;background:#fff;text-align:left;border:1px solid #c6d5e6;border-radius:7px;min-width:0;color:#132c49;line-height:1.3;display:flex;flex-direction:column;justify-content:center}
+.ply .badge{font:700 11px/1.3 "Segoe UI",Arial,sans-serif;letter-spacing:.55px;color:#4f6380}
+.ply .who{font-weight:720;font-size:14px;overflow-wrap:anywhere;margin-top:2px}
+.ply.start{background:#e1edff;border-color:#aac9ef}
+.ply.moved .badge:after{content:"  •";color:#045bc9}.ply:disabled{opacity:.44}
+.ply:hover:not(:disabled),.ply[aria-pressed=true]{outline:2px solid #2762d4;outline-offset:-2px}
+.ply[aria-pressed=true]{background:#144b9e;color:white}
+.ply[aria-pressed=true] .badge{color:#dceaff}.shift{margin-top:5px;border-top:1px solid #cbd9ea;padding-top:9px}
+.savebox{padding:13px 18px;position:sticky;bottom:0;background:#fff;border-top:1px solid #c9d7e8;z-index:2}
+.savebox>.row{display:grid;gap:10px;grid-template-columns:185px 1fr auto;align-items:end}
+.savebox label{display:flex;flex-direction:column;gap:4px}.savebox input,.savebox select{font:600 14px "Segoe UI",Arial,sans-serif;width:100%;color:#102846}
+.savebox p{font-size:12px;color:#475e7d;margin-top:7px}.savebox .error{color:#923400;font-weight:700}.savebox .primary{min-height:39px}
+@media(max-width:920px){.cover{gap:7px;padding:12px}.cover label{flex:1;min-width:135px}.cover select{min-width:80px;width:100%}.hero .num{display:block;max-width:180px}.bank{flex-wrap:wrap}}
+@media(max-width:620px){.bank .row{flex-wrap:wrap}.bank .minor{font-size:13px}.iceEdit h2{font-size:18px}.iceEdit .title{padding:10px 13px}.pad{padding:10px}.unit{display:block}.unitname{flex-direction:row;justify-content:space-between;margin-bottom:4px;align-items:center}.unitname button{font-size:13px}.ply{padding:6px}.ply .who{font-size:12px;overflow-wrap:normal;word-break:normal;hyphens:auto}.ply .badge{font-size:10px}.seats{gap:4px}.savebox>.row{grid-template-columns:1fr 1fr;gap:5px}.savebox .primary{grid-column:1/-1}.savebox{padding:7px 10px}.savebox p{font-size:11px}.pad .danger{margin-left:0}.chart{gap:9px}.hero .num{font-size:10px}.iceEdit{max-height:96vh}}
+@media(max-height:600px){.savebox,.iceEdit .title{position:static}}
+
+</style>
+<header><div class="wrap"><div class="logo"><i class="mark"></i> HITZ <span>ERAS</span></div><div><span class="small" id="mode">Offline exhibition</span><button class="end" id="quit">Close picker</button></div></div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Set the matchup</h1><p class="sub">Choose either season, edit your lines and set a starting goalie.</p></div>
+<div class="tools"><button id="rival" title="Play the same franchise across two seasons">Same club, two eras</button><button id="random">Shuffle</button></div></div>
+<div class="match"><section class="team" id="away" aria-label="Away team"></section>
+<button class="swap" id="swap" aria-label="Swap home and away" title="Swap home and away">⇄</button>
+<section class="team" id="home" aria-label="Home team"></section></div>
+<section class="bank"><div><b>Saved lineups</b><small id="libraryNote" role="status">Three presets per club per season. Try Bench test on the modern Ducks.</small></div>
+<div class="row"><button class="minor" id="exportLines">Export lineups ↓</button><button class="minor" id="importLines">Import lineups</button><input type="file" hidden accept=".json,application/json" id="inbox"></div></section>
+<div id="venue" style="font-size:14px;margin-top:16px;line-height:1.6;color:#23466b;font-weight:650"></div>
+<section class="bar"><div class="row"><label class="meta" for="base">Other clubs</label><select id="base" aria-label="Era for other clubs"><option value="classic">2003–04</option><option value="modern">2026–27</option></select><button class="link" id="loaded">See all 30 slots</button></div><button class="go" id="play">Launch game</button></section>
+<div id="status" role="status" class="status"></div>
+<div class="foot"><span>Uniforms, faces and ratings can follow the original slot.</span><span id="foot"></span></div>
+</main>
+<dialog id="dialog"><div class="title"><div><div id="tag" class="meta"></div><h2 id="heading"></h2></div><button class="close" id="close" aria-label="Close">×</button></div><div class="modalbody" id="body"></div></dialog>
+<script>
+'use strict';
+const data={"teams":[{"id":"C-ANA","code":"ANA","modern":false,"name":"Mighty Ducks of Anaheim","people":[[91,"Sergei","Fedorov","C"],[44,"Rob","Niedermayer","C"],[39,"Petr","Sykora","W"],[22,"Vaclav","Prospal","C"],[32,"Steve","Thomas","W"],[23,"Stanislav","Chistov","W"],[20,"Steve","Rucchin","C"],[12,"Mike","Leclerc","W"],[10,"Jason","Krog","C"],[19,"Andy","McDonald","C"],[23,"Alexei","Smirnov","W"],[26,"Samuel","Pahlsson","C"],[3,"Keith","Carney","D"],[8,"Sandis","Ozolinsh","D"],[2,"Fredrik","Olausson","D"],[24,"Ruslan","Salei","D"],[5,"Vitaly","Vishnevski","D"],[28,"Niclas","Havelid","D"],[35,"Jean-Sebastien","Giguere","G"],[29,"Martin","Gerber","G"],[11,"Marc","Chouinard","C"],[21,"Dan","Bylsma","W"],[4,"Lance","Ward","D"]],"venue":"Arrowhead Pond"},{"id":"C-ATL","code":"ATL","modern":false,"name":"Atlanta Thrashers","people":[[27,"Patrik","Stefan","W"],[17,"Ilya","Kovalchuk","W"],[15,"Dany","Heatley","W"],[13,"Slava","Kozlov","C"],[19,"Shawn","McEachern","W"],[9,"Marc","Savard","C"],[37,"Dan","Snyder","C"],[18,"Brad","Tapper","W"],[23,"Lubos","Bartecko","W"],[12,"Tony","Hrkac","C"],[20,"Jeff","Odgers","W"],[39,"Per","Svartvadet","W"],[25,"Andy","Sutton","D"],[8,"Frantisek","Kaberle","D"],[36,"Daniel","Tjarnqvist","D"],[38,"Yannick","Tremblay","D"],[29,"Kirill","Safronov","D"],[4,"Chris","Tamer","D"],[31,"Pasi","Nurminen","G"],[34,"Byron","Dafoe","G"],[22,"Kamil","Piros","C"],[16,"Jeff","Cowan","W"],[56,"Ivan","Majesky","D"]],"venue":"Philips Arena"},{"id":"C-BOS","code":"BOS","modern":false,"name":"Boston Bruins","people":[[19,"Joe","Thornton","C"],[14,"Sergei","Samsonov","W"],[27,"Glen","Murray","W"],[12,"Brian","Rolston","C"],[11,"P.J.","Axelsson","W"],[16,"Marty","McInnis","W"],[36,"Ivan","Huml","W"],[26,"Mike","Knuble","W"],[20,"Martin","Lapointe","W"],[42,"P.J.","Stock","W"],[22,"Michal","Grosek","W"],[17,"Rob","Zamuner","W"],[46,"Jonathan","Girard","D"],[25,"Hal","Gill","D"],[34,"Bryan","Berard","D"],[21,"Sean","O'Donnell","D"],[44,"Nick","Boynton","D"],[3,"Daniel","McGillis","D"],[31,"Steve","Shields","G"],[41,"Tim","Thomas","G"],[29,"Krzysztof","Oliwa","W"],[18,"Ian","Moran","W"],[23,"Sean","Brown","D"]],"venue":"Fleet Center"},{"id":"C-BUF","code":"BUF","modern":false,"name":"Buffalo Sabres","people":[[38,"Chris","Drury","C"],[81,"Miroslav","Satan","W"],[61,"Maxim","Afinogenov","W"],[48,"Daniel","Briere","C"],[17,"Jean-Pierre","Dumont","W"],[12,"Ales","Kotalik","W"],[37,"Curtis","Brown","C"],[22,"Adam","Mair","C"],[71,"Jochen","Hecht","C"],[18,"Tim","Connolly","C"],[26,"Eric","Boulton","W"],[24,"Taylor","Pyatt","W"],[44,"Alexei","Zhitnik","D"],[74,"Jay","McKee","D"],[45,"Dmitri","Kalinin","D"],[5,"Andy","Delmore","D"],[51,"Brian","Campbell","D"],[10,"Henrik","Tallinder","D"],[43,"Martin","Biron","G"],[30,"Ryan","Miller","G"],[27,"Steve","Begin","W"],[28,"Jason","Botterill","W"],[39,"Joel","Bouchard","D"]],"venue":"Marine Midland Arena"},{"id":"C-CGY","code":"CGY","modern":false,"name":"Calgary Flames","people":[[22,"Craig","Conroy","C"],[29,"Steven","Reinprecht","C"],[12,"Jarome","Iginla","W"],[11,"Stephane","Yelle","C"],[18,"Dean","McAmmond","C"],[23,"Martin","Gelinas","W"],[19,"Oleg","Saprykin","C"],[7,"Chuck","Kobasew","W"],[18,"Shean","Donovan","W"],[17,"Chris","Clark","W"],[15,"Blair","Betts","C"],[24,"Blake","Sloan","W"],[32,"Toni","Lydman","D"],[28,"Robyn","Regehr","D"],[44,"Rhett","Warrener","D"],[8,"Petr","Buzek","D"],[4,"Jordan","Leopold","D"],[3,"Denis","Gauthier","D"],[1,"Roman","Turek","G"],[33,"Jamie","McLennan","G"],[27,"Craig","Berube","W"],[8,"Josh","Green","W"],[21,"Andrew","Ference","D"]],"venue":"Pengrowth Saddledome"},{"id":"C-CAR","code":"CAR","modern":false,"name":"Carolina Hurricanes","people":[[10,"Ron","Francis","C"],[39,"Marty","Murray","C"],[92,"Jeff","O'Neill","C"],[17,"Rod","Brind'Amour","C"],[20,"Jan","Hlavac","W"],[26,"Erik","Cole","W"],[14,"Kevyn","Adams","C"],[19,"Radim","Vrbata","W"],[55,"Pavel","Brendl","W"],[63,"Josef","Vasicek","C"],[11,"Jeff","Daniels","W"],[27,"Craig","Adams","W"],[22,"Sean","Hill","D"],[55,"Daniil","Markov","D"],[8,"Bob","Boughner","D"],[22,"Glen","Wesley","D"],[62,"Jaroslav","Svoboda","D"],[6,"Bret","Hedican","D"],[80,"Kevin","Weekes","G"],[30,"Patrick","Desrochers","G"],[47,"Ryan","Bayda","W"],[7,"Niclas","Wallin","D"],[4,"Aaron","Ward","D"]],"venue":"Raleigh Entertainment and Sports Arena"},{"id":"C-CHI","code":"CHI","modern":false,"name":"Chicago Blackhawks","people":[[13,"Alexei","Zhamnov","C"],[55,"Eric","Daze","W"],[26,"Steve","Sullivan","C"],[40,"Scott","Nichol","C"],[19,"Kyle","Calder","W"],[39,"Tyler","Arnason","C"],[20,"Mike","Eastwood","C"],[28,"Mark","Bell","C"],[23,"Ryan","VandenBussche","W"],[50,"Igor","Radulov","W"],[17,"Chris","Simon","W"],[22,"Igor","Korolev","W"],[43,"Nathan","Dempsey","D"],[6,"Sami","Helenius","D"],[25,"Alexander","Karpovtsev","D"],[42,"Jon","Klemm","D"],[5,"Steve","McCarthy","D"],[8,"Steve","Poapst","D"],[41,"Jocelyn","Thibault","G"],[29,"Steve","Passmore","G"],[15,"Garry","Valk","W"],[49,"Shawn","Thornton","W"],[34,"Jason","Strudwick","D"]],"venue":"United Center"},{"id":"C-COL","code":"COL","modern":false,"name":"Colorado Avalanche","people":[[19,"Joe","Sakic","C"],[21,"Peter","Forsberg","C"],[23,"Milan","Hejduk","W"],[40,"Alex","Tanguay","W"],[9,"Paul","Kariya","W"],[8,"Teemu","Selanne","W"],[11,"Jeff","Shantz","C"],[44,"Bates","Battaglia","W"],[13,"Dan","Hinote","W"],[10,"Serge","Aubin","C"],[8,"Peter","Worrell","W"],[14,"Andrei","Nikolishin","W"],[52,"Adam","Foote","D"],[41,"Martin","Skoula","D"],[4,"Rob","Blake","D"],[24,"Chris","McAllister","D"],[53,"Derek","Morris","D"],[3,"Karlis","Skrastins","D"],[1,"David","Aebischer","G"],[30,"Philippe","Sauve","G"],[32,"Riku","Hahl","C"],[50,"Brian","Willsie","W"],[2,"Bryan","Muir","D"]],"venue":"Pepsi Center"},{"id":"C-CBJ","code":"CBJ","modern":false,"name":"Columbus Blue Jackets","people":[[25,"Andrew","Cassels","C"],[14,"Ray","Whitney","C"],[61,"Rick","Nash","W"],[26,"Todd","Marchant","C"],[8,"Geoff","Sanderson","W"],[21,"Espen","Knutsen","C"],[16,"Mike","Sillinger","C"],[20,"Lasse","Pirjeta","W"],[10,"Trevor","Letowski","C"],[19,"Sean","Pronger","C"],[45,"Jody","Shelley","W"],[9,"David","Vyborny","W"],[3,"Jaroslav","Spacek","D"],[44,"Rostislav","Klesla","D"],[22,"Luke","Richardson","D"],[7,"Scott","Lachance","D"],[34,"Jean-Luc","Grand-Pierre","D"],[23,"Derrick","Walser","D"],[30,"Marc","Denis","G"],[40,"Fred","Brathwaite","G"],[28,"Tyler","Wright","C"],[27,"Darren","Van Impe","D"],[33,"Jamie","Allison","D"]],"venue":"Nationwide Arena"},{"id":"C-DAL","code":"DAL","modern":false,"name":"Dallas Stars","people":[[9,"Mike","Modano","C"],[77,"Pierre","Turgeon","C"],[13,"Bill","Guerin","W"],[44,"Jason","Arnott","C"],[10,"Brenden","Morrow","W"],[39,"Niko","Kapanen","C"],[14,"Stu","Barnes","C"],[27,"Manny","Malhotra","W"],[32,"Claude","Lemieux","W"],[22,"Kirk","Muller","W"],[48,"Scott","Young","W"],[26,"Jere","Lehtinen","W"],[32,"Don","Sweeney","D"],[56,"Sergei","Zubov","D"],[24,"Richard","Matvichuk","D"],[5,"Darryl","Sydor","D"],[4,"Lyle","Odelein","D"],[43,"Philippe","Boucher","D"],[35,"Marty","Turco","G"],[31,"Ron","Tugnutt","G"],[18,"Rob","DiMaio","C"],[10,"Ulf","Dahlen","W"],[3,"John","Erskine","D"]],"venue":"American Airlines Center"},{"id":"C-DET","code":"DET","modern":false,"name":"Detroit Red Wings","people":[[19,"Steve","Yzerman","C"],[14,"Brendan","Shanahan","W"],[17,"Brett","Hull","W"],[8,"Igor","Larionov","C"],[13,"Pavel","Datsyuk","C"],[96,"Tomas","Holmstrom","W"],[33,"Kris","Draper","C"],[29,"Jason","Williams","W"],[25,"Darren","McCarty","W"],[21,"Boyd","Devereaux","C"],[40,"Henrik","Zetterberg","W"],[18,"Kirk","Maltby","W"],[5,"Nicklas","Lidstrom","D"],[2,"Derian","Hatcher","D"],[10,"Mathieu","Schneider","D"],[24,"Chris","Chelios","D"],[3,"Jiri","Fischer","D"],[55,"Dmitri","Bykov","D"],[39,"Dominik","Hasek","G"],[31,"Curtis","Joseph","G"],[58,"Jiri","Hudler","C"],[15,"Jason","Woolley","D"],[11,"Mathieu","Dandenault","D"]],"venue":"Joe Louis Arena"},{"id":"C-EDM","code":"EDM","modern":false,"name":"Edmonton Oilers","people":[[89,"Mike","Comrie","W"],[94,"Ryan","Smyth","W"],[20,"Radek","Dvorak","W"],[19,"Marty","Reasoner","C"],[16,"Mike","York","C"],[83,"Ales","Hemsky","W"],[10,"Shawn","Horcoff","C"],[15,"Brad","Isbister","W"],[27,"Georges","Laraque","W"],[14,"Jani","Rita","W"],[18,"Ethan","Moreau","W"],[33,"Jiri","Dopita","C"],[2,"Eric","Brewer","D"],[23,"Cory","Cross","D"],[24,"Steve","Staios","D"],[21,"Jason","Smith","D"],[32,"Scott","Ferguson","D"],[5,"Alexei","Semenov","D"],[35,"Tommy","Salo","G"],[1,"Ty","Conklin","G"],[36,"Jarret","Stoll","C"],[34,"Fernando","Pisani","C"],[47,"Marc-Andre","Bergeron","D"]],"venue":"SkyReach Center"},{"id":"C-FLA","code":"FLA","modern":false,"name":"Florida Panthers","people":[[12,"Olli","Jokinen","C"],[22,"Kristian","Huselius","W"],[37,"Mikael","Samuelson","W"],[25,"Viktor","Kozlov","C"],[20,"Valeri","Bure","W"],[18,"Marcus","Nilson","W"],[16,"Matt","Cullen","C"],[14,"Niklas","Hagman","W"],[39,"Ivan","Novoseltsev","W"],[17,"Ryan","Johnson","C"],[9,"Stephen","Weiss","C"],[29,"Eric","Messier","W"],[6,"Andreas","Lilja","D"],[4,"Jay","Bouwmeester","D"],[55,"Igor","Ulanov","D"],[7,"Pavel","Trnka","D"],[3,"Paul","Laus","D"],[5,"Branislav","Mezei","D"],[1,"Roberto","Luongo","G"],[30,"Jani","Hurme","G"],[22,"Vaclav","Nedorost","C"],[27,"Jaroslav","Bednar","W"],[32,"Stephane","Matteau","W"]],"venue":"National Car Rental Center"},{"id":"C-LAK","code":"LAK","modern":false,"name":"Los Angeles Kings","people":[[41,"Jason","Allison","C"],[16,"Jozef","Stumpel","C"],[33,"Zigmund","Palffy","W"],[25,"Eric","Belanger","C"],[28,"Adam","Deadmarsh","W"],[57,"Steve","Heinze","W"],[19,"Sean","Avery","C"],[27,"Erik","Rasmussen","C"],[22,"Ian","Laperriere","C"],[23,"Craig","Johnson","W"],[42,"Mikko","Eloranta","C"],[24,"Alexander","Frolov","W"],[14,"Mattias","Norstrom","D"],[44,"Jaroslav","Modry","D"],[3,"Aaron","Miller","D"],[6,"Maxim","Kuznetsov","D"],[17,"Lubomir","Visnovsky","D"],[26,"Joe","Corvo","D"],[39,"Felix","Potvin","G"],[32,"Roman","Cechmanek","G"],[29,"Brad","Chartrand","W"],[26,"Trent","Klatt","W"],[53,"Jason","Holland","D"]],"venue":"Staples Center"},{"id":"C-MIN","code":"MIN","modern":false,"name":"Minnesota Wild","people":[[37,"Wes","Walz","C"],[15,"Andrew","Brunette","W"],[10,"Marian","Gaborik","W"],[33,"Sergei","Zholtok","C"],[11,"Pascal","Dupuis","W"],[18,"Richard","Park","W"],[96,"Pierre-Marc","Bouchard","C"],[24,"Antti","Laaksonen","W"],[27,"Bill","Muckalt","W"],[14,"Darby","Hendrickson","C"],[12,"Matt","Johnson","W"],[34,"Jim","Dowd","C"],[17,"Filip","Kuba","D"],[5,"Brad","Bombardir","D"],[23,"Jason","Marshall","D"],[30,"Andrei","Zyuzin","D"],[55,"Nick","Schultz","D"],[2,"Willie","Mitchell","D"],[30,"Dwayne","Roloson","G"],[35,"Manny","Fernandez","G"],[9,"Hnat","Domenichelli","C"],[19,"Stephane","Veilleux","W"],[4,"Brad","Brown","D"]],"venue":"Excel Energy Center"},{"id":"C-MTL","code":"MTL","modern":false,"name":"Montreal Canadiens","people":[[11,"Saku","Koivu","C"],[38,"Jan","Bulis","C"],[82,"Donald","Audette","W"],[94,"Yanic","Perreault","C"],[20,"Richard","Zednik","W"],[37,"Niklas","Sundstrom","W"],[90,"Joe","Juneau","W"],[25,"Chad","Kilger","C"],[21,"Randy","McKay","W"],[26,"Sylvain","Blouin","W"],[18,"Mike","Ribeiro","C"],[24,"Andreas","Dackell","W"],[79,"Andrei","Markov","D"],[43,"Patrice","Brisebois","D"],[52,"Craig","Rivet","D"],[5,"Stephane","Quintal","D"],[25,"Karl","Dykhuis","D"],[54,"Patrick","Traverse","D"],[60,"Jose","Theodore","G"],[30,"Mathieu","Garon","G"],[44,"Sheldon","Souray","D"],[51,"Francis","Bouillon","D"],[8,"Michael","Komisarek","D"]],"venue":"Bell Centre"},{"id":"C-NSH","code":"NSH","modern":false,"name":"Nashville Predators","people":[[25,"Denis","Arkhipov","C"],[21,"Andreas","Johansson","C"],[24,"Scott","Walker","W"],[11,"David","Legwand","C"],[17,"Scott","Hartnell","W"],[33,"Vladimir","Orszagh","W"],[22,"Greg","Johnson","C"],[20,"Todd","Warriner","W"],[14,"Oleg","Petrov","C"],[16,"Denis","Pederson","C"],[43,"Vitali","Yachmenev","W"],[10,"Clarke","Wilm","C"],[27,"Jason","York","D"],[44,"Kimmo","Timonen","D"],[28,"Tomas","Kloucek","D"],[4,"Mark","Eaton","D"],[26,"Andy","Berenzweig","D"],[23,"Bill","Houlder","D"],[29,"Tomas","Vokoun","G"],[34,"Wade","Flaherty","G"],[15,"Rem","Murray","C"],[41,"Brent","Gilchrist","W"],[27,"Pascal","Trepanier","D"]],"venue":"Gaylord Entertainment Center"},{"id":"C-NJD","code":"NJD","modern":false,"name":"New Jersey Devils","people":[[26,"Patrik","Elias","W"],[12,"Jeff","Friesen","W"],[15,"Jamie","Langenbrunner","C"],[23,"Scott","Gomez","W"],[14,"Brian","Gionta","W"],[29,"Grant","Marshall","W"],[25,"Joe","Nieuwendyk","C"],[18,"Sergei","Brylin","C"],[19,"Jim","McKenzie","W"],[11,"John","Madden","W"],[20,"Jay","Pandolfo","W"],[21,"Pascal","Rheaume","C"],[28,"Brian","Rafalski","D"],[27,"Scott","Niedermayer","D"],[10,"Oleg","Tverdovsky","D"],[4,"Scott","Stevens","D"],[5,"Colin","White","D"],[6,"Tommy","Albelin","D"],[30,"Martin","Brodeur","G"],[35,"Corey","Schwab","G"],[23,"Turner","Stevenson","W"],[7,"Raymond","Giroux","D"],[2,"Richard","Smehlik","D"]],"venue":"Continental Airlines Arena"},{"id":"C-NYI","code":"NYI","modern":false,"name":"N.Y. Islanders","people":[[79,"Alexei","Yashin","C"],[12,"Oleg","Kvasha","W"],[55,"Jason","Blake","C"],[27,"Michael","Peca","C"],[22,"Randy","Robitaille","C"],[37,"Mark","Parrish","W"],[38,"Dave","Scatchard","C"],[45,"Arron","Asham","W"],[20,"Steve","Webb","W"],[17,"Shawn","Bates","C"],[27,"Mariusz","Czerkawski","W"],[11,"Mattias","Weinhandl","W"],[29,"Kenny","Jonsson","D"],[3,"Adrian","Aucoin","D"],[4,"Roman","Hamrlik","D"],[44,"Janne","Niinimaa","D"],[2,"Mattias","Timander","D"],[33,"Eric","Cairns","D"],[39,"Rick","DiPietro","G"],[30,"Garth","Snow","G"],[28,"Jason","Wiemer","C"],[16,"Justin","Papineau","C"],[24,"Radek","Martinek","D"]],"venue":"Nassau Veterans Memorial Coliseum"},{"id":"C-NYR","code":"NYR","modern":false,"name":"N.Y. Rangers","people":[[16,"Bobby","Holik","W"],[93,"Petr","Nedved","C"],[9,"Pavel","Bure","W"],[88,"Eric","Lindros","C"],[36,"Matthew","Barnaby","W"],[27,"Alexei","Kovalev","W"],[39,"Dan","Lacouture","W"],[8,"Ted","Donato","W"],[22,"Anson","Carter","C"],[26,"Jamie","Lundmark","C"],[38,"Ronald","Petrovicky","W"],[10,"Sandy","McCarthy","W"],[3,"Tom","Poti","D"],[6,"Darius","Kasparaitis","D"],[7,"Greg","de Vries","D"],[23,"Vladimir","Malakhov","D"],[18,"Ales","Pisa","D"],[24,"Sylvain","Lefebvre","D"],[30,"Mike","Dunham","G"],[31,"Dan","Blackburn","G"],[42,"John","Tripp","W"],[29,"Boris","Mironov","D"],[33,"Dave","Karpa","D"]],"venue":"Madison Square Garden"},{"id":"C-OTT","code":"OTT","modern":false,"name":"Ottawa Senators","people":[[28,"Todd","White","C"],[14,"Radek","Bonk","C"],[18,"Marian","Hossa","W"],[21,"Bryan","Smolinski","C"],[9,"Martin","Havlat","W"],[11,"Daniel","Alfredsson","W"],[12,"Mike","Fisher","C"],[20,"Magnus","Arvedson","W"],[26,"Vaclav","Varada","W"],[22,"Shaun","Van Allen","C"],[55,"Denis","Hamel","W"],[15,"Peter","Schaefer","W"],[7,"Curtis","Leschyshyn","D"],[6,"Wade","Redden","D"],[23,"Karel","Rachunek","D"],[34,"Shane","Hnidy","D"],[3,"Zdeno","Chara","D"],[4,"Chris","Phillips","D"],[40,"Patrick","Lalime","G"],[31,"Martin","Prusek","G"],[39,"Jason","Spezza","C"],[25,"Chris","Neil","W"],[24,"Anton","Volchenkov","D"]],"venue":"Corel Centre"},{"id":"C-PHI","code":"PHI","modern":false,"name":"Philadelphia Flyers","people":[[97,"Jeremy","Roenick","C"],[12,"Simon","Gagne","C"],[11,"Tony","Amonte","W"],[25,"Keith","Primeau","C"],[10,"John","LeClair","W"],[8,"Mark","Recchi","W"],[20,"Radovan","Somik","W"],[87,"Donald","Brashear","W"],[14,"Justin","Williams","W"],[26,"Michal","Handzus","C"],[29,"Todd","Fedoruk","W"],[24,"Sami","Kapanen","W"],[5,"Kim","Johnsson","D"],[37,"Eric","Desjardins","D"],[2,"Eric","Weinrich","D"],[28,"Marcus","Ragnarsson","D"],[23,"Jim","Vandermeer","D"],[6,"Chris","Therien","D"],[30,"Jeff","Hackett","G"],[42,"Robert","Esche","G"],[13,"Claude","Lapointe","C"],[18,"Tomi","Kallio","W"],[15,"Joe","Sacco","W"]],"venue":"First Union Center"},{"id":"C-PHX","code":"PHX","modern":false,"name":"Phoenix Coyotes","people":[[11,"Daymond","Langkow","C"],[17,"Ladislav","Nagy","W"],[12,"Mike","Johnson","W"],[19,"Shane","Doan","W"],[24,"Jan","Hrdina","C"],[29,"Branko","Radivojevic","W"],[49,"Brian","Savage","W"],[9,"Tyson","Nash","W"],[28,"Landon","Wilson","W"],[77,"Chris","Gratton","C"],[44,"Andrei","Nazarov","W"],[7,"Daniel","Cleary","W"],[23,"Paul","Mara","D"],[27,"Teppo","Numminen","D"],[5,"Drake","Berehowsky","D"],[32,"Cale","Hulse","D"],[45,"David","Tanabe","D"],[4,"Ossi","Vaananen","D"],[33,"Brian","Boucher","G"],[1,"Sean","Burke","G"],[16,"Kelly","Buchberger","W"],[2,"Todd","Simpson","D"],[45,"Brad","Ference","D"]],"venue":"America West Arena"},{"id":"C-PIT","code":"PIT","modern":false,"name":"Pittsburgh Penguins","people":[[66,"Mario","Lemieux","C"],[95,"Aleksey","Morozov","W"],[19,"Rico","Fata","C"],[15,"Brian","Holzinger","C"],[82,"Martin","Straka","C"],[14,"Milan","Kraft","W"],[26,"Kent","Manderville","W"],[10,"Ville","Nieminen","W"],[23,"Steve","McKenna","W"],[20,"Mathias","Johansson","C"],[72,"Eric","Meloche","W"],[34,"Ramzi","Abid","W"],[32,"Dick","Tarnstrom","D"],[3,"Jamie","Pushor","D"],[28,"Michal","Rozsival","D"],[8,"Hans","Jonsson","D"],[57,"Shawn","Heins","D"],[6,"Richard","Lintner","D"],[1,"Johan","Hedberg","G"],[30,"Jean-Sebastien","Aubin","G"],[33,"Guilliame","Lefebvre","W"],[43,"Tomas","Surovy","W"],[4,"Dan","Focht","D"]],"venue":"Mellon Arena"},{"id":"C-SJS","code":"SJS","modern":false,"name":"San Jose Sharks","people":[[25,"Vincent","Damphousse","C"],[19,"Marco","Sturm","C"],[12,"Patrick","Marleau","C"],[15,"Wayne","Primeau","C"],[18,"Mike","Ricci","C"],[14,"Jonathan","Cheechoo","W"],[17,"Scott","Thornton","C"],[9,"Adam","Graves","W"],[46,"Miroslav","Zalecek","W"],[10,"Alyn","McCauley","C"],[13,"Todd","Harvey","W"],[16,"Mark","Smith","C"],[40,"Mike","Rathje","D"],[7,"Brad","Stuart","D"],[4,"Kyle","McLaren","D"],[22,"Scott","Hannan","D"],[21,"Jim","Fahey","D"],[38,"Rob","Davison","D"],[20,"Evgeni","Nabokov","G"],[37,"Miikka","Kiprusoff","G"],[28,"Matt","Bradley","W"],[23,"Nicholas","Dimitrakos","W"],[5,"Jeff","Jillson","D"]],"venue":"HP Pavilion"},{"id":"C-STL","code":"STL","modern":false,"name":"St. Louis Blues","people":[[39,"Doug","Weight","C"],[7,"Keith","Tkachuk","W"],[19,"Scott","Mellanby","W"],[38,"Pavol","Demitra","W"],[22,"Martin","Rucinsky","W"],[33,"Eric","Boguniecki","W"],[26,"Petr","Cajanek","C"],[12,"Steve","Martins","C"],[15,"Peter","Sejna","W"],[10,"Dallas","Drake","W"],[25,"Shjon","Podein","W"],[34,"Reed","Low","W"],[2,"Al","MacInnis","D"],[44,"Chris","Pronger","D"],[27,"Bryce","Salvador","D"],[29,"Alexander","Khavanov","D"],[5,"Barret","Jackman","D"],[37,"Jeff","Finley","D"],[30,"Chris","Osgood","G"],[35,"Brent","Johnson","G"],[15,"Daniel","Corso","C"],[21,"Jamal","Mayers","C"],[46,"Christian","Laflamme","D"]],"venue":"Savvis Center"},{"id":"C-TBL","code":"TBL","modern":false,"name":"Tampa Bay Lightning","people":[[4,"Vincent","Lecavalier","C"],[61,"Cory","Stillman","C"],[26,"Martin","St. Louis","C"],[19,"Brad","Richards","W"],[33,"Fredrik","Modin","W"],[17,"Ruslan","Fedotenko","C"],[27,"Tim","Taylor","C"],[25,"Dave","Andreychuk","W"],[7,"Ben","Clymer","W"],[28,"Sheldon","Keefe","W"],[11,"Chris","Dingman","W"],[36,"Andre","Roy","W"],[22,"Dan","Boyle","D"],[13,"Pavel","Kubina","D"],[21,"Cory","Sarich","D"],[2,"Stan","Neckar","D"],[37,"Brad","Lukowich","D"],[3,"Marc","Bergevin","D"],[35,"Nikolai","Khabibulin","G"],[47,"John","Grahame","G"],[21,"Janne","Laukkanen","D"],[5,"Jassen","Cullimore","D"],[4,"Nolan","Pratt","D"]],"venue":"Ice Palace"},{"id":"C-TOR","code":"TOR","modern":false,"name":"Toronto Maple Leafs","people":[[13,"Mats","Sundin","C"],[19,"Mikael","Renberg","W"],[89,"Alexander","Mogilny","W"],[93,"Doug","Gilmour","C"],[7,"Gary","Roberts","W"],[11,"Owen","Nolan","W"],[39,"Travis","Green","C"],[16,"Darcy","Tucker","C"],[21,"Robert","Reichel","C"],[80,"Nik","Antropov","C"],[28,"Tie","Domi","W"],[14,"Jonas","Hoglund","W"],[15,"Tomas","Kaberle","D"],[27,"Bryan","Marchment","D"],[24,"Bryan","McCabe","D"],[55,"Richard","Jackman","D"],[6,"Phil","Housley","D"],[8,"Aki","Berg","D"],[20,"Ed","Belfour","G"],[37,"Trevor","Kidd","G"],[2,"Wade","Belak","W"],[41,"Matt","Stajan","W"],[45,"Carlo","Colaiacovo","D"]],"venue":"Air Canada Centre"},{"id":"C-VAN","code":"VAN","modern":false,"name":"Vancouver Canucks","people":[[7,"Brendan","Morrison","C"],[19,"Markus","Naslund","W"],[44,"Todd","Bertuzzi","W"],[16,"Trevor","Linden","C"],[24,"Matt","Cooke","W"],[13,"Artem","Chubarov","C"],[33,"Henrik","Sedin","C"],[22,"Daniel","Sedin","W"],[25,"Mats","Lindgren","C"],[14,"Brandon","Reid","C"],[20,"Darren","Langdon","W"],[37,"Jarkko","Ruutu","W"],[2,"Mattias","Ohlund","D"],[55,"Ed","Jovanovski","D"],[3,"Brent","Sopel","D"],[6,"Sami","Salo","D"],[23,"Murray","Baron","D"],[8,"Marek","Malik","D"],[39,"Dan","Cloutier","G"],[35,"Alexander","Auld","G"],[81,"Fedor","Fedorov","W"],[32,"Brad","May","W"],[5,"Bryan","Allen","D"]],"venue":"General Motors Place"},{"id":"C-WSH","code":"WSH","modern":false,"name":"Washington Capitals","people":[[20,"Robert","Lang","C"],[22,"Steve","Konowalchuk","C"],[68,"Jaromir","Jagr","W"],[92,"Michael","Nylander","C"],[12,"Peter","Bondra","W"],[25,"Mike","Grier","W"],[11,"Jeff","Halpern","C"],[94,"Sergei","Berezin","W"],[9,"Dainius","Zubrus","W"],[14,"Kip","Miller","W"],[16,"Andreas","Salomonsson","W"],[23,"Ivan","Ciernik","W"],[55,"Sergei","Gonchar","D"],[2,"Ken","Klee","D"],[6,"Calle","Johansson","D"],[19,"Brendan","Witt","D"],[44,"Steve","Eminger","D"],[29,"Joel","Kwiatkowski","D"],[37,"Olaf","Kolzig","G"],[35,"Sebastien","Charpentier","G"],[21,"Glen","Metropolit","C"],[4,"Rick","Berry","D"],[54,"Jason","Doig","D"]],"venue":"MCI Center"},{"id":"M-ANA","code":"ANA","modern":true,"name":"Anaheim Ducks","people":[[91,"Leo","Carlsson","C"],[61,"Cutter","Gauthier","LW"],[19,"Troy","Terry","RW"],[45,"Beckett","Sennecke","RW"],[64,"Mikael","Granlund","C"],[17,"Alex","Killorn","LW"],[13,"Nikita","Nesterenko","C"],[25,"Ryan","Poehling","C"],[24,"Anton","Wahlberg","C"],[28,"Judd","Caulfield","RW"],[12,"Sam","Colangelo","RW"],[18,"A.J.","Greer","LW"],[2,"Jackson","LaCombe","D"],[98,"Pavel","Mintyukov","D"],[14,"Drew","Helleson","D"],[55,"Tyson","Hinds","D"],[67,"Tristan","Luneau","D"],[3,"Ian","Moore","D"],[1,"Lukas","Dostal","G"],[33,"Ville","Husso","G"],[39,"Jeff","Malott","LW"],[77,"Frank","Vatrano","RW"],[50,"Stian","Solberg","D"]],"venue":"Honda Center"},{"id":"M-BOS","code":"BOS","modern":true,"name":"Boston Bruins","people":[[18,"Pavel","Zacha","C"],[39,"Morgan","Geekie","C"],[88,"David","Pastrnak","RW"],[44,"James","Hagens","C"],[28,"Elias","Lindholm","C"],[10,"John-Jason","Peterka","RW"],[47,"Mark","Kastelic","C"],[92,"Marat","Khusnutdinov","C"],[52,"Sean","Kuraly","C"],[93,"Fraser","Minten","C"],[11,"Casey","Mittelstadt","C"],[51,"Matthew","Poitras","C"],[73,"Charlie","McAvoy","D"],[27,"Hampus","Lindholm","D"],[45,"Jonathan","Aspirot","D"],[17,"Will","Borgen","D"],[42,"Frederic","Brunet","D"],[75,"Connor","Clifton","D"],[1,"Jeremy","Swayman","G"],[30,"Michael","DiPietro","G"],[84,"Tanner","Jeannot","LW"],[43,"Jordan","Harris","D"],[6,"Mason","Lohrei","D"]],"venue":"TD Garden"},{"id":"M-BUF","code":"BUF","modern":true,"name":"Buffalo Sabres","people":[[72,"Tage","Thompson","C"],[6,"Zach","Benson","LW"],[22,"Jack","Quinn","RW"],[9,"Josh","Norris","C"],[91,"Josh","Doan","RW"],[17,"Jason","Zucker","LW"],[10,"Sam","Carrick","C"],[94,"Konsta","Helenius","C"],[48,"Tyson","Kozak","C"],[19,"Peyton","Krebs","C"],[20,"Jiri","Kulich","C"],[15,"Justin","Danforth","RW"],[26,"Rasmus","Dahlin","D"],[25,"Owen","Power","D"],[46,"Louis","Crevier","D"],[73,"Zachary","Metsa","D"],[4,"Braden","Schneider","D"],[21,"Conor","Timmins","D"],[1,"Ukko-Pekka","Luukkonen","G"],[34,"Alex","Lyon","G"],[29,"Beck","Malenstyn","LW"],[86,"Noah","Ostlund","C"],[8,"Olen","Zellweger","D"]],"venue":"KeyBank Center"},{"id":"M-CAR","code":"CAR","modern":true,"name":"Carolina Hurricanes","people":[[20,"Sebastian","Aho","C"],[37,"Andrei","Svechnikov","RW"],[24,"Seth","Jarvis","C"],[22,"Logan","Stankoven","C"],[27,"Nikolaj","Ehlers","LW"],[71,"Taylor","Hall","LW"],[77,"Mark","Jankowski","C"],[82,"Jesperi","Kotkaniemi","C"],[11,"Jordan","Staal","C"],[53,"Jackson","Blake","RW"],[28,"William","Carrier","LW"],[44,"Nicolas","Deslauriers","LW"],[74,"Jaccob","Slavin","D"],[4,"Shayne","Gostisbehere","D"],[5,"Jalen","Chatfield","D"],[19,"K'Andre","Miller","D"],[21,"Alexander","Nikishin","D"],[8,"Juuso","Valimaki","D"],[52,"Pyotr","Kochetkov","G"],[32,"Brandon","Bussi","G"],[48,"Jordan","Martinook","LW"],[50,"Eric","Robinson","LW"],[26,"Sean","Walker","D"]],"venue":"Lenovo Center"},{"id":"M-CBJ","code":"CBJ","modern":true,"name":"Columbus Blue Jackets","people":[[19,"Adam","Fantilli","C"],[89,"Matthew","Knies","LW"],[43,"Valeri","Nichushkin","RW"],[23,"Sean","Monahan","C"],[91,"Kent","Johnson","C"],[83,"Conor","Garland","RW"],[3,"Charlie","Coyle","C"],[93,"Luca","Del Bel Belluz","C"],[21,"Isac","Lundestrom","C"],[4,"Cole","Sillinger","C"],[92,"Jack","Williams","C"],[94,"Ryan","Lomberg","LW"],[8,"Zach","Werenski","D"],[9,"Ivan","Provorov","D"],[2,"Jake","Christiansen","D"],[15,"Dante","Fabbro","D"],[44,"Erik","Gudbranson","D"],[5,"Denton","Mateychuk","D"],[73,"Jet","Greaves","G"],[33,"Cam","Talbot","G"],[82,"Mikael","Pyyhtia","LW"],[10,"Dmitri","Voronkov","LW"],[78,"Damon","Severson","D"]],"venue":"Nationwide Arena"},{"id":"M-CGY","code":"CGY","modern":true,"name":"Calgary Flames","people":[[11,"Mikael","Backlund","C"],[10,"Jonathan","Huberdeau","LW"],[27,"Matthew","Coronato","RW"],[16,"Morgan","Frost","C"],[17,"Yegor","Sharangovich","C"],[86,"Joel","Farabee","LW"],[38,"Jonathan","Castagna","C"],[76,"Martin","Pospisil","C"],[22,"Ryan","Strome","C"],[92,"Matvei","Gridin","RW"],[43,"Adam","Klapka","RW"],[61,"Aydar","Suniev","LW"],[19,"Zayne","Parekh","D"],[28,"Zach","Whitecloud","D"],[8,"Andreas","Englund","D"],[44,"Joel","Hanley","D"],[37,"Yan","Kuznetsov","D"],[55,"Jacob","Middleton","D"],[32,"Dustin","Wolf","G"],[1,"Devin","Cooley","G"],[72,"Maxim","Tsyplakov","RW"],[71,"Simon","Nemec","D"],[94,"Brayden","Pachal","D"]],"venue":"Scotiabank Saddledome"},{"id":"M-CHI","code":"CHI","modern":true,"name":"Chicago Blackhawks","people":[[98,"Connor","Bedard","C"],[59,"Tyler","Bertuzzi","LW"],[88,"Patrick","Kane","RW"],[91,"Frank","Nazar","C"],[86,"Teuvo","Teravainen","C"],[16,"Anton","Frondell","C"],[8,"Ryan","Donato","C"],[20,"Ryan","Greene","C"],[11,"Oliver","Moore","C"],[12,"Jordan","Greenway","LW"],[80,"Roman","Kantserov","RW"],[26,"Andrew","Mangiapane","LW"],[55,"Artyom","Levshunov","D"],[72,"Alex","Vlasic","D"],[28,"Ian","Cole","D"],[44,"Wyatt","Kaiser","D"],[14,"Kevin","Korchinski","D"],[6,"Sam","Rinzel","D"],[30,"Spencer","Knight","G"],[33,"Drew","Commesso","G"],[84,"Landon","Slaggert","LW"],[22,"Cole","Smith","RW"],[38,"Ethan","del Mastro","D"]],"venue":"United Center"},{"id":"M-COL","code":"COL","modern":true,"name":"Colorado Avalanche","people":[[29,"Nathan","MacKinnon","C"],[92,"Gabriel","Landeskog","LW"],[88,"Martin","Necas","C"],[11,"Brock","Nelson","C"],[62,"Artturi","Lehkonen","LW"],[91,"Nazem","Kadri","C"],[14,"Matthew","DiMarsico","C"],[17,"Parker","Kelly","C"],[10,"Nicolas","Roy","C"],[9,"Fedor","Svechkov","C"],[13,"T.J.","Hughes","RW"],[68,"Zachary","L'Heureux","LW"],[8,"Cale","Makar","D"],[7,"Devon","Toews","D"],[84,"Brent","Burns","D"],[47,"Noah","Juulsen","D"],[27,"Brett","Kulak","D"],[70,"Sam","Malinski","D"],[39,"MacKenzie","Blackwood","G"],[41,"Scott","Wedgewood","G"],[25,"Logan","O'Connor","RW"],[71,"Jaden","Schwartz","LW"],[5,"Mike","Reilly","D"]],"venue":"Ball Arena"},{"id":"M-DAL","code":"DAL","modern":true,"name":"Dallas Stars","people":[[24,"Roope","Hintz","C"],[21,"Jason","Robertson","LW"],[96,"Mikko","Rantanen","RW"],[53,"Wyatt","Johnston","C"],[95,"Matt","Duchene","C"],[14,"Jamie","Benn","LW"],[10,"Oskar","Back","C"],[15,"Colin","Blackwell","C"],[49,"Justin","Hryckowian","C"],[91,"Tyler","Seguin","C"],[18,"Sam","Steel","C"],[25,"Arttu","Hyry","RW"],[4,"Miro","Heiskanen","D"],[55,"Thomas","Harley","D"],[28,"Kyle","Burroughs","D"],[20,"Kyle","Capobianco","D"],[23,"Esa","Lindell","D"],[5,"Nils","Lundkvist","D"],[29,"Jake","Oettinger","G"],[1,"Casey","DeSmith","G"],[22,"Joel","Kiviranta","LW"],[16,"David","Perron","LW"],[57,"Tyler","Myers","D"]],"venue":"American Airlines Center"},{"id":"M-DET","code":"DET","modern":true,"name":"Detroit Red Wings","people":[[29,"Nate","Danielson","C"],[93,"Alex","DeBrincat","RW"],[23,"Lucas","Raymond","LW"],[92,"Marco","Kasper","C"],[18,"Andrew","Copp","C"],[58,"Emmitt","Finnie","C"],[17,"Kirby","Dach","C"],[27,"Michael","Rasmussen","C"],[33,"Viktor","Arvidsson","LW"],[28,"Michael","Brandsegg-Nygard","RW"],[37,"J.T.","Compher","LW"],[55,"Keegan","Kolesar","RW"],[53,"Moritz","Seider","D"],[77,"Simon","Edvinsson","D"],[78,"Jacob","Bryson","D"],[8,"Ben","Chiarot","D"],[72,"Justin","Faulk","D"],[20,"Albert","Johansson","D"],[36,"John","Gibson","G"],[80,"Daniil","Tarasov","G"],[34,"Carter","Mazur","LW"],[42,"Anton","Johansson","D"],[54,"William","Wallinder","D"]],"venue":"Little Caesars Arena"},{"id":"M-EDM","code":"EDM","modern":true,"name":"Edmonton Oilers","people":[[97,"Connor","McDavid","C"],[93,"Ryan","Nugent-Hopkins","C"],[18,"Zach","Hyman","RW"],[29,"Leon","Draisaitl","C"],[22,"Matthew","Savoie","C"],[92,"Vasily","Podkolzin","RW"],[34,"Colton","Dach","C"],[16,"Jason","Dickinson","C"],[10,"Trent","Frederic","C"],[26,"Alex","Formenton","LW"],[46,"Max","Jones","LW"],[21,"Mathieu","Joseph","RW"],[2,"Evan","Bouchard","D"],[14,"Mattias","Ekholm","D"],[49,"Ty","Emberson","D"],[85,"Shakir","Mukhamadullin","D"],[5,"Connor","Murphy","D"],[6,"Ryan","Shea","D"],[35,"Tristan","Jarry","G"],[27,"Devon","Levi","G"],[42,"Kasperi","Kapanen","RW"],[43,"Owen","Michaels","RW"],[96,"Jake","Walman","D"]],"venue":"Rogers Place"},{"id":"M-FLA","code":"FLA","modern":true,"name":"Florida Panthers","people":[[16,"Aleksander","Barkov","C"],[8,"Brady","Tkachuk","LW"],[13,"Sam","Reinhart","C"],[9,"Sam","Bennett","C"],[63,"Brad","Marchand","LW"],[19,"Matthew","Tkachuk","LW"],[20,"Lars","Eller","C"],[15,"Anton","Lundell","C"],[27,"Eetu","Luostarinen","C"],[23,"Carter","Verhaeghe","C"],[21,"Garnet","Hathaway","RW"],[14,"Bokondji","Imama","LW"],[5,"Aaron","Ekblad","D"],[42,"Gustav","Forsling","D"],[26,"Uvis","Balinskis","D"],[6,"Radko","Gudas","D"],[3,"Seth","Jones","D"],[7,"Dmitry","Kulikov","D"],[25,"Jacob","Markstrom","G"],[40,"Akira","Schmid","G"],[95,"Sandis","Vilmanis","LW"],[12,"Jonah","Gadjovich","LW"],[77,"Niko","Mikkola","D"]],"venue":"Amerant Bank Arena"},{"id":"M-LAK","code":"LAK","modern":true,"name":"Los Angeles Kings","people":[[55,"Quinton","Byfield","RW"],[10,"Artemi","Panarin","LW"],[9,"Adrian","Kempe","RW"],[15,"Alex","Turcotte","C"],[22,"Kevin","Fiala","LW"],[14,"Alex","Laferriere","RW"],[79,"Samuel","Helenius","C"],[21,"Scott","Laughton","C"],[40,"Joel","Armia","RW"],[56,"Erik","Haula","LW"],[47,"Andre","Lee","LW"],[12,"Trevor","Moore","LW"],[8,"Drew","Doughty","D"],[92,"Brandt","Clarke","D"],[44,"Mikey","Anderson","D"],[5,"Cody","Ceci","D"],[2,"Brian","Dumoulin","D"],[6,"Joel","Edmundson","D"],[35,"Darcy","Kuemper","G"],[31,"Anton","Forsberg","G"],[90,"Corey","Perry","RW"],[36,"Mats","Zuccarello","RW"],[64,"Erik","Gustafsson","D"]],"venue":"Crypto.com Arena"},{"id":"M-MIN","code":"MIN","modern":true,"name":"Minnesota Wild","people":[[14,"Joel","Eriksson Ek","C"],[97,"Kirill","Kaprizov","LW"],[12,"Matt","Boldy","LW"],[38,"Ryan","Hartman","RW"],[17,"Marcus","Foligno","LW"],[22,"Danila","Yurov","RW"],[23,"Dylan","Gambrell","C"],[47,"Michael","McCarron","C"],[78,"Nico","Sturm","C"],[10,"Bobby","Brink","RW"],[20,"Blake","Coleman","LW"],[71,"Nick","Foligno","LW"],[43,"Quinn","Hughes","D"],[7,"Brock","Faber","D"],[24,"Zach","Bogosian","D"],[25,"Jonas","Brodin","D"],[26,"Matt","Kiersted","D"],[3,"Olli","Maatta","D"],[32,"Filip","Gustavsson","G"],[30,"Jesper","Wallstedt","G"],[49,"Maxim","Shabanov","RW"],[82,"David","Spacek","D"],[46,"Jared","Spurgeon","D"]],"venue":"Grand Casino Arena"},{"id":"M-MTL","code":"MTL","modern":true,"name":"Montreal Canadiens","people":[[14,"Nick","Suzuki","C"],[13,"Cole","Caufield","RW"],[20,"Juraj","Slafkovsky","LW"],[89,"Dylan","Larkin","C"],[93,"Ivan","Demidov","RW"],[15,"Alex","Newhook","C"],[62,"Owen","Beck","C"],[24,"Phillip","Danault","C"],[71,"Jake","Evans","C"],[91,"Oliver","Kapanen","C"],[17,"Josh","Anderson","RW"],[76,"Zack","Bolduc","RW"],[48,"Lane","Hutson","D"],[53,"Noah","Dobson","D"],[45,"Alexandre","Carrier","D"],[42,"Adam","Engstrom","D"],[8,"Mike","Matheson","D"],[64,"David","Reinbacher","D"],[75,"Jakub","Dobes","G"],[32,"Jacob","Fowler","G"],[85,"Alexandre","Texier","LW"],[63,"Florian","Xhekaj","LW"],[72,"Arber","Xhekaj","D"]],"venue":"Bell Centre"},{"id":"M-NJD","code":"NJD","modern":true,"name":"New Jersey Devils","people":[[86,"Jack","Hughes","C"],[63,"Jesper","Bratt","LW"],[28,"Timo","Meier","RW"],[13,"Nico","Hischier","C"],[81,"Arseny","Gritsyuk","RW"],[77,"Luke","Evangelista","RW"],[70,"Jesper","Boqvist","C"],[93,"Amadeus","Lombardi","C"],[17,"Evan","Rodrigues","C"],[16,"Connor","Brown","RW"],[29,"Lenni","Hameenaho","RW"],[39,"Anthony","Mantha","RW"],[43,"Luke","Hughes","D"],[7,"Dougie","Hamilton","D"],[47,"Declan","Chisholm","D"],[5,"Brenden","Dillon","D"],[71,"Jonas","Siegenthaler","D"],[52,"Anton","Silaev","D"],[37,"Connor","Hellebuyck","G"],[34,"Jake","Allen","G"],[11,"Stefan","Noesen","RW"],[12,"Cody","Glass","C"],[38,"Topias","Vilen","D"]],"venue":"Prudential Center"},{"id":"M-NSH","code":"NSH","modern":true,"name":"Nashville Predators","people":[[90,"Ryan","O'Reilly","C"],[9,"Filip","Forsberg","LW"],[91,"Steven","Stamkos","C"],[15,"Shane","Wright","C"],[81,"Jonathan","Marchessault","C"],[28,"Nino","Niederreiter","RW"],[22,"Mavrik","Bourque","C"],[79,"Ross","Colton","C"],[18,"Jack","Drury","C"],[84,"Adam","Edstrom","C"],[14,"Alexander","Kerfoot","C"],[51,"Vitali","Pinchuk","C"],[59,"Roman","Josi","D"],[76,"Brady","Skjei","D"],[41,"Nicolas","Hague","D"],[52,"Daemon","Hunt","D"],[48,"Nicklaus","Perbix","D"],[3,"Jayden","Struble","D"],[74,"Juuse","Saros","G"],[29,"Justus","Annunen","G"],[21,"Nils","Hoglander","LW"],[49,"Reid","Schaefer","LW"],[2,"Adam","Wilsby","D"]],"venue":"Bridgestone Arena"},{"id":"M-NYI","code":"NYI","modern":true,"name":"New York Islanders","people":[[14,"Bo","Horvat","C"],[13,"Mathew","Barzal","C"],[38,"Victor","Eklund","RW"],[10,"Brayden","Schenn","C"],[92,"Simon","Holmstrom","RW"],[51,"Emil","Heineman","LW"],[53,"Casey","Cizikas","C"],[44,"Jean-Gabriel","Pageau","C"],[26,"Mitchell","Chaffee","RW"],[18,"Pierre","Engvall","LW"],[12,"Quinn","Finley","LW"],[63,"Matias","Maccelli","LW"],[48,"Matthew","Schaefer","D"],[6,"Ryan","Pulock","D"],[77,"Tony","DeAngelo","D"],[71,"Ben","Hutton","D"],[4,"Matt","Kessel","D"],[24,"Scott","Mayfield","D"],[30,"Ilya","Sorokin","G"],[40,"Semyon","Varlamov","G"],[81,"Ondrej","Palat","LW"],[3,"Adam","Pelech","D"],[8,"Logan","Stanley","D"]],"venue":"UBS Arena"},{"id":"M-NYR","code":"NYR","modern":true,"name":"New York Rangers","people":[[93,"Mika","Zibanejad","C"],[13,"Alexis","Lafreniere","LW"],[10,"J.T.","Miller","C"],[42,"Noah","Laba","C"],[50,"Will","Cuylle","LW"],[91,"Vladimir","Tarasenko","RW"],[15,"Glenn","Gawdin","C"],[71,"Ryan","McLeod","C"],[73,"Matt","Rempe","C"],[63,"Max","Sasson","C"],[25,"Anton","Blidh","LW"],[49,"Jaroslav","Chmelar","RW"],[23,"Adam","Fox","D"],[44,"Vladislav","Gavrikov","D"],[27,"Marc","Del Gaizo","D"],[5,"Sean","Durzi","D"],[60,"Scott","Morrow","D"],[26,"Marcus","Pettersson","D"],[31,"Igor","Shesterkin","G"],[70,"Joonas","Korpisalo","G"],[24,"Tye","Kartye","LW"],[14,"Taylor","Raddysh","RW"],[29,"Matthew","Robertson","D"]],"venue":"Madison Square Garden"},{"id":"M-OTT","code":"OTT","modern":true,"name":"Ottawa Senators","people":[[18,"Tim","Stutzle","C"],[28,"Claude","Giroux","RW"],[19,"Drake","Batherson","RW"],[12,"Shane","Pinto","C"],[24,"Dylan","Cozens","C"],[95,"Andre","Burakovsky","LW"],[21,"Nick","Cousins","C"],[71,"Ridly","Greig","C"],[34,"Stephen","Halliday","C"],[22,"Michael","Amadio","RW"],[42,"Hayden","Hodgson","RW"],[62,"Philip","Tomasino","RW"],[85,"Jake","Sanderson","D"],[72,"Thomas","Chabot","D"],[56,"Jorian","Donovan","D"],[43,"Tyler","Kleven","D"],[33,"Nikolas","Matinpalo","D"],[10,"Jordan","Spence","D"],[35,"Linus","Ullmark","G"],[30,"Samuel","Ersson","G"],[20,"Fabian","Zetterlund","LW"],[26,"Carter","Yakemchuk","D"],[2,"Artem","Zub","D"]],"venue":"Canadian Tire Centre"},{"id":"M-PHI","code":"PHI","modern":true,"name":"Philadelphia Flyers","people":[[46,"Trevor","Zegras","C"],[39,"Matvei","Michkov","RW"],[11,"Travis","Konecny","RW"],[14,"Sean","Couturier","C"],[74,"Owen","Tippett","RW"],[94,"Porter","Martone","RW"],[52,"Noel","Acciari","C"],[86,"Denver","Barkey","C"],[22,"Christian","Dvorak","C"],[58,"Michael","Bunting","LW"],[27,"Noah","Cates","LW"],[71,"Tyson","Foerster","RW"],[6,"Travis","Sanheim","D"],[9,"Jamie","Drysdale","D"],[44,"Simon","Benoit","D"],[59,"Oliver","Bonk","D"],[5,"David","Jiricek","D"],[55,"Rasmus","Ristolainen","D"],[53,"Joseph","Woll","G"],[35,"Aleksei","Kolosov","G"],[54,"Cole","Knuble","RW"],[24,"Nick","Seeler","D"],[8,"Cam","York","D"]],"venue":"Xfinity Mobile Arena"},{"id":"M-PIT","code":"PIT","modern":true,"name":"Pittsburgh Penguins","people":[[87,"Sidney","Crosby","C"],[67,"Rickard","Rakell","RW"],[17,"Bryan","Rust","RW"],[71,"Evgeni","Malkin","C"],[2,"Rutger","McGroarty","RW"],[81,"Benjamin","Kindel","C"],[84,"Atley","Calvert","C"],[19,"Connor","Dewar","C"],[22,"Hendrix","Lapierre","C"],[46,"Blake","Lizotte","C"],[18,"Tommy","Novak","C"],[41,"Ville","Koivunen","RW"],[65,"Erik","Karlsson","D"],[58,"Kris","Letang","D"],[72,"Declan","Carlile","D"],[49,"Samuel","Girard","D"],[6,"Kaedan","Korczak","D"],[7,"Ilya","Solovyov","D"],[37,"Arturs","Silovs","G"],[1,"Sergei","Murashov","G"],[14,"Nicholas","Robertson","LW"],[59,"Egor","Chinakhov","RW"],[24,"Spencer","Stastney","D"]],"venue":"PPG Paints Arena"},{"id":"M-SEA","code":"SEA","modern":true,"name":"Seattle Kraken","people":[[10,"Matty","Beniers","C"],[19,"Jared","McCann","C"],[7,"Jordan","Eberle","RW"],[9,"Chandler","Stephenson","C"],[84,"Kaapo","Kakko","RW"],[38,"Jani","Nyman","RW"],[78,"Oscar","Fisker Molgaard","C"],[89,"Frederick","Gaudreau","C"],[74,"Bobby","McMann","C"],[59,"Ben","Meyers","C"],[26,"Ryan","Winterton","C"],[57,"Jagger","Firkus","RW"],[29,"Vince","Dunn","D"],[62,"Brandon","Montour","D"],[41,"Ryker","Evans","D"],[8,"Cale","Fleury","D"],[6,"Adam","Larsson","D"],[55,"Ryan","Lindgren","D"],[35,"Joey","Daccord","G"],[31,"Philipp","Grubauer","G"],[63,"Jacob","Melanson","RW"],[71,"Matthew","Wood","RW"],[28,"Josh","Mahura","D"]],"venue":"Climate Pledge Arena"},{"id":"M-SJS","code":"SJS","modern":true,"name":"San Jose Sharks","people":[[71,"Macklin","Celebrini","C"],[2,"Will","Smith","C"],[73,"Tyler","Toffoli","C"],[77,"Michael","Misa","C"],[51,"Collin","Graf","RW"],[27,"Mason","Marchment","LW"],[10,"Ty","Dellandrea","C"],[23,"Barclay","Goodrow","C"],[46,"Cameron","Lund","C"],[63,"Zack","Ostapchuk","C"],[21,"Alex","Wennberg","C"],[81,"Adam","Gaudette","RW"],[25,"Darnell","Nurse","D"],[9,"Dmitry","Orlov","D"],[5,"Nolan","Allan","D"],[42,"Luca","Cagnoni","D"],[6,"Sam","Dickinson","D"],[7,"Michael","Kesselring","D"],[30,"Yaroslav","Askarov","G"],[33,"Alex","Nedeljkovic","G"],[44,"Kiefer","Sherwood","LW"],[41,"Ivar","Stenberg","LW"],[65,"Jacob","Trouba","D"]],"venue":"SAP Center at San Jose"},{"id":"M-STL","code":"STL","modern":true,"name":"St. Louis Blues","people":[[18,"Robert","Thomas","C"],[89,"Pavel","Buchnevich","LW"],[81,"Dylan","Holloway","LW"],[83,"Mason","McTavish","C"],[63,"Jake","Neighbours","LW"],[21,"Jimmy","Snuggerud","RW"],[41,"Aleksanteri","Kaskimaki","C"],[28,"Otto","Stenberg","C"],[22,"Pius","Suter","C"],[29,"Jonatan","Berggren","RW"],[49,"Ross","Johnston","LW"],[77,"Connor","McMichael","LW"],[55,"Colton","Parayko","D"],[6,"Philip","Broberg","D"],[72,"Justin","Barron","D"],[25,"Brandon","Carlo","D"],[17,"Cam","Fowler","D"],[23,"Logan","Mailloux","D"],[50,"Jordan","Binnington","G"],[30,"Joel","Hofer","G"],[13,"Alexei","Toropchenko","RW"],[65,"Dillon","Dube","C"],[43,"Calle","Rosen","D"]],"venue":"Enterprise Center"},{"id":"M-TBL","code":"TBL","modern":true,"name":"Tampa Bay Lightning","people":[[21,"Brayden","Point","C"],[59,"Jake","Guentzel","C"],[86,"Nikita","Kucherov","RW"],[71,"Anthony","Cirelli","C"],[38,"Brandon","Hagel","LW"],[93,"Gage","Goncalves","C"],[28,"Zemgus","Girgensons","C"],[37,"Yanni","Gourde","C"],[11,"Lucas","Mercuri","C"],[95,"Ilya","Mikheyev","RW"],[23,"Sam","O'Reilly","RW"],[49,"Scott","Sabourin","RW"],[77,"Victor","Hedman","D"],[27,"Ryan","McDonagh","D"],[74,"John","Carlson","D"],[81,"Erik","Cernak","D"],[24,"Maxwell","Crozier","D"],[51,"Charle-Edouard","D'Astous","D"],[88,"Andrei","Vasilevskiy","G"],[35,"Dennis","Hildeby","G"],[25,"Jeffrey","Viel","LW"],[14,"Conor","Geekie","C"],[90,"Janis","Moser","D"]],"venue":"Benchmark International Arena"},{"id":"M-TOR","code":"TOR","modern":true,"name":"Toronto Maple Leafs","people":[[34,"Auston","Matthews","C"],[92,"Gavin","McKenna","LW"],[88,"William","Nylander","RW"],[91,"John","Tavares","C"],[86,"Kirill","Marchenko","RW"],[53,"Easton","Cowan","RW"],[73,"Teddy","Blueger","C"],[81,"Dakota","Joshua","C"],[96,"Jack","Roslovic","C"],[15,"Colton","Sissons","C"],[24,"Brandon","Duhaime","LW"],[19,"Zack","MacEwen","RW"],[44,"Morgan","Rielly","D"],[22,"Jake","McCabe","D"],[3,"Nick","Blankenburg","D"],[38,"Ben","Danford","D"],[95,"Oliver","Ekman-Larsson","D"],[36,"Dakota","Mermis","D"],[41,"Anthony","Stolarz","G"],[72,"Sergei","Bobrovsky","G"],[20,"Nick","Paul","LW"],[43,"Darren","Raddysh","D"],[28,"Troy","Stecher","D"]],"venue":"Scotiabank Arena"},{"id":"M-UTA","code":"UTA","modern":true,"name":"Utah Mammoth","people":[[92,"Logan","Cooley","C"],[9,"Clayton","Keller","RW"],[11,"Dylan","Guenther","RW"],[27,"Barrett","Hayton","C"],[8,"Nick","Schmaltz","C"],[67,"Lawson","Crouse","LW"],[22,"Jack","McBain","C"],[38,"Liam","O'Brien","C"],[82,"Kevin","Stenlund","C"],[16,"Vincent","Trocheck","C"],[65,"Yegor","Borikov","RW"],[72,"Anders","Lee","LW"],[98,"Mikhail","Sergachev","D"],[52,"MacKenzie","Weegar","D"],[57,"Nick","DeSimone","D"],[6,"John","Marino","D"],[20,"Andrew","Peeke","D"],[88,"Nate","Schmidt","D"],[70,"Karel","Vejmelka","G"],[33,"Sebastian","Cossa","G"],[56,"Kailer","Yamamoto","RW"],[53,"Michael","Carcone","LW"],[26,"Dmitriy","Simashev","D"]],"venue":"Delta Center"},{"id":"M-VAN","code":"VAN","modern":true,"name":"Vancouver Canucks","people":[[40,"Elias","Pettersson","C"],[6,"Brock","Boeser","RW"],[23,"Marco","Rossi","C"],[94,"Linus","Karlsson","C"],[88,"Jonathan","Lekkerimaki","RW"],[92,"Liam","Ohgren","LW"],[39,"Ty","Mueller","C"],[62,"Jacob","Quillan","C"],[21,"Chase","Wouters","C"],[13,"Arsh","Bains","LW"],[47,"Paul","Cotter","LW"],[7,"Brendan","Gallagher","RW"],[17,"Filip","Hronek","D"],[25,"Elias","Pettersson","D"],[51,"Cam","Crotty","D"],[59,"Kirill","Kudryavtsev","D"],[4,"Jamie","Oleksiak","D"],[2,"Luke","Schenn","D"],[35,"Thatcher","Demko","G"],[32,"Kevin","Lankinen","G"],[18,"Drew","O'Connor","LW"],[29,"Cole","Reinhardt","LW"],[5,"Tom","Willander","D"]],"venue":"Rogers Arena"},{"id":"M-VGK","code":"VGK","modern":true,"name":"Vegas Golden Knights","people":[[9,"Jack","Eichel","C"],[49,"Ivan","Barbashev","LW"],[93,"Mitchell","Marner","RW"],[48,"Tomas","Hertl","C"],[61,"Mark","Stone","RW"],[95,"Victor","Olofsson","LW"],[26,"Nic","Dowd","C"],[71,"William","Karlsson","C"],[28,"Tanner","Laczynski","C"],[36,"Raphael","Lavoie","C"],[42,"Braeden","Bowman","RW"],[24,"Trevor","Connelly","LW"],[27,"Shea","Theodore","D"],[15,"Noah","Hanifin","D"],[4,"Rasmus","Andersson","D"],[52,"Dylan","Coghlan","D"],[5,"Jeremy","Lauzon","D"],[3,"Brayden","McNabb","D"],[33,"Adin","Hill","G"],[79,"Carter","Hart","G"],[11,"Alexander","Holtz","RW"],[46,"Jonas","Rondbjerg","RW"],[29,"Parker","Wotherspoon","D"]],"venue":"T-Mobile Arena"},{"id":"M-WPG","code":"WPG","modern":true,"name":"Winnipeg Jets","people":[[55,"Mark","Scheifele","C"],[81,"Kyle","Connor","LW"],[13,"Gabriel","Vilardi","C"],[17,"Adam","Lowry","C"],[91,"Cole","Perfetti","C"],[19,"Dawson","Mercer","C"],[36,"Morgan","Barron","C"],[61,"Viggo","Bjorck","C"],[7,"Vladislav","Namestnikov","C"],[29,"Brayden","Yager","C"],[9,"Alex","Iafallo","LW"],[45,"Cole","Koepke","LW"],[44,"Josh","Morrissey","D"],[2,"Dylan","DeMelo","D"],[77,"Tyrel","Bauer","D"],[38,"Mario","Ferraro","D"],[24,"Haydn","Fleury","D"],[4,"Neal","Pionk","D"],[74,"Stuart","Skinner","G"],[35,"Nicolas","Daws","G"],[27,"Isak","Rosen","RW"],[57,"Elias","Salomonsson","D"],[54,"Dylan","Samberg","D"]],"venue":"Canada Life Centre"},{"id":"M-WSH","code":"WSH","modern":true,"name":"Washington Capitals","people":[[17,"Dylan","Strome","C"],[8,"Alex","Ovechkin","LW"],[43,"Tom","Wilson","RW"],[80,"Pierre-Luc","Dubois","C"],[9,"Ryan","Leonard","RW"],[21,"Aliaksei","Protas","LW"],[22,"Boone","Jenner","C"],[34,"Justin","Sourdif","C"],[72,"Anthony","Beauvillier","RW"],[53,"Ethen","Frank","RW"],[63,"Ivan","Miroshnichenko","LW"],[62,"Ilya","Protas","LW"],[6,"Jakob","Chychrun","D"],[38,"Rasmus","Sandin","D"],[73,"Vincent","Desharnais","D"],[42,"Martin","Fehervary","D"],[44,"Cole","Hutson","D"],[27,"Timothy","Liljegren","D"],[48,"Logan","Thompson","G"],[79,"Charlie","Lindgren","G"],[89,"Alex","Tuch","RW"],[3,"Matt","Roy","D"],[29,"Jack","St. Ivany","D"]],"venue":"Capital One Arena"}],"preview":true,"initial":["C-ANA","M-ANA","classic"],"mapped":{"ANA":0,"ATL":0,"BOS":0,"BUF":0,"CGY":0,"CAR":0,"CHI":0,"COL":0,"CBJ":0,"DAL":0,"DET":0,"EDM":0,"FLA":0,"LAK":0,"MIN":0,"MTL":0,"NSH":0,"NJD":0,"NYI":0,"NYR":0,"OTT":0,"PHI":0,"PHX":0,"PIT":0,"SJS":0,"STL":0,"TBL":0,"TOR":0,"VAN":0,"WSH":0},"book":{"format":"hitz-eras-lines/1","match":["C-ANA","M-ANA","classic"],"teams":{"M-ANA":{"active":"0","slots":{"1":{"name":"Bench test","order":[0,1,21,3,4,5,6,7,8,9,10,11,12,22,14,15,16,17,19,18,20,2,13]}}}}},"rev":"new"};
+const $=id=>document.getElementById(id), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const clubs=new Map(data.teams.map(t=>[t.id,t])), legacy=data.teams.slice(0,30), era=t=>t.modern?'2026–27':'2003–04';
+let pair=data.initial.slice(0,2), busy=false, pending=false, ended=false, running=null;
+const colours={
+ ANA:['452238','1cb3ab'],ATL:['153859','cf4534'],BOS:['24242a','fdb832'],BUF:['07377b','ffbc29'],CGY:['ba0c2e','ffc63a'],CAR:['b81027','121a29'],CHI:['ae172b','17191d'],COL:['64233f','70b3da'],CBJ:['072747','ee394e'],DAL:['075d4b','cbcdcf'],DET:['bd1227','f5f6ff'],EDM:['103576','ff651c'],FLA:['102c4d','df2446'],LAK:['272330','bfc3d2'],MIN:['0d4b3d','e0c295'],MTL:['ae1732','124888'],NSH:['142e4e','ffc434'],NJD:['b40c2c','16191e'],NYI:['024783','fb7c22'],NYR:['164490','ec203e'],OTT:['231e24','c91a37'],PHI:['bf4114','242326'],PHX:['752535','dec398'],PIT:['252832','ffbc27'],SEA:['05273b','70e2dd'],SJS:['075263','f88934'],STL:['164995','fdb822'],TBL:['0c3782','c9d2e0'],TOR:['053580','ffffff'],UTA:['151d28','70c8f5'],VAN:['0b365f','40ba86'],VGK:['383e41','b99a59'],WPG:['152c4a','669ecc'],WSH:['a91830','173456']
+};
+function palette(t){
+ if(!t.modern && t.code==='PIT')return ['242831','dfc896'];
+ if(t.modern && t.code==='ANA')return ['b7450b','f4cd9a'];
+ if(!t.modern && t.code==='EDM')return ['0c2941','bc7457'];
+ return colours[t.code];
+}
+function jersey(t,side,c){
+ const white=side===0, main='#'+c[0],trim='#'+c[1],body=white?'#f5f8ff':main,ink=white?main:'#fff',id='shirt'+side;
+ const shape='M49 11 L65 6 Q80 15 95 6 L111 11 Q122 15 128 30 L152 95 125 106 111 72 115 136 Q80 142 45 136 L49 72 35 106 8 95 32 30 Q38 15 49 11Z';
+ return '<svg viewBox="0 0 160 150" aria-hidden="true"><defs><clipPath id="'+id+'"><path d="'+shape+'"/></clipPath><linearGradient id="grad'+side+'"><stop stop-color="#fff" stop-opacity=".07"/><stop offset=".36" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".17"/></linearGradient></defs><g clip-path="url(#'+id+')"><rect width="160" height="150" fill="'+body+'"/><path d="M12 32L46 24Q80 40 114 24L148 32V0H12Z" fill="'+(white?main:trim)+'"/><path d="M49 30L49 74M111 30V74" fill="none" stroke="#000" opacity=".12" stroke-width="3"/><path d="M33 116Q80 123 127 116M7 72L45 87M115 87L153 72" stroke="'+(white?main:'#fff')+'" fill="none" stroke-width="15"/><path d="M33 117Q80 124 127 117M7 73L45 88M115 88L153 73" fill="none" stroke="'+trim+'" stroke-width="8"/><path d="M64 4Q80 40 96 4" fill="#172032" stroke="'+(white?trim:'#fff')+'" stroke-width="3"/><text x="80" y="55" fill="'+ink+'" text-anchor="middle" font-size="11" font-weight="900" font-family="Arial" letter-spacing="2">'+t.code+'</text><text x="80" y="99" font-family="Arial" font-size="48" font-weight="900" text-anchor="middle" fill="'+ink+'" stroke="'+ink+'" stroke-width="1">'+t.people[0][0]+'</text><rect width="160" height="150" fill="url(#grad'+side+')"/></g><path d="'+shape+'" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.6"/></svg>';
+}
+function renderSide(i){
+ const id=i?'home':'away',side=i?'Home':'Away',root=$(id),t=onIce(clubs.get(pair[i])),c=palette(t);
+ const options=data.teams.filter(r=>r.modern===t.modern).sort((a,b)=>a.name.localeCompare(b.name)).map(r=>'<option value="'+r.id+'" '+(r.id===t.id?'selected':'')+'>'+esc(r.name)+'</option>').join('');
+ const people=[0,1,2,12,13,18].map(j=>{const [n,f,l,p]=t.people[j];return '<div class="person" title="'+esc(f+' '+l)+'"><span class="num">'+p+' &nbsp; · &nbsp; #'+n+'</span><b>'+esc(l)+'</b></div>'}).join('');
+ root.style.setProperty('--main','#'+c[0]);root.style.setProperty('--shade','color-mix(in srgb,#'+c[0]+' 75%,#071426)');root.style.setProperty('--trim','#'+c[1]);
+ root.innerHTML='<div class="side"><h2 class="meta">'+side+'</h2><div class="choices" role="group" aria-label="'+side+' season"><button aria-pressed="'+!t.modern+'">2003–04</button><button aria-pressed="'+t.modern+'">2026–27</button></div></div>'+
+ '<div class="pick"><select aria-label="'+side+' club" id="'+id+'club">'+options+'</select></div>'+
+ '<div class="hero"><div><div class="teamid">'+(t.modern?'Modern':'Original')+' &nbsp; / &nbsp; '+era(t)+'</div><div class="code">'+t.code+'</div><div class="num">'+esc(t.people[0][1]+' '+t.people[0][2])+' &nbsp; #'+t.people[0][0]+'</div></div>'+jersey(t,i,c)+'</div>'+
+ '<div class="roster"><div class="stripe"><span class="meta">Starting six</span><button class="link">Full roster · 23 ↗</button></div><div class="line">'+people+'</div></div>'+
+ '<div class="cover"><label>Lineup <select aria-label="'+side+' lineup" class="preset">'+pickOptions(t)+'</select></label><button class="editbtn">Edit lines</button></div>';
+ root.querySelector('.preset').onchange=e=>choosePreset(t,e.target.value);
+ root.querySelector('.editbtn').onclick=()=>editLines(t.id);
+ root.querySelectorAll('.choices button').forEach((b,modern)=>b.onclick=()=>{
+   const key=(modern?'M-':'C-')+t.code;
+   const next=clubs.has(key)?key:({ATL:'M-WPG',PHX:'M-UTA',WPG:'C-ATL',UTA:'C-PHX',SEA:'C-ATL',VGK:'C-PHX'})[t.code];
+   pair[i]=next;render();$(id).querySelectorAll('.choices button')[modern].focus();
+ });
+ root.querySelector('select').onchange=e=>{pair[i]=e.target.value;render();$(id+'club').focus()};
+ root.querySelector('.link').onclick=()=>showRoster(t,side);
+}
+function layout(p,base){
+ const out=Array(30).fill(null),idx=c=>legacy.findIndex(t=>t.code===c);
+ for(const t of p.map(k=>clubs.get(k)))if(!t.modern)out[idx(t.code)]=t;
+ for(const t of p.map(k=>clubs.get(k)))if(t.modern){
+   let h=idx(t.code);
+   if(h<0)h=['WPG','SEA'].includes(t.code)?1:22;
+   if(out[h])h=out[1]?22:1;
+   out[h]=t;
+ }
+ for(let j=0;j<30;j++)if(!out[j]){
+   if(base==='classic')out[j]=legacy[j];
+   else if(j!==1&&j!==22)out[j]=clubs.get('M-'+legacy[j].code);
+   else out[j]=(j===1?['WPG','UTA','SEA','VGK']:['UTA','WPG','VGK','SEA']).map(k=>clubs.get('M-'+k)).find(t=>!out.includes(t));
+ }
+ return out;
+}
+function describe(p,base){
+ const active=layout(p,base);
+ return p.map(k=>{const t=clubs.get(k),host=legacy[active.indexOf(t)];return '<strong>'+esc(t.name)+(t.modern?' ’27':'')+'</strong>'+(host.code!==t.code?' ('+host.code+' slot)':'')}).join(' at ');
+}
+function modal(tag,title,html){
+ $('tag').textContent=tag;$('heading').textContent=title;$('body').innerHTML=html;$('dialog').showModal();$('dialog').scrollTop=0;
+}
+function showRoster(t,side){
+ const rows=t.people.map(([n,f,l,p],i)=>{
+   const role=i<12?'Line '+(1+Math.floor(i/3)):i<18?'Pair '+(1+Math.floor((i-12)/2)):i===18?'Starter':i===19?'Backup':'Reserve';
+   return '<tr><td>'+n+'</td><td>'+esc(f+' '+l)+'</td><td>'+p+'</td><td>'+role+'</td></tr>';
+ }).join('');
+ modal(side+' · '+era(t)+' · 23 players',t.name,'<table><thead><tr><th>No.</th><th>Player</th><th>Pos.</th><th>Unit</th></tr></thead><tbody>'+rows+'</tbody></table>');
+}
+function sheet(){
+ if(pair[0]===pair[1])return;
+ const active=layout(pair,$('base').value);
+ const rows=active.map((t,j)=>'<tr class="'+(pair.includes(t.id)?'important':'')+'"><td>'+legacy[j].code+'</td><td>'+esc(t.name)+'</td><td>'+era(t)+'</td><td>'+(t.id===pair[0]?'Away':t.id===pair[1]?'Home':'')+'</td></tr>').join('');
+ modal('Exhibition · 30 active clubs','League lineup','<p>'+describe(pair,$('base').value)+'. The slot column identifies the original artwork you may see. Pick the club by name in Exhibition.</p><table><thead><tr><th>Slot</th><th>Team</th><th>Year</th><th>Side</th></tr></thead><tbody>'+rows+'</tbody></table>');
+}
+function update(){
+ const same=pair[0]===pair[1], el=$('status');
+ const home=clubs.get(pair[1]);
+ const host=same?null:legacy[layout(pair,$('base').value).indexOf(home)];
+ const n=host?data.mapped[host.code]:0;
+ $('venue').textContent=same?'':'Home ice  ·  '+home.venue+'  /  '+(!home.modern?'Classic artwork':data.preview?'2026–27 venue':n?n+' mapped textures':'Original art until rink textures are mapped');
+ $('play').disabled=busy||pending||same||ended;$('loaded').disabled=same;
+ setLocked();
+ el.className='status';
+ $('play').textContent=data.preview?'View matchup':pending?'Starting…':busy?'Game running':'Launch game';
+ if(ended){el.textContent='Picker closed. Run Eras.cmd to open it again.';return}
+ if(busy && running){el.innerHTML='Loaded for Exhibition · '+describe(running.slice(0,2),running[2])+'. Close the game to load another matchup.';return}
+ if(same){el.classList.add('warn');el.textContent='Choose another club or switch one side’s season to play two eras of the same team.';return}
+ el.innerHTML=(data.preview?'Matchup · ':'In Exhibition, select ')+describe(pair,$('base').value)+'.';
+}
+function render(){
+ renderSide(0);renderSide(1);update();
+}
+$('swap').onclick=()=>{pair.reverse();render()};
+$('base').onchange=update;
+$('random').onclick=()=>{
+ const a=Math.floor(Math.random()*30),b=30+Math.floor(Math.random()*32);pair=[data.teams[a].id,data.teams[b].id];if(Math.random()<.5)pair.reverse();render();
+};
+$('rival').onclick=()=>{
+ const code=pair.map(k=>k.slice(2)).find(c=>clubs.has('C-'+c)&&clubs.has('M-'+c))||'PIT';
+ pair=['C-'+code,'M-'+code];render();
+};
+$('loaded').onclick=sheet;
+$('close').onclick=()=>closeLines();
+$('dialog').onclick=e=>{if(e.target===$('dialog'))closeLines()};
+async function post(route,body){
+ const response=await fetch(route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const result=await response.json();if(!response.ok)throw new Error(result.message||'Request failed');return result;
+}
+function refresh(result){
+ const changed=running&&JSON.stringify(result.choices)!==JSON.stringify(running);
+ const wasBusy=busy;
+ busy=['preparing','playing'].includes(result.phase);
+ if(changed&&busy){pair=result.choices.slice(0,2);$('base').value=result.choices[2];render()}
+ running=result.choices;
+ if(changed||busy!==wasBusy||result.phase==='error')update();
+ if(result.phase==='error')failure(result.message);
+}
+function failure(message){$('status').className='status warn';$('status').textContent=message}
+$('play').onclick=async()=>{
+ if(data.preview){sheet();return}
+ pending=true;update();
+ try{const state=await post('play',{match:[...pair,$('base').value],rev:revision});pending=false;refresh(state);update()}
+ catch(e){pending=false;update();failure(e.message)}
+};
+$('quit').onclick=async()=>{
+ try{await post('quit',{});ended=true;update()}catch(e){failure(e.message)}
+};
+async function watch(){
+ if(ended)return;
+ try{const r=await fetch('status');if(!r.ok)throw Error();refresh(await r.json())}
+ catch{ended=true;update();return}
+ setTimeout(watch,1600);
+}
+const index23=()=>Array.from({length:23},(_,i)=>i);
+const slots=['1','2','3'],copy=obj=>JSON.parse(JSON.stringify(obj));
+const storeKey='Hitz.Eras.Lineups.Preview.05';
+let book=copy(data.book),revision=data.rev,draft=null,saving=false;
+const role=p=>p[3]==='G'?'G':p[3]==='D'?'D':'F';
+function verifyBook(obj){
+ const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ const fields=(x,names)=>record(x)&&Object.keys(x).length===names.length&&names.every(n=>Object.hasOwn(x,n));
+ const bad=()=>{throw Error('Choose a valid Test 05 export. No lineups were changed.')};
+ if(!fields(obj,['format','match','teams'])||obj.format!==data.book.format||!record(obj.teams))bad();
+ const m=obj.match;
+ if(!Array.isArray(m)||m.length!==3||!clubs.has(m[0])||!clubs.has(m[1])||m[0]===m[1]||!['classic','modern'].includes(m[2]))bad();
+ for(const [k,v] of Object.entries(obj.teams)){
+  if(!clubs.has(k)||!fields(v,['active','slots'])||!record(v.slots)||typeof v.active!=='string'||(v.active!=='0'&&!Object.hasOwn(v.slots,v.active)))bad();
+  const roster=clubs.get(k).people;
+  for(const [key,r] of Object.entries(v.slots)){
+   if(!slots.includes(key)||!fields(r,['name','order'])||typeof r.name!=='string'||!r.name.trim()||r.name.trim()!==r.name||r.name.length>30||/[\p{C}\p{Zl}\p{Zp}\ud800-\udfff]/u.test(r.name))bad();
+   if(!Array.isArray(r.order)||r.order.length!==23||new Set(r.order).size!==23||r.order.some((n,i)=>!Number.isInteger(n)||n<0||n>22||role(roster[i])!==role(roster[n])))bad();
+  }
+ }
+ return obj;
+}
+function profile(key){return book.teams[key]||{active:'0',slots:{}}}
+function current(key){const p=profile(key);return p.slots[p.active]}
+function onIce(team){const order=current(team.id)?.order;return order?{...team,people:order.map(i=>team.people[i])}:team}
+function pickOptions(team){
+ const v=profile(team.id);
+ return ['0',...slots.filter(s=>v.slots[s])].map(s=>'<option value="'+s+'" '+(v.active===s?'selected':'')+'>'+(s==='0'?'Default':s+' · '+esc(v.slots[s].name))+'</option>').join('');
+}
+function memoryNote(msg){$('libraryNote').textContent=msg}
+function chosenMatch(){return pair[0]===pair[1]?book.match.slice():[...pair,$('base').value]}
+function setLocked(){
+ const block=busy||pending||saving||ended;
+ for(const el of document.querySelectorAll('.team button,.team select,#swap,#base,#random,#rival,#importLines'))el.disabled=block;
+ $('exportLines').disabled=saving;
+ $('play').disabled=block||pair[0]===pair[1];
+ $('quit').disabled=block;
+}
+function startLibrary(){
+ if(data.preview){
+  try{const cached=localStorage.getItem(storeKey);if(cached)book=verifyBook(JSON.parse(cached))}
+  catch{memoryNote('Use Export to keep a portable copy.')}
+ }
+ pair=book.match.slice(0,2);$('base').value=book.match[2];
+}
+async function persist(next,notice,keepMatch=false){
+ if(saving||busy||pending||ended)throw Error('Close the game before making changes.');
+ if(!keepMatch)next.match=chosenMatch();
+ verifyBook(next);saving=true;setLocked();
+ try{
+  if(data.preview){
+   try{localStorage.setItem(storeKey,JSON.stringify(next))}
+   catch{notice='Kept for this tab only. Export before closing.'}
+  }else{
+   const result=await post('lines',{book:next,rev:revision});revision=result.rev;
+  }
+  book=next;
+  if(keepMatch){pair=book.match.slice(0,2);$('base').value=book.match[2]}
+  memoryNote(notice);
+ }finally{saving=false;render()}
+}
+async function choosePreset(t,id){
+ const next=copy(book),v=next.teams[t.id];
+ if(!v||v.active===id)return;
+ v.active=id;
+ try{await persist(next,t.code+' · '+era(t)+' · '+(id==='0'?'Default restored':v.slots[id].name+' active'))}
+ catch(e){failure(e.message);renderSide(pair.indexOf(t.id)<0?0:pair.indexOf(t.id))}
+}
+function exportLines(){
+ const file=copy(book);file.match=chosenMatch();
+ const raw=JSON.stringify(verifyBook(file),null,2)+'\n';
+ const anchor=document.createElement('a');anchor.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));anchor.download='Hitz_Lineups.json';
+ document.body.append(anchor);anchor.click();anchor.remove();
+ setTimeout(()=>URL.revokeObjectURL(anchor.href),30000);
+ memoryNote('Exported the matchup and every saved lineup.');
+}
+async function importLines(file){
+ if(!file)return;
+ try{
+  if(file.size>131072)throw Error('Choose a Test 05 lineup export under 128 KB.');
+  const obj=verifyBook(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));
+  const n=Object.values(obj.teams).reduce((a,t)=>a+Object.keys(t.slots).length,0);
+  if(!confirm('Import '+n+' saved lineup(s) and the matchup? This replaces your current lineup library. Export your current lineups first if you want both copies.'))return;
+  await persist(obj,'Imported '+n+' saved lineup(s).',true);
+ }catch(e){failure(e.message)}
+}
+function editLines(key){
+ if(saving||busy||pending||ended)return;
+ const t=clubs.get(key),v=profile(key),orig=current(key)?.order||index23();
+ const target=v.active!=='0'?v.active:slots.find(s=>!v.slots[s])||'1';
+ draft={key,t,order:orig.slice(),base:orig.slice(),history:[],pick:-1,target};
+ const choices=slots.map(s=>'<option value="'+s+'" '+(s===target?'selected':'')+'>'+s+' · '+(v.slots[s]?esc(v.slots[s].name):'New lineup')+'</option>').join('');
+ const markup='<div class="pad"><div id="pickhint" role="status" aria-live="polite"></div>'+
+  '<div class="row"><button class="minor" id="goal">Swap goalies</button><button class="minor" id="undoLine">Undo</button><button class="minor" id="resetLine">Reset to default</button>'+
+  (v.active!=='0'?'<button class="minor danger" id="discard">Delete active preset</button>':'')+'</div>'+
+  '<div class="chart" id="chart"></div></div>'+
+  '<div class="savebox"><div class="row"><label>Save to<select id="saveTo">'+choices+'</select></label>'+
+  '<label>Lineup name<input id="saveName" maxlength="30" autocomplete="off" placeholder="e.g. Home opener"></label>'+
+  '<button class="primary" id="saveUse">Save &amp; use</button></div><p id="saveNote" role="status"></p></div>';
+ $('dialog').classList.add('iceEdit');
+ $('dialog').style.setProperty('--color','#'+palette(t)[1]);
+ modal(era(t)+'  ·  '+(current(key)?.name||'Default')+'  /  19 dressed + 4 reserves',t.name,markup);
+ $('saveName').value=current(key)?.name||'Lineup '+target;
+ $('saveTo').onchange=()=>{
+  const old=draft.target;draft.target=$('saveTo').value;
+  if($('saveName').value==='Lineup '+old)$('saveName').value='Lineup '+draft.target;
+  noteTarget();
+ };
+ $('goal').onclick=()=>mutate([18],[19]);
+ $('undoLine').onclick=()=>{if(draft.history.length){draft.order=draft.history.pop();draft.pick=-1;drawLines()}};
+ $('resetLine').onclick=()=>{if(!sameOrder(draft.order,index23()))draft.history.push(draft.order.slice());draft.order=index23();draft.pick=-1;drawLines()};
+ $('saveUse').onclick=()=>saveLines(false);
+ if(v.active!=='0')$('discard').onclick=()=>saveLines(true);
+ noteTarget();drawLines();
+}
+const sameOrder=(a,b)=>a.every((v,i)=>v===b[i]);
+function noteTarget(){
+ const v=profile(draft.key),entry=v.slots[draft.target];$('saveNote').className='';
+ $('saveNote').textContent=entry?'Saving replaces “'+entry.name+'”. Choose a different slot to keep both.':'The default lineup always stays available.';
+}
+function mutate(a,b){
+ const p=draft.order,base=draft.t.people;
+ if(a.length!==b.length||a.some((j,i)=>role(base[p[j]])!==role(base[p[b[i]]])))throw Error('Position mismatch');
+ draft.history.push(p.slice());if(draft.history.length>60)draft.history.shift();
+ for(let i=0;i<a.length;i++)[p[a[i]],p[b[i]]]=[p[b[i]],p[a[i]]];
+ draft.pick=-1;drawLines();
+}
+function selectPlayer(i){
+ const j=draft.pick;
+ if(j===i||j<0){draft.pick=j===i?-1:i;drawLines()}
+ else mutate([j],[i]);
+ const fresh=$('chart').querySelector('[data-seat="'+i+'"]');if(fresh)fresh.focus({preventScroll:true});
+}
+function drawLines(){
+ const {order,t,pick}=draft,p=t.people;
+ const unit=(title,arr,canPromote=false,extra=false)=>{
+  const labels=arr.map(i=>{
+   const [n,f,l,pos]=p[order[i]],eligible=pick<0||role(p[order[pick]])===role(p[order[i]]),starter=[0,1,2,12,13,18].includes(i);
+   const tag=i===18?'STARTER':i===19?'BACKUP':pos;
+   return '<button type="button" class="ply'+(starter?' start':'')+(i!==order[i]?' moved':'')+'" data-seat="'+i+'" '+(!eligible?'disabled':'')+' aria-pressed="'+(pick===i)+'" aria-label="'+esc(title+' '+tag+' #'+n+' '+f+' '+l)+'"><span class="badge">'+tag+' &nbsp; #'+n+'</span><span class="who">'+esc(f+' '+l)+'</span></button>';
+  }).join('');
+  const more=canPromote?'<button data-up="'+arr[0]+'">Move to first ↑</button>':([0,12].includes(arr[0])?'<small>Starting unit</small>':'');
+  return '<div class="unit'+(extra?' shift':'')+'"><div class="unitname">'+title+more+'</div><div class="seats" style="--n:'+arr.length+'">'+labels+'</div></div>';
+ };
+ $('pickhint').textContent=pick<0?'Pick two forwards, two defensemen or two goalies to swap them. Reserves can dress too.':
+   'Selected '+p[order[pick]][1]+' '+p[order[pick]][2]+'. Pick a highlighted teammate to swap, or pick again to cancel.';
+ $('chart').innerHTML=unit('Goalies',[18,19])+
+  [0,3,6,9].map((i,j)=>unit('Line '+(j+1),[i,i+1,i+2],i>0,i===0)).join('')+
+  [12,14,16].map((i,j)=>unit('Pair '+(j+1),[i,i+1],i>12,i===12)).join('')+unit('Reserves',[20,21,22],false,true);
+ $('chart').querySelectorAll('[data-seat]').forEach(b=>b.onclick=()=>selectPlayer(Number(b.dataset.seat)));
+ $('chart').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{
+  const i=Number(b.dataset.up);
+  if(i<12)mutate([0,1,2],[i,i+1,i+2]);else mutate([12,13],[i,i+1]);
+ });
+ $('undoLine').disabled=!draft.history.length;
+ $('resetLine').disabled=sameOrder(order,index23())&&pick<0;
+}
+async function saveLines(remove){
+ if(!draft||saving)return;
+ const next=copy(book),{key,order,target,t}=draft;
+ const v=next.teams[key]||{active:'0',slots:{}};
+ next.teams[key]=v;
+ if(remove){
+  if(v.active==='0'||!confirm('Delete “'+v.slots[v.active].name+'” and restore the default?'))return;
+  delete v.slots[v.active];v.active='0';
+ }else{
+  const label=$('saveName').value.trim();
+  if(!label){$('saveNote').textContent='Give your lineup a name.';$('saveName').focus();return}
+  const old=v.slots[target];
+  if(old&&target!==v.active&&!confirm('Replace “'+old.name+'” in slot '+target+'?'))return;
+  v.slots[target]={name:label,order:order.slice()};v.active=target;
+ }
+ const dialog=$('dialog');dialog.querySelectorAll('button,input,select').forEach(b=>b.disabled=true);
+ try{
+  await persist(next,t.code+' · '+era(t)+(remove?' · Default restored':' · Lineup saved and active'));
+  closeLines(true);
+ }catch(e){
+  dialog.querySelectorAll('button,input,select').forEach(b=>b.disabled=false);
+  drawLines();$('saveNote').className='error';$('saveNote').textContent=e.message;
+ }
+}
+function closeLines(force=false){
+ if(saving)return;
+ if(draft&&!force&&!sameOrder(draft.order,draft.base)&&!confirm('Discard these unsaved swaps?'))return;
+ $('dialog').close();$('dialog').classList.remove('iceEdit');$('close').disabled=false;draft=null;
+}
+$('dialog').addEventListener('cancel',e=>{e.preventDefault();closeLines()});
+$('exportLines').onclick=exportLines;
+$('importLines').onclick=()=>$('inbox').click();
+$('inbox').onchange=()=>{const f=$('inbox').files[0];$('inbox').value='';importLines(f)};
+startLibrary();
+
+if(data.preview){$('mode').textContent='Offline line editor';$('quit').hidden=true;$('foot').textContent='Export to move your lineups to the gaming PC.'}
+else{$('foot').textContent='Exit the game before changing teams.';watch()}
+render();
+</script>
+</html>

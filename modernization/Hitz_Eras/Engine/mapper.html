@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map rink surfaces • Hitz Eras</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.48 "Segoe UI",Arial,sans-serif;color:#ecf6fe;background:#08111d;margin:0}
+main,header{max-width:1360px;margin:auto;padding:14px 3.5%}h1{font-size:30px;letter-spacing:-.8px}b{color:#80d9ff}p{max-width:950px;margin:8px 0;color:#b5ccdc}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(233px,1fr));gap:14px}
+nav{position:sticky;top:0;background:#12293c;border-bottom:1px solid #345673;border-top:1px solid #345673;display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:10px;padding:13px;z-index:2}
+input,button,select{padding:10px 12px;background:#0c1a27;border:1px solid #43627b;border-radius:6px;color:white;font:inherit;cursor:pointer}
+input{cursor:text;max-width:185px}button{color:#002236;background:#8cdeff;font-weight:bold}article{background:#132636;padding:12px;border:1px solid #254961;border-radius:10px}article[data-active=true]{border-color:#72ecb4}article select{width:100%;margin-top:7px}figure{margin:0 0 12px;border-radius:6px;height:138px;display:grid;place-items:center;background:#203549}img{max-height:138px;max-width:100%}code{font-size:13px}summary{cursor:pointer}small{display:block;color:#94b4c9}footer{padding-bottom:50px;text-align:center;color:#91b7d0}
+</style>
+<header><h1>Map the original rink surfaces</h1>
+<p>Match by <b>original home slot</b>. Choose only a standalone decal, board panel or ribbon. Skip sheets containing multiple parts, lighting, masks, player art and shared menu logos. Use All slots only for a confirmed common rink texture.</p>
+<p>Pick a slot, then assign each surface. Changes stay on this page until you export. Move <b>rink_map.json</b> beside Eras.cmd and restart the picker. A slot entry takes priority over a shared one. Choose Original to clear a slot entry.</p>
+<details><summary>Which graphics fit?</summary><p>Center is square. Boards and ribbon use 8∶1 strips. The venue, local partner, Expedia and DoorDash panels use 4∶1. Select a texture with similar proportions and test before adding more. Using the same ID elsewhere can change those surfaces too. Seattle and Winnipeg usually start in ATL. Utah and Vegas usually start in PHX. Check the picker’s slot list.</p></details>
+</header>
+<nav><label>Slot <select id="slot"></select></label>
+<select id="filter" aria-label="Show textures"><option value="all">All textures</option><option value="wide">Wide strips</option><option value="square">Square</option><option value="mapped">Assigned here</option><option value="rink">Rink pack</option><option value="capture">Capture</option></select>
+<input id="query" placeholder="Search ID" aria-label="Find hash"><span id="count"></span><button id="export">Export map</button></nav>
+<main id="photos"></main><footer id="note"></footer>
+<script>
+'use strict';
+const {deck,roles,slots,mapping}=/*COLLECTION*/null;
+const $=id=>document.getElementById(id);
+const labels={center:'Center ice',boards:'Board strip',ribbon:'Arena ribbon',venue:'Venue panel',partner:'Club partner',expedia:'Expedia',doordash:'DoorDash'};
+for(const code of slots)$('slot').add(new Option(code,code));
+$('slot').add(new Option('All slots','*'));
+function entries(){
+ const rows=[];
+ for(const [slot,group] of Object.entries(mapping))for(const [id,role] of Object.entries(group))rows.push({slot,id,role});
+ return rows;
+}
+function update(){$('count').textContent=entries().length+' assigned'}
+function display(){
+ const slot=$('slot').value,group=mapping[slot]||{},f=$('filter').value,q=$('query').value.trim().toUpperCase();
+ const box=$('photos');box.replaceChildren();
+ for(const [id,category,w,h,img] of deck){
+  if(!id.includes(q)||(f==='wide'&&w<2*h)||(f==='square'&&w!==h)||(f==='mapped'&&!group[id])||(['rink','capture'].includes(f)&&category!==f))continue;
+  const el=document.createElement('article'),pic=document.createElement('figure'),tag=document.createElement('code'),info=document.createElement('small'),choose=document.createElement('select');
+  el.dataset.active=!!group[id];tag.textContent=id;info.textContent=category+'   /   '+w+' × '+h+(mapping['*']?.[id]&&slot!=='*'?'   /   shared '+mapping['*'][id]:'');
+  if(img){const im=new Image();im.src=img;im.loading='lazy';im.alt='Texture '+id;pic.append(im)}else pic.textContent='No thumbnail';
+  choose.add(new Option('Original / inherit',''));for(const r of roles)choose.add(new Option(labels[r],r));choose.value=group[id]||'';
+  choose.setAttribute('aria-label','Texture '+id);
+  choose.onchange=()=>{
+    if(!mapping[slot])mapping[slot]={};
+    if(choose.value)mapping[slot][id]=choose.value;else delete mapping[slot][id];
+    el.dataset.active=!!choose.value;update();
+  };
+  el.append(pic,tag,info,choose);box.append(el);
+ }
+ $('note').textContent=box.children.length+' of '+deck.length+' textures';update();
+}
+$('export').onclick=()=>{
+ const raw=JSON.stringify({format:1,entries:entries()},null,2);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));a.download='rink_map.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+$('slot').onchange=display;$('filter').onchange=display;$('query').oninput=display;display();
+</script></html>
