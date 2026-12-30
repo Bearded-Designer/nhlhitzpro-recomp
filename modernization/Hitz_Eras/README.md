@@ -28,6 +28,8 @@ The launcher writes selected skill values to modern players only. The five skate
 
 ### Arena effects
 
+The [Anaheim arena study](Anaheim/README.md) includes a standalone 3D preview, camera matching and a separate [Windows lighting test](Engine/AnaheimNative/README.md). The ordinary Test 06 launcher and build stay unchanged.
+
 The optional Direct3D 11 pass adjusts ice highlights, contrast and light spill, with moving washes of home color concentrated around dark, detailed areas near the frame edges. It operates on the final image. Bright uniforms and interface elements can also pick up some of the grade. The existing arena models and spectators remain in place.
 
 The audio mix adds stereo reflections and crowd swells. Player call reads activate the effects, excited calls raise the energy, and a home goal announcement produces a larger response than a visitor goal. A 35-second timeout returns to the original presentation after the last cue. Cached or prefetched clips may cause missed or early reactions. The response follows audio reads, so it can run during a replay. It does not read the scoreboard. No new AI, collision, rules, speed or simulation changes are included.

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Anaheim • Camera fit</title>
+<style>
+:root{color-scheme:dark;--accent:#ff773c;--bg:#101318;--panel:#1b1f25;--line:#373e47;--mute:#aeb7c5;--aqua:#6aebdf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fafafa;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1620px;margin:auto;padding:clamp(12px,2.5vw,42px)}header,.row,.tools,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{margin-bottom:22px}h1,h2,p{margin:0}h1{font-size:clamp(24px,2vw,36px);letter-spacing:-.045em}h2{font-size:17px}
+.brand{color:var(--accent);font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+p,.muted{color:var(--mute);font-size:13px}button,.select,input[type=number]{background:#252b34;color:inherit;border:1px solid #464f5b;border-radius:7px;font:inherit;font-size:14px;font-weight:650;cursor:pointer;padding:10px 14px;line-height:1.3}
+button:hover,.select:hover{border-color:var(--accent)}.select:focus-within,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #fff}
+.accent{background:var(--accent);color:#170e08;border-color:var(--accent)}button:disabled{opacity:.4;cursor:default}input{accent-color:var(--accent)}input[type=file]{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.stage{align-self:start}#view{display:block;width:100%;height:clamp(390px,67vh,950px);touch-action:none;cursor:crosshair;background:#080a0d}
+.bar{padding:12px 16px;font-size:13px}.bar.top{border-bottom:1px solid var(--line)}.bar.bottom{border-top:1px solid var(--line)}
+.side{padding:19px;display:grid;gap:14px}.step{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1px solid transparent;background:none;padding:6px 9px;font-size:13px;font-weight:500}
+.step b{display:grid;place-content:center;width:23px;height:23px;border-radius:50%;font-size:12px;border:1px solid #677383;color:#bbc4d1}
+.step.done b{background:var(--aqua);color:#101820;border-color:transparent}.step.active{border-color:var(--accent);color:#fff;background:#362820}.step.active b{background:var(--accent);border-color:transparent;color:black}
+#steps{display:grid;gap:3px}#fileName{overflow:hidden;max-width:60%;white-space:nowrap;text-overflow:ellipsis}#status{font-size:13px;color:#f8be92}#status.ok,.ice{color:var(--aqua)}.screen{color:var(--accent)}
+.metric{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metrics div{padding:8px 10px;border-radius:7px;background:var(--bg)}.metrics span{display:block;font-size:11px;color:var(--mute)}
+.rules{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px}.tools label{display:flex;align-items:center;gap:5px;font-size:13px}
+input[type=number]{width:72px;padding:6px;cursor:text}input:disabled{opacity:.4}.flat{padding:6px 10px;font-size:13px}.tools button{flex:1}
+details{margin-top:18px;padding:13px 15px;font-size:14px}details p{margin-top:10px;max-width:93ch}summary{cursor:pointer}
+@media(max-width:920px){.grid{grid-template-columns:1fr}#view{height:clamp(237px,50vh,620px)}.side{padding:15px}.metrics{grid-template-columns:repeat(4,1fr)}#fileName{max-width:100%}}
+@media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.bar{padding:9px}.side{gap:11px}}
+</style></head>
+<body><main>
+<header><div><div class="brand">Anaheim &nbsp; / &nbsp; Arena renderer</div><h1>Camera fit</h1></div>
+<div class="tools"><button id="demo">Try example</button><label class="select accent">Open image<input id="open" type="file" accept="image/png,image/jpeg,image/webp"></label></div></header>
+<div class="grid"><section class="panel stage">
+<div class="row bar top"><strong id="fileName">Example</strong><span class="muted" id="tip"></span></div>
+<canvas id="view" tabindex="0" aria-label="Click to place or move a landmark. Arrow keys adjust the selected point."></canvas>
+<div class="row bar bottom"><div class="tools"><label class="ice"><input type="checkbox" id="rink" checked>Rink</label><label class="screen"><input type="checkbox" id="board" checked>Display box</label><label><input type="checkbox" id="pins" checked>Points</label></div><span class="muted" id="resolution"></span></div>
+</section>
+<section class="panel side">
+<h2>Mark five landmarks</h2>
+<p>Pick the four red dot centers inside the end circles, clockwise from the left dot at one end. Finish at the center of the rink logo.</p>
+<div id="steps"></div>
+<div class="tools"><button id="undo" class="flat">Undo</button><button id="clear" class="flat">Start over</button></div>
+<div class="rules"><div class="row"><label><input type="checkbox" id="fixed"> Set vertical FOV</label><label><input type="number" id="lens" disabled value="48" min="5" max="155" step=".1"> °</label></div>
+<div class="metrics"><div><span>Vertical FOV</span><b class="metric" id="fv">—</b></div><div><span>Camera height</span><b class="metric" id="alt">—</b></div><div><span>Dot RMS error</span><b class="metric" id="rms">—</b></div><div><span>Center check</span><b class="metric" id="chk">—</b></div></div>
+<p id="status" role="status"></p>
+<button class="accent" id="save" disabled>Export camera JSON</button>
+<p>Drag a dot to refine it. Use arrow keys for 1 px steps or Shift for 10 px. Images and coordinates stay on this device.</p>
+</div></section></div>
+<details class="panel"><summary>How to judge a fit</summary>
+<p>Use an uncropped perspective image. Remove black bars first. On side views, choose the first pair from one goal end, then proceed clockwise. The example uses synthetic measurements and a fixed camera.</p>
+<p>All fitting landmarks lie on the ice. The orange outline assumes a 13.44 m square center display between 10.2 and 18.9 m above ice. Its position in the image is a prediction. A good center check alone cannot confirm height, focal length or camera alignment above the ice.</p>
+<p>The solver assumes square pixels, a centered optical axis and negligible lens distortion. A nearly overhead image needs a known vertical field of view. If the center error is high, check your clicks and the source aspect ratio before using the result.</p>
+</details></main>
+<script id="solver">
+// Full 200 by 85 ft rink in metres. Y up, Three.js cameras look down local -Z.
+const cameraFit=(()=>{
+  const ft=.3048,X=22*ft,Z=69*ft, dots=[[-X,-Z],[X,-Z],[X,Z],[-X,Z],[0,0]];
+  const add=(a,b)=>a.map((v,i)=>v+b[i]), scale=(a,k)=>a.map(v=>v*k);
+  const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+  const length=a=>Math.hypot(...a);
+  const unit=a=>scale(a,1/length(a));
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const assert=(condition,msg)=>{if(!condition)throw Error(msg)};
+  function solve(A,b){
+    // Partial pivoting, small dense systems only.
+    const n=A.length;
+    const rows=A.map((row,i)=>[...row,b[i]]);
+    for(let j=0;j<n;j++){
+      let p=j;
+      for(let i=j+1;i<n;i++) if(Math.abs(rows[i][j])>Math.abs(rows[p][j]))p=i;
+      assert(Math.abs(rows[p][j])>1e-12,'Cannot separate the points. Check the selected dot centers.');
+      [rows[p],rows[j]]=[rows[j],rows[p]];
+      const d=rows[j][j];
+      for(let k=j;k<=n;k++)rows[j][k]/=d;
+      for(let i=0;i<n;i++){
+        if(i===j)continue;
+        const s=rows[i][j];
+        for(let k=j;k<=n;k++)rows[i][k]-=s*rows[j][k];
+      }
+    }
+    return rows.map(r=>r[n]);
+  }
+  function project(p,x,y,z){
+    const v=[0,1,2].map(i=>p.t[i]+x*p.x[i]+y*p.y[i]+z*p.z[i]);
+    if(v[2]>=-.02)return null;
+    return [p.width/2-p.f*v[0]/v[2],p.height/2+p.f*v[1]/v[2]];
+  }
+  function residual(p,points){
+    const r=[];
+    for(let i=0;i<4;i++){
+      const q=project(p,dots[i][0],0,dots[i][1]);
+      if(!q)return null;
+      r.push(q[0]-points[i][0],q[1]-points[i][1]);
+    }
+    return r;
+  }
+  function rotation(a,v){
+    const w=length(a);
+    if(w<1e-13)return v;
+    const axis=scale(a,1/w);
+    return add(add(scale(v,Math.cos(w)),scale(axis,(1-Math.cos(w))*dot(axis,v))),scale(cross(axis,v),Math.sin(w)));
+  }
+  function move(p,d){
+    const a=d.slice(0,3);
+    return {...p,x:rotation(a,p.x),y:rotation(a,p.y),z:rotation(a,p.z),
+      t:add(p.t,scale(d.slice(3,6),-p.t[2])),f:p.f*Math.exp(d[6]||0)};
+  }
+  function refine(p,points,fixed){
+    let lambda=.001;
+    const n=fixed?6:7;
+    for(let step=0;step<36;step++){
+      const r=residual(p,points);
+      assert(r,'The camera cannot see all four points. Try a clearer frame.');
+      if(dot(r,r)<1e-13)break;
+      const jac=[];
+      for(let j=0;j<n;j++){
+        const d=Array(n).fill(0); d[j]=1e-6;
+        const next=residual(move(p,d),points);
+        if(!next)return p;
+        jac.push(scale(add(next,scale(r,-1)),1e6));
+      }
+      const A=jac.map((a,i)=>jac.map((b,j)=>dot(a,b)*(i===j?1+lambda:1)+(i===j?1e-10:0)));
+      const d=solve(A,jac.map(a=>-dot(r,a)));
+      const q=move(p,d), test=residual(q,points);
+      if(test && dot(test,test)<dot(r,r)){
+        p=q;
+        if(length(d)<1e-9)break;
+        lambda=Math.max(1e-10,lambda*.22);
+      }else lambda*=9;
+    }
+    return p;
+  }
+  // World rotation is the transpose of the recovered world-to-camera rotation.
+  function quat([a,b,c],[d,e,f],[g,h,i]){
+    const tr=a+e+i;
+    let s;
+    if(tr>0){s=Math.sqrt(tr+1)*2; return [(h-f)/s,(c-g)/s,(d-b)/s,s/4]}
+    if(a>e&&a>i){s=Math.sqrt(1+a-e-i)*2; return [s/4,(b+d)/s,(c+g)/s,(h-f)/s]}
+    if(e>i){s=Math.sqrt(1+e-a-i)*2; return [(b+d)/s,s/4,(f+h)/s,(c-g)/s]}
+    s=Math.sqrt(1+i-a-e)*2; return [(c+g)/s,(f+h)/s,s/4,(d-b)/s];
+  }
+  function fit(width,height,points,lens=null){
+    const warnings=[],fixed=lens!==null;
+    assert(Number.isFinite(width)&&Number.isFinite(height)&&width>0&&height>0,'Choose a valid image.');
+    assert(points?.length>=4&&[0,1,2,3].every(i=>points[i]),'Mark all four faceoff dots.');
+    assert(points.every(p=>!p||(p.length===2&&p.every(Number.isFinite)&&p[0]>=0&&p[0]<=width&&p[1]>=0&&p[1]<=height)),'One or more landmarks are outside the image.');
+    const A=[],rhs=[];
+    for(let i=0;i<4;i++){
+      const a=points[i],b=points[(i+1)%4],c=points[(i+2)%4];
+      const turn=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+      assert(turn>.0005*width*height,'The four dots need to form a clockwise rectangle in perspective. Check their order and separation.');
+      const [x,z]=dots[i],u=(a[0]-width/2)/height,v=(height/2-a[1])/height;
+      A.push([x,z,1,0,0,0,-u*x,-u*z],[0,0,0,x,z,1,-v*x,-v*z]);
+      rhs.push(u,v);
+    }
+    const [a,b,c,d,e,f,g,h]=solve(A,rhs);
+    // H = K [ Rx Rz T ], for centered image coordinates and square pixels.
+    // The columns Rx, Rz are orthogonal and of equal length before normalization.
+    const k=[2*g*h,g*g-h*h],l=[2*(a*b+d*e),a*a+d*d-b*b-e*e];
+    const fo2=-dot(k,l)/dot(k,k);
+    const span=Math.abs(g)*X+Math.abs(h)*Z;
+    if(!fixed){
+      assert(span>.012 && fo2>0 && Number.isFinite(fo2),'Perspective is too weak or inconsistent. Set a known vertical FOV or try a lower view.');
+      if(span<.11)warnings.push('Weak perspective. Focal length and display height are uncertain.');
+    }else assert(Number.isFinite(lens)&&lens>=5&&lens<=155,'Set the vertical FOV between 5° and 155°.');
+    const focal=fixed ? .5/Math.tan(lens*Math.PI/360):Math.sqrt(fo2);
+    const u=[a/focal,d/focal,-g],v=[b/focal,e/focal,-h],t=[c/focal,f/focal,-1];
+    const y=unit(cross(v,u)),x=unit(add(unit(u),cross(y,unit(v)))),z=cross(x,y);
+    let p={x,y,z,t:scale(t,2/(length(u)+length(v))),f:focal*height,width,height};
+    p=refine(p,points,fixed);
+    const r=residual(p,points);
+    const rmsPx=length(r)/2;
+    const checkPx=points[4]?length(add(project(p,0,0,0),scale(points[4],-1))):null;
+    const position=[p.x,p.y,p.z].map(v=>-dot(p.t,v)),quaternion=unit(quat(p.x,p.y,p.z));
+    const fov=Math.atan(height/(2*p.f))*360/Math.PI;
+    assert(Number.isFinite(fov)&&fov>=4.9999&&fov<=155.0001&&position[1]>.05&&position.every(Number.isFinite),'Implausible camera position or FOV. Check the click order and image crop.');
+    if(fov<14||fov>105||position[1]>65||position[1]<2)warnings.push('Unusual camera height or FOV. Verify the image crop.');
+    if(Math.abs(dot(y,p.t))/length(p.t)>.955&&!fixed)warnings.push('Near overhead. Use the actual camera FOV if known.');
+    if(rmsPx>Math.max(2,height*.003))warnings.push('The four dots disagree. Check your clicks and lens setting.');
+    if(checkPx!==null&&checkPx>Math.max(4,height*.006))warnings.push('The center check misses the rink logo. Refine the landmarks.');
+    if(!project(p,0,14.55,0))warnings.push('The display is behind the camera. Its outline may be hidden.');
+    const valid=checkPx!==null&&rmsPx<height*.03&&checkPx<height*.04;
+    return {pose:p,valid,data:{schema:'anaheim.camera.v1',width,height,fov,aspect:width/height,
+      position,quaternion,rmsPx,checkPx,warnings,lensMode:fixed?'fixed':'estimated',points:points.slice(0,5)}};
+  }
+  return {fit,project,dots};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), view=$('view'), c=view.getContext('2d');
+const names=['Far end · left circle','Far end · right circle','Near end · right circle','Near end · left circle','Center ice · independent check'];
+const controls=names.map((name,i)=>{
+  const b=document.createElement('button');
+  b.className='step'; b.innerHTML='<b>'+(i+1)+'</b>'+name;
+  b.onclick=()=>{active=i;pick=i;paint()};
+  $('steps').append(b); return b;
+});
+let photo=null,W=0,H=0,pts=[],historyStack=[],fit=null,active=0,pick=0,drag=null,box,example=false,loadId=0;
+function setHistory(){
+  if(historyStack.length>80)historyStack.shift();
+  historyStack.push({pts:pts.map(p=>p&&p.slice()),active,pick});
+}
+function sync(){
+  fit=null;
+  let message='';
+  if(pts.slice(0,4).filter(Boolean).length===4){
+    try{
+      fit=cameraFit.fit(W,H,pts,$('fixed').checked?Number($('lens').value):null);
+    }catch(e){message=e.message}
+  }
+  const data=fit?.data;
+  if(data){
+    if(data.checkPx===null)message='Click center ice to check this fit.';
+    else if(!fit.valid)message='Error too large to export. '+data.warnings.join(' ');
+    else message=data.warnings.join(' ')||(example?'Synthetic example. Open your own image for calibration.':'Landmarks agree. Check the predicted outline visually.');
+  }
+  $('status').textContent=message||'Mark all four dot centers to estimate the lens and pose.';
+  $('status').className=fit?.valid&&!data.warnings.length?'ok':'';
+  $('fv').textContent=data?data.fov.toFixed(1)+'°':'—';
+  $('alt').textContent=data?data.position[1].toFixed(2)+' m':'—';
+  $('rms').textContent=data?data.rmsPx.toFixed(2)+' px':'—';
+  $('chk').textContent=data&&data.checkPx!==null?data.checkPx.toFixed(2)+' px':'—';
+  $('save').disabled=!fit?.valid;
+  $('undo').disabled=!historyStack.length;
+  $('clear').disabled=!pts.some(Boolean);
+  paint();
+}
+function drawLines(ctx,pose,kind,color,weight){
+  const project=p=>cameraFit.project(pose,...p);
+  function poly(points){
+    ctx.beginPath();
+    let visible=false;
+    for(const p of points){
+      const q=project(p);
+      if(!q){visible=false;continue}
+      if(visible)ctx.lineTo(...q); else ctx.moveTo(...q);
+      visible=true;
+    }
+    ctx.stroke();
+  }
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=weight;ctx.lineJoin='round';
+  if(kind==='rink'){
+    const r=28*.3048,x=42.5*.3048,z=30.48,outline=[];
+    for(let i=0;i<4;i++){
+      const cx=[1,1,-1,-1][i]*(x-r),cz=[-1,1,1,-1][i]*(z-r);
+      for(let j=0;j<=18;j++){
+        const a=Math.PI*.5*(i-1+j/18);
+        outline.push([cx+r*Math.cos(a),0,cz+r*Math.sin(a)]);
+      }
+    }
+    poly([...outline,outline[0]]);
+    for(const [qx,qz] of cameraFit.dots){
+      poly(Array.from({length:61},(_,i)=>[qx+4.572*Math.cos(i*Math.PI/30),0,qz+4.572*Math.sin(i*Math.PI/30)]));
+    }
+    for(const m of [-89,-25,0,25,89]){
+      const w=Math.abs(m)===89?11.2:x;
+      poly([[-w,0,m*.3048],[w,0,m*.3048]]);
+    }
+  }else{
+    const corners=[[-6.72,-6.72],[6.72,-6.72],[6.72,6.72],[-6.72,6.72]];
+    for(const y of [10.2,18.9])poly([...corners,corners[0]].map(([x,z])=>[x,y,z]));
+    for(const [x,z] of corners)poly([[x,10.2,z],[x,18.9,z]]);
+    ctx.setLineDash([weight*3,weight*3]);
+    poly([[0,0,0],[0,10.2,0]]);
+  }
+  ctx.restore();
+}
+function paint(){
+  if(!W)return;
+  const w=view.clientWidth,h=view.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+  const k=Math.min(w/W,h/H),left=(w-W*k)/2,top=(h-H*k)/2;
+  box={left,top,k};
+  if(view.width!==Math.round(w*dpr)||view.height!==Math.round(h*dpr)){
+    view.width=Math.round(w*dpr);view.height=Math.round(h*dpr);
+  }
+  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+  c.save(); c.translate(left,top);c.scale(k,k);
+  c.beginPath(); c.rect(0,0,W,H); c.clip();
+  c.drawImage(photo,0,0,W,H);
+  if(fit){
+    if($('rink').checked)drawLines(c,fit.pose,'rink','#68fff2',1.5/k);
+    if($('board').checked)drawLines(c,fit.pose,'board','#ff712a',2/k);
+    const p=cameraFit.project(fit.pose,0,0,0);
+    c.beginPath();c.arc(...p,4/k,0,2*Math.PI);c.fillStyle='#65fee1';c.fill();
+  }
+  c.restore();
+  if($('pins').checked)pts.forEach((q,i)=>{
+    if(!q)return;
+    const x=left+q[0]*k,y=top+q[1]*k;
+    const color=i===active?'#ff822e':'#fff';
+    c.beginPath();c.arc(x,y,9,0,Math.PI*2);
+    c.moveTo(x-13,y);c.lineTo(x+13,y);c.moveTo(x,y-13);c.lineTo(x,y+13);
+    c.strokeStyle='#13171d';c.lineWidth=3.7;c.stroke();c.strokeStyle=color;c.lineWidth=1.4;c.stroke();
+    const px=x+(x+35>w?-17:17),py=y+(y<30?17:-17);
+    c.beginPath();c.arc(px,py,9,0,Math.PI*2);c.fillStyle='#101318';c.fill();
+    c.textAlign='center';c.font='bold 12px sans-serif';c.fillStyle=color;c.fillText(i+1,px,py+4);
+  });
+  controls.forEach((b,i)=>{b.className='step'+(i===active?' active':'')+(pts[i]?' done':'')});
+  $('tip').textContent=pick===null?'Drag a point to refine':'Place '+(pick+1)+' · '+names[pick];
+}
+function reset(img,name,initial=[]){
+  W=img.naturalWidth||img.width;H=img.naturalHeight||img.height;photo=img;
+  pts=initial;example=!!initial.length;drag=null;
+  active=0;pick=example?null:0;historyStack=[];
+  $('fixed').checked=false;$('lens').disabled=true;
+  $('fileName').textContent=name;$('resolution').textContent=W+' × '+H+' pixels';
+  $('pins').checked=true;sync();
+}
+function demo(){
+  loadId++;
+  const img=document.createElement('canvas');img.width=1600;img.height=900;
+  const o=img.getContext('2d'),a=.39,p={width:1600,height:900,t:[0,0,-55],x:[1,0,0],y:[0,Math.cos(a),Math.sin(a)],z:[0,-Math.sin(a),Math.cos(a)],f:905};
+  o.fillStyle='#121922';o.fillRect(0,0,img.width,img.height);
+  o.fillStyle='#212b38';
+  for(let y=0;y<img.height;y+=45)o.fillRect(0,y,img.width,1);
+  for(let x=0;x<img.width;x+=45)o.fillRect(x,0,1,img.height);
+  drawLines(o,p,'rink','#44627c',6);
+  const initial=cameraFit.dots.map(([x,z])=>cameraFit.project(p,x,0,z));
+  for(const xy of initial){o.beginPath();o.arc(...xy,6,0,2*Math.PI);o.fillStyle='#ff653b';o.fill()}
+  o.font='700 19px sans-serif';o.fillStyle='#9baec2';o.fillText('SYNTHETIC EXAMPLE',30,43);
+  reset(img,'Example · synthetic rink',initial);
+}
+$('demo').onclick=demo;
+$('open').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const id=++loadId,url=URL.createObjectURL(f);e.target.value='';
+  try{
+    if(!['image/png','image/webp','image/jpeg'].includes(f.type))throw Error();
+    const img=new Image();img.src=url;await img.decode();
+    if(id===loadId)reset(img,f.name);
+  }catch{
+    if(id===loadId)$('status').textContent='Could not read this image. Choose a PNG, JPEG or WebP.';
+  }finally{URL.revokeObjectURL(url)}
+};
+function clamp(p){return [Math.max(0,Math.min(W,p[0])),Math.max(0,Math.min(H,p[1]))]}
+function coords(e){
+  const b=view.getBoundingClientRect();
+  return [(e.clientX-b.left-box.left)/box.k,(e.clientY-b.top-box.top)/box.k];
+}
+view.onpointerdown=e=>{
+  if(drag!==null||e.button!==0)return;
+  const q=coords(e);
+  if(q[0]<0||q[0]>W||q[1]<0||q[1]>H)return;
+  view.focus({preventScroll:true});
+  const hit=pts.findIndex(p=>p&&Math.hypot(p[0]-q[0],p[1]-q[1])*box.k<12);
+  const index=hit>=0?hit:pick;
+  if(index===null)return;
+  setHistory();active=index;
+  drag={pointer:e.pointerId,index,offset:hit>=0?[pts[index][0]-q[0],pts[index][1]-q[1]]:[0,0]};
+  view.setPointerCapture(e.pointerId);
+  $('pins').checked=true;
+  if(hit<0)pts[index]=q;
+  const next=[0,1,2,3,4].find(i=>!pts[i]);
+  pick=next??null;
+  sync();
+};
+view.onpointermove=e=>{
+  if(drag?.pointer!==e.pointerId)return;
+  pts[drag.index]=clamp(coords(e).map((v,i)=>v+drag.offset[i]));sync();
+};
+view.onlostpointercapture=()=>{drag=null};
+view.onkeydown=e=>{
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(!d||!pts[active])return;
+  e.preventDefault();setHistory();
+  pts[active]=clamp(pts[active].map((v,i)=>v+d[i]*(e.shiftKey?10:1)));sync();
+};
+$('undo').onclick=()=>{
+  if(!historyStack.length)return;
+  ({pts,active,pick}=historyStack.pop());sync();
+};
+$('clear').onclick=()=>{setHistory();pts=[];active=0;pick=0;sync()};
+$('fixed').onchange=()=>{$('lens').disabled=!$('fixed').checked;sync()};
+$('lens').oninput=sync;
+for(const id of ['board','rink','pins'])$(id).onchange=paint;
+$('save').onclick=()=>{
+  if(!fit?.valid)return;
+  const a=document.createElement('a');
+  const body=JSON.stringify({...fit.data,example},null,2)+'\n';
+  a.href=URL.createObjectURL(new Blob([body],{type:'application/json'}));
+  a.download='camera-fit.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+new ResizeObserver(paint).observe(view);
+demo();
+</script></body></html>

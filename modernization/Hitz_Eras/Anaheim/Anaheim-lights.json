@@ -1,0 +1,61 @@
+{
+  "schema": "anaheim.lights.v1",
+  "cues": {
+    "live": {
+      "color": "#ff681c",
+      "house": 0.8,
+      "energy": 0.24,
+      "beams": 0.02,
+      "speed": 1,
+      "duration": 4
+    },
+    "pressure": {
+      "color": "#ff9e33",
+      "house": 0.85,
+      "energy": 0.72,
+      "beams": 0.08,
+      "speed": 1,
+      "duration": 2.3
+    },
+    "power": {
+      "color": "#ff1826",
+      "house": 0.66,
+      "energy": 0.65,
+      "beams": 0.12,
+      "speed": 1,
+      "duration": 5
+    },
+    "home": {
+      "color": "#ff580e",
+      "house": 0.64,
+      "energy": 1,
+      "beams": 0.88,
+      "speed": 1,
+      "duration": 8.1
+    },
+    "away": {
+      "color": "#4d9eff",
+      "house": 0.63,
+      "energy": 0.45,
+      "beams": 0.18,
+      "speed": 1,
+      "duration": 5.1
+    },
+    "break": {
+      "color": "#ff4086",
+      "house": 0.4,
+      "energy": 0.8,
+      "beams": 0.66,
+      "speed": 1,
+      "duration": 6
+    },
+    "intro": {
+      "color": "#ff651c",
+      "house": 0.21,
+      "energy": 0.95,
+      "beams": 1,
+      "speed": 1,
+      "duration": 6
+    }
+  }
+}
