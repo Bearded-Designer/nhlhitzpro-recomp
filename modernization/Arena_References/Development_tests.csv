@@ -1,0 +1,11 @@
+case,referenceIds,watch,proposedTest
+Home and visiting goals,ANA-01,Start at 05:48 in the condensed game. Compare with 06:31.,"Test alternating team possession, the local crowd split and the active penalty timer. Trigger a single home celebration at 04:48 remaining. Keep the penalty until the visiting goal at 03:49."
+Delayed call,ANA-10,Find the official’s raised arm before the deflection.,Keep the pending call separate from the whistle. Let the confirmed game state choose the restart and avoid two simultaneous screen events.
+Matching calls,DET-01,Watch the referee during the shared announcement.,Show both assessed penalties. Drive advantage graphics from actual manpower after the call.
+Power play,ANA-05 | ANA-06,Compare two Ducks power-play goals on the same night.,"After the tying score, restore the game display for a faceoff. After the overtime winner, move into the win sequence once."
+Overturned winner,CAR-04 | CAR-01,"Compare 00:42 and 04:39 in the review clip, then open the 2OT winner.",Let the immediate crowd reaction play. Hold the irreversible win sequence pending review. Restore the tied display and clear win effects on reversal.
+Saved penalty shot,ANA-11 | STL-04,Check the goalie response and the bench after each miss.,Separate relief at a save from the end of the game. Only start the win when the game reports a final result.
+Home win and championship,ANA-09 | FLA-01,Use the team camera for ordinary postgame movement and the drone for Cup-specific details.,Test distinct player arrival paths. Keep a separate championship setting for equipment on the ice and presentation-stage effects.
+Local crowd,VAN-02 | VAN-03,Check box-side fans and a player-specific home chant.,Vary the response by location. Let nearby fans react before distant sections and preserve seated spectators.
+Overtime with a hat trick,SJS-01 | DAL-02,Compare the competing visual cues in Dallas and San Jose.,Allow one final score and one win state. Layer thrown hats without a second goal event.
+Home loss,ANA-01 | LAK-02,Check the final at 09:50 in Anaheim and the farewell in Los Angeles.,Keep standard rink lighting available after a visiting win. Trigger a special ovation only on the recognition event.

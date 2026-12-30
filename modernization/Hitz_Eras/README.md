@@ -26,6 +26,10 @@ Team offense and defense blend roster grades and goal rates. The net grade weigh
 
 The launcher writes selected skill values to modern players only. The five skater locations at offsets 58, 64, 67, 70 and 73 in each 140-byte player record were inferred from the original player distributions. The labels and four-value goalie mapping remain experimental until checked in the Windows game. The custom overall score is a picker summary. The game's own overall formula may differ. Other rating fields remain stock. Use **Eras.cmd --stock-ratings** or **Eras-F1.cmd --stock-ratings** for comparison. A new launch stages a fresh set of tables from the original. The game copy may retain the last staged player table between launches.
 
+### Rink and crowd references
+
+Use the [arena reference guide](../Arena_References/README.md) to locate the home rink, watch matched examples and compare the [proposed presentation tests](../Arena_References/Development_tests.csv) with a local run.
+
 ### Arena effects
 
 The optional Direct3D 11 pass adjusts ice highlights, contrast and light spill, with moving washes of home color concentrated around dark, detailed areas near the frame edges. It operates on the final image. Bright uniforms and interface elements can also pick up some of the grade. The existing arena models and spectators remain in place.
