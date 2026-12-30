@@ -2,6 +2,10 @@
 
 This folder contains the offline Exhibition mod, lineup and ratings tools, rink art, and voice production tools for the US Xbox recomp. The base game and the recomp build at the repository root stay separate. The optional native effects are supplied as a patch for the revision pinned in the [Eras build guide](Hitz_Eras/README.md).
 
+## Arena reference library
+
+The [arena guide and team index](Arena_References/README.md) connect all 32 home rinks to the project’s photographs, public video sources and timing notes. Start there for scene research or a handoff to another chat.
+
 ## Open a preview
 
 After checkout, open [Hitz_Ratings_06.html](Hitz_Eras/Hitz_Ratings_06.html) locally to edit lines, choose goalies and compare 32 teams. [Hitz_Arenas_26_27.html](Hitz_Eras/Hitz_Arenas_26_27.html) shows the rink designs. These pages work without the game.

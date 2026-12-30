@@ -6,6 +6,10 @@ The active project is **Hitz Eras Test 06** on `hitz-eras-2026-27` in this fork.
 
 Preserve the original arcade gameplay. Focus on modern rosters, player calls, presentation and lineup control. Leave AI, collisions, rules, speed and simulation logic alone unless explicitly requested. Keep the classic era playable. The rotating slots are designed for fresh offline Exhibition games. Avoid using them in Franchise, online play or saved rosters.
 
+## Arena reference material
+
+For rink, lighting, celebration or crowd work, open the [arena reference guide](modernization/Arena_References/README.md) first. Match the home code in [Teams.csv](modernization/Arena_References/Teams.csv) to the photo and video indexes. Use the owner’s connected Google Drive under `Hockey stuff/NHL Arena References 2026-27` and look up the reference ID in `Drive_files.csv`. Keep private media and Drive links out of this public fork. Cite IDs and timestamps when reporting observations. Separate video time, game time and proposed behavior.
+
 ## What exists and where to edit
 
 Paths below are relative to `modernization/Hitz_Eras/Engine/` unless stated otherwise.

@@ -1,0 +1,10 @@
+clip_id,video_seconds,observation,development,drive_path,archive_path
+ANA-CLIP-01,9.0,Red and orange graphic,The video frame on the center display stays in place across distinct projection changes. Treat these as stoppage visuals.,Video references/Honda Center frames/01_9.00.jpg,frames/01_9.00.jpg
+ANA-CLIP-01,9.5,Blue and white graphic,The video frame on the center display stays in place across distinct projection changes. Treat these as stoppage visuals.,Video references/Honda Center frames/01_9.50.jpg,frames/01_9.50.jpg
+ANA-CLIP-01,10.5,Portrait with yellow edges,The video frame on the center display stays in place across distinct projection changes. Treat these as stoppage visuals.,Video references/Honda Center frames/01_10.50.jpg,frames/01_10.50.jpg
+ANA-CLIP-02,7.1,Colored circles on the ice,Fade the ice effect and restore the ribbon bands independently. Auto-exposure makes the brightness change look stronger.,Video references/Honda Center frames/02_7.10.jpg,frames/02_7.10.jpg
+ANA-CLIP-02,7.6,White light over faint circles,Fade the ice effect and restore the ribbon bands independently. Auto-exposure makes the brightness change look stronger.,Video references/Honda Center frames/02_7.60.jpg,frames/02_7.60.jpg
+ANA-CLIP-02,8.1,Mostly white ice,Fade the ice effect and restore the ribbon bands independently. Auto-exposure makes the brightness change look stronger.,Video references/Honda Center frames/02_8.10.jpg,frames/02_8.10.jpg
+ANA-CLIP-02,8.6,Two orange bands return,Fade the ice effect and restore the ribbon bands independently. Auto-exposure makes the brightness change look stronger.,Video references/Honda Center frames/02_8.60.jpg,frames/02_8.60.jpg
+ANA-CLIP-03,4.35,Orange ring and ribbons,The ice stays bright while the center display and ribbon content change. Drive these displays separately from the rink lights.,Video references/Honda Center frames/03_4.35.jpg,frames/03_4.35.jpg
+ANA-CLIP-03,4.68,"Red video frame, mixed ribbons",The ice stays bright while the center display and ribbon content change. Drive these displays separately from the rink lights.,Video references/Honda Center frames/03_4.68.jpg,frames/03_4.68.jpg
