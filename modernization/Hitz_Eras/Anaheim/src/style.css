@@ -97,3 +97,14 @@ summary{cursor:pointer;font-weight:700;font-size:15px}
 .adjust output{text-align:right}
 details button{font-size:14px;border:1px solid #414652;padding:0 18px}
 #readCameraBtn{width:100%}
+#match{position:absolute;left:2vw;top:16px;pointer-events:none;background:#080b12ea;border-left:3px solid var(--orange);padding:10px 15px;border-radius:0 6px 6px 0;z-index:2;box-shadow:0 3px 24px #03050c5e}
+#situation{white-space:pre;font:800 17px var(--f);letter-spacing:.6px}
+#match strong,#match span{display:block;font-size:14px;line-height:1.5}
+#match span{color:#ff9a60;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+#seek{position:absolute;top:-12px;left:0;width:100%;margin:0;height:20px;cursor:ew-resize;appearance:none;background:transparent;z-index:3}
+#seek::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#ff823e;box-shadow:0 1px 5px #121212}
+@media(max-width:740px),(max-height:510px){
+  #match{top:7px;padding:5px 8px}
+  #situation{font-size:13px;letter-spacing:.2px}
+  #match strong,#match span{font-size:11px;line-height:1.28;letter-spacing:.2px}
+}

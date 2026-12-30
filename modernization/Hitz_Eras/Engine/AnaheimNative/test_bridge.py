@@ -58,6 +58,16 @@ def test_helpers(root):
         except ValueError:
             continue
         raise AssertionError(bad)
+    # The CLI accepts each measured ID once and no more than two.
+    for ids, ok in ((['0123456789abcdef'], True),
+                    (['0123456789abcdef', 'fedcba9876543210'], True),
+                    (['0123456789abcdef', '0123456789ABCDEF'], False),
+                    (['0123456789abcdef', 'fedcba9876543210', '1111111111111111'], False)):
+        cmd = [sys.executable, HERE / 'launch.py', '--help']
+        for ident in ids:
+            cmd += ['--ribbon-id', ident]
+        run = subprocess.run(cmd, capture_output=True, cwd=root)
+        assert run.returncode == (0 if ok else 2), run.stderr
     assert ribbon_id('1234567890abcDeF') == '1234567890ABCDEF'
     for invalid in ('0'*16, 'f'*16, '0x1234567890abcd', '123', 'ABCDEF'*3):
         try:
@@ -92,8 +102,9 @@ def test_helpers(root):
     assert rows[0]['stage1'] == 'ABCDEF1234567890'
     assert rows[0]['base_id'] == '0000000000001234'
     assert rows[0]['ribbon_id'] == rows[0]['stage1'] and not rows[1]['ribbon_id']
+    assert rows[0]['ribbon_id_2'] == rows[0]['stage2'] and not rows[1]['ribbon_id_2']
     assert rows[1]['gpu'] == '1' and rows[1]['top'] == ''
-    print('Profile, five cues, cooldown, fade, toggles, bounded reports, texture selection, LED pixels and binding fallback passed.')
+    print('Profile, five cues, cooldown, fade, toggles, bounded reports, dual LED selection, home hold, away restraint, preset colors and binding fallback passed.')
 
 
 def main():

@@ -4,22 +4,22 @@ export const cues = {
   live:     {name:'Live play',    hue:0xff681c, house:.8,  energy:.24, ice:1,    projection:0, beams:.02},
   pressure: {name:'Pressure',     hue:0xff9e33, house:.85, energy:.72, ice:1,    projection:0, beams:.08, seconds:2.3},
   power:    {name:'Power play',   hue:0xff1826, house:.66, energy:.65, ice:1,    projection:0, beams:.12},
-  home:     {name:'Home goal',    hue:0xff580e, house:.64, energy:1,   ice:.92,  projection:0, beams:.88, seconds:8.1},
-  away:     {name:'Away goal',    hue:0x4d9eff, house:.63, energy:.45, ice:.98,  projection:0, beams:.18, seconds:5.1},
+  home:     {name:'Home goal',    hue:0xff580e, house:.78, energy:1,   ice:.96,  projection:0, beams:.45, seconds:8.1},
+  away:     {name:'Away goal',    hue:0x4d9eff, house:.77, energy:.31, ice:1,    projection:0, beams:.02, seconds:5.1},
   break:    {name:'Intermission', hue:0xff4086, house:.40, energy:.80, ice:.54,  projection:1, beams:.66},
   intro:    {name:'Team intro',   hue:0xff651c, house:.21, energy:.95, ice:.34,  projection:1, beams:1}
 };
-export const sequence=[['intro',6],['live',4],['pressure',2.3],['power',5],['home',8.1],['live',3],['away',5.1],['break',6],['live',3]];
+export const sequence=[['intro',6],['live',4],['pressure',2.3],['power',5],['home',8.1],['power',5],['away',5.1],['live',3],['break',6]];
 export let length = sequence.reduce((v,[,d])=>v+d,0);
 export const clamp=(v,l=0,h=1)=>Math.min(h,Math.max(v,l));
 export function smooth(x){x=clamp(x);return x*x*(3-2*x)}
 export function atTime(t){
   t=((t%length)+length)%length;
-  for(const [key,duration] of sequence){
-    if(t<duration-1e-8) return {key,elapsed:t,duration};
+  for(const [index,[key,duration]] of sequence.entries()){
+    if(t<duration-1e-8) return {key,index,elapsed:t,duration};
     t-=duration;
   }
-  return {key:'intro',elapsed:0,duration:6};
+  return {key:'intro',index:0,elapsed:0,duration:sequence[0][1]};
 }
 export function sample(key,elapsed,hold=false) {
   let preset=cues[key], end=preset.seconds;

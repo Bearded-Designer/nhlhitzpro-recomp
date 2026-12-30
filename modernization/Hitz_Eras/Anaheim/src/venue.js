@@ -1,4 +1,5 @@
 import * as T from 'three';
+import photoCamera from './anaheim-camera.json';
 import {clamp} from './cues.js';
 import {createRink} from './rink.js';
 import {createBowl} from './bowl.js';
@@ -73,8 +74,10 @@ export function createVenue(canvas){
   scene.add(sky,key);
   const bowl=createBowl(scene),rink=createRink(scene);
   const display=createDisplay(scene,bowl.ribbons),spots=createSpots(scene);
+  // One auxiliary view serves all four screens, avoiding recursive filming.
+  const boardCam=new T.PerspectiveCamera(39,16/9,.1,180);
   const mirror=new T.PerspectiveCamera(), vp=new T.Matrix4(),target=new T.WebGLRenderTarget(640,360);
-  let width=0,height=0,view,angle,pitch,zoom,fit;
+  let width=0,height=0,view,angle,pitch,zoom,fit,matched;
   function fitCapture(data){
     const valid=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
     if(data?.schema!=='anaheim.camera.v1'|| !valid(data.position,3)||!valid(data.quaternion,4)||
@@ -82,7 +85,7 @@ export function createVenue(canvas){
       Math.abs(Math.hypot(...data.quaternion)-1)>.002||!Number.isFinite(data.aspect)||
       data.aspect<.25||data.aspect>5||!Number.isFinite(data.fov)||data.fov<1||data.fov>155)
       throw Error('Choose a valid Anaheim camera fit JSON.');
-    fit=data;preset('matched');
+    matched=data;preset('matched');
   }
   function fitSize(){
     canvas.style.width=canvas.style.height='';
@@ -94,7 +97,7 @@ export function createVenue(canvas){
     }
   }
   function preset(id){
-    view=presets[id];
+    view=presets[id];fit=id==='photo'?photoCamera:matched;
     angle=view?view[0]*Math.PI/180:0;pitch=0;zoom=1;
     fitSize();
   }
@@ -114,6 +117,9 @@ export function createVenue(canvas){
       target.setSize(Math.min(800,Math.ceil(w*.55)),Math.min(480,Math.ceil(h*.55)));
       cam.aspect=w/h;
     }
+    // The estimated seat lies inside the simplified seating mesh. Clip just
+    // the foreground rows for this upper-bowl view, never for rinkside.
+    cam.near=!view && fit.position[1]>15 && Math.abs(fit.position[2])>53 ? 9 : .08;
     if(!view){
       cam.position.fromArray(fit.position);
       cam.quaternion.fromArray(fit.quaternion).normalize();
@@ -132,8 +138,17 @@ export function createVenue(canvas){
   }
   function render(f,score,reflect){
     project();
-    bowl.update(f);display(f,score);spots(f);
+    bowl.update(f);display.update(f,score);spots(f);
     sky.intensity=1.05*f.house;key.intensity=.9*f.house;
+    if(f.main==='power'){
+      boardCam.position.set(18,10,15);
+      boardCam.lookAt(0,1,20+4*Math.sin(.4*f.time));
+      f.reflection=null;f.reflectionVP=vp;
+      rink.update(f);
+      display.group.visible=false;
+      renderer.setRenderTarget(display.feed);renderer.render(scene,boardCam);
+      renderer.setRenderTarget(null);display.group.visible=true;
+    }
     if(reflect){
       mirror.copy(cam);
       mirror.position.y*=-1;

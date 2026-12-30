@@ -39,14 +39,14 @@ static void select_home(const char *request, const char *mode, const char *repor
 static void check_report(void)
 {
     static const Nv2aVertex triangle[] = {{9, -3}, {4, 7}, {35, 8}};
-    static const uint64_t ids[] = { 0x1234ULL, 0, 0xABCDEF1234567890ULL, 0, 0 };
+    static const uint64_t ids[] = { 0x1234ULL, 0, 0xABCDEF1234567890ULL, 0x0102030405060708ULL, 0 };
     int i;
     ana_request();
     assert(!ana_recording);
     ana_flip(10, 0);
     assert(ana_recording);
-    ana_draw(ids, 3, triangle, 640, 480, 1, 1, 0, ids[2]);
-    for (i = 0; i < ANA_LIMIT; i++) ana_draw(ids, 6, NULL, 640, 480, 1, 0, 1, 0);
+    ana_draw(ids, 3, triangle, 640, 480, 1, 1, 0, ids[2], ids[3]);
+    for (i = 0; i < ANA_LIMIT; i++) ana_draw(ids, 6, NULL, 640, 480, 1, 0, 1, 0, 0);
     ana_flip(11, 100);
     assert(!ana_recording && !ana_count);
     /* Simulate an identical filename. The first CSV must survive. */
@@ -63,7 +63,7 @@ int main(void)
     ar_start();
     select_home("v1,0,30,0", "show", "1");
     if (!strcmp(getenv("NHL_ERAS_FX"), "off")) {
-        assert(!ar_ready && !ana_profile && !ana_reports && !ana_target);
+        assert(!ar_ready && !ana_profile && !ana_reports && !ana_mapped());
         ana_request();
         assert(!ana_pending);
         return 0;
@@ -105,6 +105,12 @@ int main(void)
     ana_constants(v, tick + 350, 0);
     assert(!v[3]);
     ar_lights = 1;
+    ana_constants(v, tick + 350, 0);
+    assert(v[6] == 1.f);
+    ana_constants(v, tick + 6075, 0);
+    assert(v[6] == 1.f);
+    ana_constants(v, tick + 7100, 0);
+    assert(v[6] > .48f && v[6] < .51f);
     ana_constants(v, tick + 8100, 0);
     assert(!v[6] && v[3] == 1);
     ana_constants(v, tick + 33500, 0);
@@ -116,14 +122,14 @@ int main(void)
     ana_constants(v, tick + 50000, 0);
     assert(v[7] == ANA_REDUCED && !v[4] && v[3] == 1 && !ana_reports);
     select_home("v1,30,0,0", "show", "1");
-    assert(!ana_profile && !ana_reports && !ana_target);
+    assert(!ana_profile && !ana_reports && !ana_mapped());
     ar_constants(baseline, tick);
     ana_constants(v, tick, 0);
     assert(!memcmp(v, baseline, sizeof v));
     select_home("v1,52,59,1", "show", "1");
-    assert(!ana_profile && !ana_reports && !ana_target);
+    assert(!ana_profile && !ana_reports && !ana_mapped());
     select_home("v1,0,30,0", NULL, "1");
-    assert(!ana_profile && !ana_reports && !ana_target);
+    assert(!ana_profile && !ana_reports && !ana_mapped());
     select_home("v1,0,30,0", "show", "1");
     assert(ana_reports);
     ana_load_lights("bad");
@@ -133,9 +139,17 @@ int main(void)
     tick += 70000;
     ar_event(5, tick);
     ana_constants(v, tick + 350, 0);
-    assert(v[5] == -(float)(0x1d6ca8 + 1) && v[6] > .54f && v[6] < .57f);
+    assert(v[5] == -(float)(0x1d6ca8 + 1) && v[6] > .59f && v[6] < .61f);
     ana_constants(v, tick + 4500, 0);
     assert(!v[6] && v[5] == -(float)(0xff580e + 1));
+    /* A newly read visiting PA call clears stale home lighting immediately.
+       Both imported tints are available, but only the live one goes to ribbons. */
+    tick += 9000;
+    ar_event(5, tick);
+    ar_event(4, tick + 1000);
+    ana_constants(v, tick + 1350, 0);
+    assert(!v[6] && v[2] > .9f);
+    assert(v[5] == -(float)(0xff580e + 1) && v[1] == -(float)(0x4d9eff + 1));
     ana_load_lights(NULL);
     check_report();
     test_ribbon();

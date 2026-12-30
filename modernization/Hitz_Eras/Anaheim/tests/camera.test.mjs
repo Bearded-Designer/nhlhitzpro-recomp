@@ -45,3 +45,13 @@ assert.equal(fit(W,H,top,54).valid,true);
 const jitter=pts.map(([x,y],i)=>[x+Math.sin(i),y+Math.cos(i)]);
 assert.ok(fit(W,H,jitter).data.rmsPx<2);
 console.log('Camera fit passed exact, side, oblique, overhead, fixed lens, noisy and degenerate cases.');
+
+// Reproduce the upper-bowl preset from coordinates alone, without the photo.
+const upper=JSON.parse(readFileSync(new URL('../src/anaheim-camera.json', import.meta.url)));
+const result=fit(upper.width,upper.height,upper.points);
+assert.ok(result.valid);
+assert.ok(result.data.rmsPx<.2 && result.data.checkPx<.4);
+assert.ok(norm(diff(result.data.position,upper.position))<1e-5);
+assert.ok(norm(diff(result.data.quaternion,upper.quaternion))<1e-5);
+assert.ok(Math.abs(result.data.fov-upper.fov)<1e-5);
+console.log('ANA_01_Bowl fitted camera reproduced.');

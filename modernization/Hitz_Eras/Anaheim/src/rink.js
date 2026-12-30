@@ -89,6 +89,12 @@ function makeProjection() {
   drawMask(c);
   return texture(c);
 }
+function introWordmark() {
+  // A single small alpha map. The two ends of the ice read from opposite seats.
+  const c = canvas(1024, 160);
+  type(c, 'A N A H E I M', 512, 80, 876, 135, '#fff');
+  return texture(c);
+}
 function dot(c, x, z) {
   circle(c, x, z, FT, null, .05, RED);
   c.save(); c.beginPath(); c.arc(x, z, FT - .03, 0, TAU); c.clip();
@@ -170,7 +176,8 @@ function iceSurface(outline) {
       uPaint:{value:icePaint()}, uMask:{value:makeProjection()},
       uScreen:{value:null}, uVP:{value:new THREE.Matrix4()}, uMirror:{value:0},
       uTime:{value:0}, uWash:{value:new THREE.Color()}, uEnergy:{value:.24},
-      uIce:{value:1}, uProjection:{value:0}
+      uIce:{value:1}, uProjection:{value:0}, uIntroType:{value:introWordmark()},
+      uIntro:{value:false}, uLocalTime:{value:0}, uSpot:{value:0}
     },
     vertexShader:`
       varying vec3 vWorld;
@@ -179,9 +186,10 @@ function iceSurface(outline) {
         gl_Position = projectionMatrix * viewMatrix * vec4(vWorld,1.);
       }`,
     fragmentShader:`
-      uniform sampler2D uPaint, uMask, uScreen;
+      uniform sampler2D uPaint, uMask, uScreen, uIntroType;
       uniform mat4 uVP;
-      uniform float uTime, uEnergy, uIce, uProjection, uMirror;
+      uniform float uTime, uEnergy, uIce, uProjection, uMirror, uLocalTime, uSpot;
+      uniform bool uIntro;
       uniform vec3 uWash;
       varying vec3 vWorld;
 
@@ -189,6 +197,69 @@ function iceSurface(outline) {
         vec3 p3 = fract(vec3(p.xyx) * .1031);
         p3 += dot(p3, p3.yzx + 33.33);
         return fract((p3.x + p3.y)*p3.z);
+      }
+
+      float stripe(float distanceToLine, float width, float feather) {
+        return 1.-smoothstep(width, width+feather, abs(distanceToLine));
+      }
+
+      // ANA-CLIP-02, 7.10 s and ANA_08. Anchor each rotating pool to a real
+      // dot. The caller fades the four rings independently of the ribbon LEDs.
+      vec3 introLight(vec2 p) {
+        vec2 end = vec2(p.x*sign(p.y),abs(p.y));
+        vec2 delta = abs(end)-vec2(6.7056,21.0312);
+        float radius = length(delta);
+        float t = uLocalTime;
+        float theta = atan(delta.y,delta.x+1.e-5);
+        float phase = theta + 1.05*t + .08*radius;
+        vec3 spectrum = .5+.5*cos(phase+vec3(.1,-2.1,2.1));
+        vec3 prism = spectrum*spectrum;
+        float fill = 1.-smoothstep(2.75,3.2,radius);
+        float lamp = smoothstep(.32,.95,cos(phase*3.+radius*.36));
+        float ring = stripe(radius-4.572,.1,.15) + stripe(radius-3.95,.035,.13);
+        float arcs = stripe(radius-3.45,.11,.12)*smoothstep(-.54,.1,cos(2.*phase));
+        vec3 light = (.24+prism*.64)*fill*(.46+.62*lamp);
+        light += vec3(.96,.9,.88)*(.56*ring+.72*arcs);
+        light += (.13+.36*prism)*stripe(radius-4.22,.12,.68);
+        // The lines connecting the four circles travel across the ice, while
+        // the rings and city lettering remain fixed to the playing surface.
+        float sweep = end.y + .51*abs(end.x) - 2.6*sin(t*.74+end.x*.14);
+        float bands = stripe(sweep-18.,.24,.29)+stripe(sweep-28.,.68,.57);
+        light += (1.-fill)*bands*mix(vec3(.76,.12,.02),prism,.69)*.78;
+        float center = length(p);
+        light += vec3(.96,.21,.02) * stripe(center-4.54,.2,.42);
+        light += vec3(.33,.19,.09)*(1.-smoothstep(4.,6.5,center));
+        vec2 uv = vec2(end.x,10.8-end.y)/vec2(20.,3.45)+.5;
+        float letters = texture2D(uIntroType,clamp(uv,0.,1.)).a;
+        float orange = smoothstep(.5,.9,cos(.47*end.x-1.6*t));
+        light += letters*mix(vec3(.91,.82,.68),vec3(1.,.16,.01),orange);
+        return light + uWash*.08;
+      }
+
+      // ANA-CLIP-01, 9.00–9.50 s and ANA_07. A soft diagonal color change
+      // crosses the end lines behind our original, stationary mask.
+      vec3 breakLight(vec2 p) {
+        float t = uLocalTime;
+        // Hold each palette for two seconds. The half-second sweep echoes
+        // the two observed phone frames without assuming a game-clock cue.
+        float phase = mod(t,5.);
+        float wipe = mix(1.32,-1.32,smoothstep(2.,2.5,phase)-smoothstep(4.5,5.,phase));
+        float cold = smoothstep(-.24,.24,p.y*.029+p.x*.017-wipe);
+        vec3 base = mix(vec3(.88,.025,.034),vec3(.032,.14,.93),cold);
+        vec3 trim = mix(vec3(1.,.35,.025),vec3(.67,.89,1.),cold);
+        float lane = abs(p.y)-abs(p.x)*.66;
+        float slide = lane+1.26*sin(t*1.26);
+        float wing = stripe(slide-15.,1.82,.27)+stripe(slide-21.5,1.2,.25);
+        float accent = stripe(slide-18.55,.22,.22)+stripe(slide-23.96,.42,.24);
+        float edge = stripe(abs(p.x)-11.8,.24,.17);
+        float glow = 1.-smoothstep(.03,.45,abs(p.y*.029+p.x*.017-wipe));
+        vec3 light = base*(.51+.26*wing) + trim*(.57*accent+.18*edge+.26*glow);
+        vec2 uv = vec2(p.x,-p.y)/vec2(28.,33.)+.5;
+        vec4 mask = texture2D(uMask,clamp(uv,0.,1.));
+        float ink = 1.-smoothstep(.03,.36,mask.r);
+        vec3 art = mask.rgb*mix(vec3(1.,.91,.82),vec3(.77,.94,1.),cold);
+        art += ink*base*.033;
+        return mix(light,art,mask.a);
       }
 
       void main() {
@@ -203,7 +274,25 @@ function iceSurface(outline) {
         vec3 color = albedo*ao*(.92+.08*pools+.038*noise)*uIce;
         float rim = 1. - smoothstep(0.,4.,edge);
         float sweep = pow(.5+.5*sin(.29*p.y + uTime*1.45 + p.x*.24),3.);
-        color += uWash*uEnergy*(.03+.24*rim)*(.36+.64*sweep);
+        // Keep live ice neutral, with any moving color spill close to the boards.
+        color += uWash*uEnergy*(.003+.082*rim)*(.36+.64*sweep);
+        if (uProjection > .001) {
+          vec3 light = uIntro ? introLight(p) : breakLight(p);
+          // Keep the ice paint and skate wear visible through the projection.
+          vec3 projected = color*.21 + light*(.6+.38*albedo)*ao*(1.+.046*noise);
+          color = mix(color,projected,uProjection);
+        }
+        // ANA-01, 06:06 elapsed. Preview a soft, warm oval by the glass.
+        // This is a lighting path, independent of any skater positions.
+        if (uSpot > .001) {
+          vec2 delta = (p-vec2(-9.45,13.+3.25*sin(uTime*.57)))/vec2(1.8,2.8);
+          float r = length(delta);
+          float pool = (1.-smoothstep(.37,1.08,r))+.22*(1.-smoothstep(.3,1.65,r));
+          color *= 1.-uSpot*.073;
+          color += uSpot*pool*vec3(.34,.24,.125)*(.33+.67*albedo);
+        }
+        // Reflections follow the viewing angle independently of light painted
+        // on the ice. Draw them last so they remain visible across the mask.
         if (uMirror > .5) {
           vec4 h = uVP*vec4(vWorld,1.);
           vec2 uv = .5+.5*h.xy/h.w;
@@ -218,17 +307,6 @@ function iceSurface(outline) {
           float fresnel = pow(1.-angle,2.);
           float k = (.067+.23*fresnel+.13*(1.-uIce)) * (.87+.24*noise);
           color = color * (1.-.42*k) + min(reflectance,vec3(2.)) * k * 1.45;
-        }
-        if (uProjection > .001) {
-          vec2 q = vec2(p.x,-p.y)/24. + .5;
-          vec4 logo = texture2D(uMask,clamp(q,0.,1.));
-          logo.a *= 1.-step(.5,max(abs(q.x-.5),abs(q.y-.5)));
-          float radial = length(p);
-          float halo = 1.-smoothstep(9.,19.,radial);
-          float pulse = .6+.4*cos(1.6*uTime-radial*.6);
-          color *= 1.-.64*uProjection;
-          color += uProjection*uWash*(.24*halo + .18*pulse);
-          color = mix(color,logo.rgb * (albedo*.58+.75), .88*uProjection*logo.a);
         }
         gl_FragColor = vec4(color,1.);
         #include <tonemapping_fragment>
@@ -441,7 +519,10 @@ export function createRink(scene) {
     u.uWash.value.copy(f.wash);
     u.uIce.value=f.ice;
     u.uEnergy.value=f.energy;
-    u.uProjection.value=f.projection;
+    u.uIntro.value=f.projectionMode==='intro';
+    u.uProjection.value=u.uIntro.value || f.projectionMode==='break' ? f.projection : 0;
+    u.uLocalTime.value=f.motion ? f.projectionTime ?? 0 : 0;
+    u.uSpot.value=f.spot ?? 0;
     u.uMirror.value=f.reflection && f.reflectionVP ? 1 : 0;
     if (u.uMirror.value) {
       u.uScreen.value=f.reflection;

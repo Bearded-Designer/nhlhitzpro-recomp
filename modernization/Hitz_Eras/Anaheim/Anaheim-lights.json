@@ -27,17 +27,17 @@
     },
     "home": {
       "color": "#ff580e",
-      "house": 0.64,
+      "house": 0.78,
       "energy": 1,
-      "beams": 0.88,
+      "beams": 0.45,
       "speed": 1,
       "duration": 8.1
     },
     "away": {
       "color": "#4d9eff",
-      "house": 0.63,
-      "energy": 0.45,
-      "beams": 0.18,
+      "house": 0.77,
+      "energy": 0.31,
+      "beams": 0.02,
       "speed": 1,
       "duration": 5.1
     },

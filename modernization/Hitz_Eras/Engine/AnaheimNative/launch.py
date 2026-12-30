@@ -88,13 +88,15 @@ def main():
                    help='Use a softer stationary Anaheim pattern.')
     p.add_argument('--cues', type=Path, metavar='LIGHTS_JSON',
                    help='Use colors and event lighting envelopes from the 3D preview.')
-    p.add_argument('--ribbon-id', type=ribbon_id, metavar='HEX16',
-                   help='Animate one confirmed dedicated horizontal strip by original pixel ID.')
+    p.add_argument('--ribbon-id', type=ribbon_id, action='append', default=[], metavar='HEX16',
+                   help='Light a measured ribbon by pixel ID. Repeat once for a second strip.')
     p.add_argument('--draw-report', action='store_true',
                    help='Enable one local draw metadata report per F9 press.')
     p.add_argument('--export-patch', type=Path, metavar='FILE',
                    help='Write a new combined patch only, without starting the game.')
     opts, rest = p.parse_known_args()
+    if len(opts.ribbon_id) > 2 or len(set(opts.ribbon_id)) != len(opts.ribbon_id):
+        p.error('Supply up to two distinct measured ribbon IDs.')
     if opts.export_patch:
         if rest or opts.cues:
             p.error('--export-patch takes only a new file path.')
@@ -120,9 +122,10 @@ def main():
     # the picker, verified game staging, table rollback and restart logic stay shared.
     build_f1.HERE = HERE
     os.environ['NHL_ERAS_ANAHEIM'] = 'reduced' if opts.reduced_motion else 'show'
-    os.environ.pop('NHL_ERAS_RIBBON', None)
-    if opts.ribbon_id:
-        os.environ['NHL_ERAS_RIBBON'] = opts.ribbon_id
+    for i, key in enumerate(('NHL_ERAS_RIBBON', 'NHL_ERAS_RIBBON_2')):
+        os.environ.pop(key, None)
+        if i < len(opts.ribbon_id):
+            os.environ[key] = opts.ribbon_id[i]
     os.environ['NHL_ERAS_DRAW_REPORT'] = '1' if opts.draw_report else '0'
     sys.argv[1:] = ['--native', *rest]
     play_eras.main()

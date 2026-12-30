@@ -35,15 +35,20 @@ function atlasTexture(width,height,draw) {
 }
 
 function stands(random) {
-  const cloths = ['#4a515d','#283144','#f0762d','#203754','#fff4ea','#e95e22','#171f33','#d54807',
+  const cloths = ['#4a515d','#283144','#c9d6e7','#203754','#fff4ea','#3a3131','#171f33','#d54807',
     '#304c62','#f47026','#edf3ff','#52485f','#24262a','#f0631f','#53515c','#2e3b44','#222c3b'];
   const hair = ['#19151a','#43302c','#271d21','#996038','#dac6a2','#594644'];
   const skin = ['#e1ac8c','#edad8d','#9f6851','#dda07d','#f7bf9e','#805242','#cd8f74'];
   const pick = list => list[Math.floor(random()*list.length)];
-  return atlasTexture(1024,2048,c=>{
+  // Seated and cheering poses share the same uniform and face. Leave headroom
+  // above both poses so the arms can change without moving the rest of the seat.
+  return atlasTexture(2048,2048,c=>{
     for(let s=0;s<64;s++) {
       c.save();
-      c.translate((s%8)*128, Math.floor(s/8)*256);
+      const x0=(s%8)*128, y0=Math.floor(s/8)*256;
+      c.translate(x0, y0+64);
+      c.scale(1,.75);
+      let jersey, hand;
       function ellipse(x,y,w,h,col) {
         c.beginPath(); c.ellipse(x,y,w,h,0,0,TAU);
         c.fillStyle=col; c.fill();
@@ -59,6 +64,7 @@ function stands(random) {
       rect(4,157,10,83,4,'#555767'); rect(114,157,10,83,4,'#555767');
       if(s>=6) {
         const shirt=pick(cloths), head=pick(skin), top=pick(hair);
+        jersey=shirt; hand=head;
         const badge = random()<.5 ? '#e7e5dd' : '#272228';
         const lean=3+random()*23, cx=56+random()*16;
         rect(18,169,41,83,17,'#222a35'); rect(69,169,41,83,17,'#202632');
@@ -95,6 +101,20 @@ function stands(random) {
       c.globalCompositeOperation='source-atop'; c.fillStyle=grad;
       c.fillRect(0,0,128,256);
       c.restore();
+      c.drawImage(c.canvas,x0,y0,128,256,x0+1024,y0,128,256);
+      if(jersey){
+        c.save(); c.translate(x0+1024,y0);
+        for(const side of [-1,1]) {
+          if(s%3 && side!==(s%2 ? 1 : -1)) continue;
+          const ax=64+side*(40+s%10), ay=47+7*((s+side)%4);
+          c.strokeStyle=jersey; c.lineWidth=20; c.lineCap='round';
+          c.beginPath(); c.moveTo(64+side*36,139);
+          c.lineTo(64+side*50,91); c.lineTo(ax,ay+9); c.stroke();
+          rect(ax-10,ay+20,20,6,1,'#efe3c9');
+          ellipse(ax,ay,10,10,hand);
+        }
+        c.restore();
+      }
     }
   });
 }
@@ -102,24 +122,25 @@ function stands(random) {
 function signage() {
   return atlasTexture(2048,768,c=>{
     c.textAlign='center';
-    c.font='900 170px Georgia, serif'; c.fillStyle='#ff3321';
-    c.fillText('HONDA',676,170);
+    c.shadowColor='#ed2632'; c.shadowBlur=19;
+    c.font='900 170px Georgia, serif'; c.fillStyle='#ff1d35';
+    c.fillText('HONDA',680,178,805);
+    c.shadowColor='#ffffff'; c.shadowBlur=7;
     c.font="700 156px 'Barlow', sans-serif"; c.fillStyle='#fff9eb';
-    c.fillText('Center',1375,170);
-    c.font="700 58px 'Barlow Condensed', sans-serif";
+    c.fillText('Center',1380,178,540);
+    c.shadowBlur=0;
+    // Original type and trim, grouped as in ANA_01_Bowl and ANA_04_Rafters.
     for(let i=0;i<4;i++) {
       c.save(); c.translate(512*i+256,256);
-      c.beginPath(); c.moveTo(-185,3); c.lineTo(185,3); c.lineTo(185,416);
-      c.lineTo(0,508); c.lineTo(-185,416); c.closePath(); c.clip();
-      c.fillStyle=['#71425f','#1b3946','#262531','#1a2029'][i]; c.fillRect(-190,0,380,512);
-      c.fillStyle=['#86c5c4','#86c5c4','#ee922a','#fd792e'][i];
-      c.fillRect(-190,5,380,22);
-      c.fillRect(-190,408,380,13);
-      c.fillRect(-190,385,380,9);
-      c.fillStyle='#fff6e9'; c.font="800 50px 'Barlow Condensed', sans-serif";
-      c.fillText(['KARIYA','SELANNE','NIEDERMAYER','CHAMPIONS'][i],0,109,342);
-      c.font="900 244px 'Barlow Condensed', sans-serif";
-      c.fillText(['9','8','27','2007'][i],0,333,335);
+      const text=i===0?'#29212b':'#e7deca', trim=i===0?'#755660':'#635643';
+      c.fillStyle=trim; c.fillRect(-203,3,406,505);
+      c.fillStyle=i===0?'#d9cebd':'#201f23'; c.fillRect(-194,10,388,490);
+      c.strokeStyle=trim;c.lineWidth=4;c.strokeRect(-179,24,358,462);
+      c.fillStyle=text; c.font="800 52px 'Barlow Condensed', sans-serif";
+      c.fillText(['KARIYA','SELANNE','NIEDERMAYER','CHAMPIONS'][i],0,106,322);
+      c.font="900 302px 'Barlow Condensed', sans-serif";
+      c.fillText(['9','8','27','2007'][i],0,375,314);
+      c.font="800 35px 'Barlow Condensed', sans-serif"; c.fillText('ANAHEIM',0,448);
       c.restore();
     }
   });
@@ -200,24 +221,33 @@ function lit(uniforms,part,atlas=null) {
       attribute vec3 color;
       #ifdef FANS
       attribute vec3 seat;
+      uniform float reaction, goalTime;
       #endif
       varying vec3 tint;
       varying vec2 st;
       void main(){
         vec3 pt=position;
+        st=uv;
         #ifdef FANS
           vec2 view=cameraPosition.xz-seat.xy;
           vec2 edge=vec2(view.y,-view.x)/max(.01,length(view));
           pt.xz=seat.xy+edge*seat.z;
-          // A little rising movement sweeps through the seats as the wash builds.
+          // ANA-01 at 06:04 vs 06:36. Different seats take different times
+          // to stand. These delays are for the demo, not broadcast timings.
           float top=step(.5,fract(uv.y*8.));
-          float cheer=smoothstep(.44,1.,energy)*(.5+.5*sin(phase*6.+dot(uv,vec2(0.,34.))+seat.x));
-          pt.y+=top*cheer*.18;
+          float selection=fract(sin(dot(seat.xy,vec2(6.71,4.11)))*1478.);
+          float delay=.08+.78*fract(selection*12.13);
+          float lift=smoothstep(delay,delay+.42,goalTime)*reaction*step(selection,.72);
+          if(uv.y>.875 && uv.x<.75) lift=0.;
+          float arm=step(selection,.36)*step(.53,lift);
+          float sway=.052*sin(phase*6.+selection*50.);
+          pt.y+=top*(.40+lift*(.37+sway));
+          if(position.y<9.6) pt.y=min(pt.y,9.26);
+          st.x=(uv.x+arm)*.5;
         #endif
         vec4 mvPosition=modelViewMatrix*vec4(pt,1.);
         gl_Position=projectionMatrix*mvPosition;
         #include <fog_vertex>
-        st=uv;
         float a=atan(position.z*.71,position.x+.0001);
         float y=position.y;
         float sec=.5+.5*cos(9.*a+.28*y+phase);
@@ -227,17 +257,28 @@ function lit(uniforms,part,atlas=null) {
         float led=exp(-.38*abs(y-9.6))+exp(-.33*abs(y-14.4));
         vec3 cold=vec3(.81,.9,1.);
         #ifdef TRUSS
-          tint=color*(cold*(.24+.51*house)+wash*(.13+5.7*energy*(.43+pool)))
-               +wash*energy*energy*(.19+.46*pool);
+          // Keep the depth of the roof visible through the coloured light.
+          float topShade=1.-.68*smoothstep(28.,34.,y);
+          float accent=energy*energy*(.16+pool);
+          tint=topShade*(color*(vec3(.75,.98,.94)*(.12+.54*house)+wash*accent*2.4)
+                   +wash*accent*.093);
         #elif defined(LAMP)
-          tint=color*(.56+.44*house+wash*energy*.72);
+          tint=color*(.13+.91*house+wash*energy*.39);
         #elif defined(SIGN)
           tint=color*(.73+.65*house);
+          if(st.y>.666 && position.y<28.2 && abs(position.z)>60.) tint*=2.1;
         #else
-          vec3 spot=vec3(.72,.84,1.)*(1.-energy)+wash*energy*2.4;
-          tint=color*(cold*(.04+house*(.2+.39*near-.152*upper))+
-           spot*pool*(.19+.69*energy)+wash*(.065+energy*.85)*(.11+led*.45+near*.70));
-          tint+=wash*energy*(.05*pool+.008*led);
+          // Small white spotlights against a dim upper bowl, with most of
+          // the warm spill in the lower seats (ANA_04_Rafters, ANA_06_Crowd).
+          float beam=pow(.5+.5*cos(12.*a-.19*y-.7*phase),16.);
+          beam*=pow(.5+.5*cos(.5*y+5.*a+.56*phase),3.);
+          float falloff=1.-smoothstep(24.,31.,y);
+          vec3 spot=vec3(.72,.84,1.)*(1.-min(1.,energy))+wash*energy*1.75;
+          tint=color*(cold*(.015+house*(.25+.49*near-.21*upper))+
+            spot*pool*(.09+.61*energy)+wash*energy*(.03+.32*led+.59*near))+
+            wash*energy*(.019*pool+.005*led);
+          tint+=vec3(.79,.94,1.)*beam*(.18+energy*1.16)*(color+.08);
+          tint*=falloff*.94+.06;
         #endif
       }`,
     fragmentShader:`
@@ -248,7 +289,12 @@ function lit(uniforms,part,atlas=null) {
       void main(){
         vec4 col=vec4(tint,1.);
         #ifdef HAS_ATLAS
-          vec4 pixel=texture2D(atlas,st);
+          vec2 uv=st;
+          #ifdef SIGN
+            // The two printed faces of a banner both read from left to right.
+            if(!gl_FrontFacing)uv.x=(floor(st.x*4.)+.5)*.5-st.x;
+          #endif
+          vec4 pixel=texture2D(atlas,uv);
           if(pixel.a<.42) discard;
           col.rgb*=pixel.rgb;
         #endif
@@ -342,10 +388,10 @@ function suites(main,lamp,people,random) {
       const left=Math.floor(random()*8)/8, bot=Math.floor(random()*8)/8;
       people.quad(point(u,32.14,10.37),point(u+.002,32.14,10.37),
         point(u+.002,32.31,11.68),point(u,32.31,11.68),0xffffff,
-        [left,bot,left+.125,bot+.125]);
+        [left+.002,bot+.001,left+.123,bot+.124]);
     }
   }
-  for (const [w,y,h] of [[31.55,9.65,1.17],[35.1,14.36,1.10]]) {
+  for (const [w,y,h] of [[31.55,9.65,.84],[35.1,14.36,.78]]) {
     for(const sign of [-1,1]) {
       lamp.ring(w-.02,y+sign*(h/2+.045),.035,0x768eac);
     }
@@ -353,45 +399,59 @@ function suites(main,lamp,people,random) {
 }
 
 function overhead(truss,main,lamp,signs) {
-  // Corrugated ceiling with suspended steel latticework and gantries.
-  main.ring(48.3,24.48,6.5,0x253343);
-  main.quad(V(-50,30.7,-67),V(50,30.7,-67),V(50,30.7,67),V(-50,30.7,67),0x1c2734);
-  for(let x=-46;x<=46;x+=2) main.beam(V(x,30.4,-65),V(x,30.4,65),.27,0x364453);
-  const teal=0x387b85, back=0x255463;
+  // ANA_01_Bowl, ANA_04_Rafters. A light rear parapet sits below a
+  // recessed, nearly black gallery. The roof deck is higher again.
+  lamp.ring(48.4,24.66,3.43,0x958a86);
+  main.ring(48.6,28.02,8.8,0x0d1822);
+  main.quad(V(-50,36,-67),V(50,36,-67),V(50,36,67),V(-50,36,67),0x1c2734);
+  for(let x=-46;x<=46;x+=2) main.beam(V(x,35.8,-65),V(x,35.8,65),.27,0x364453);
+  const teal=0x367775, back=0x173c40, silver=0x9cabae;
+  // The principal box trusses run from end to end along the central catwalk.
+  for(const x of [-32,-16,-5,5,16,32]) {
+    const span=Math.abs(x)>20?52:60;
+    truss.beam(V(x,30.6,-span),V(x,30.6,span),.32,teal);
+    truss.beam(V(x,35.4,-span),V(x,35.4,span),.34,back);
+    truss.beam(V(x+.24,30.37,-span),V(x+.24,30.37,span),.07,silver);
+    for(let z=-span;z<span;z+=8) {
+      truss.beam(V(x,30.6,z),V(x,35.4,z+4),.19,teal);
+      truss.beam(V(x,35.4,z+4),V(x,30.6,z+8),.19,back);
+      truss.beam(V(x,30.6,z+4),V(x,35.4,z+4),.12,silver);
+    }
+  }
   for(let z=-56;z<=56;z+=8) {
     const half=2*Math.ceil((6+Math.sqrt(44*44-Math.max(0,Math.abs(z)-Z)**2))/2);
-    for(const b of [-1,1]) {
-      truss.beam(V(-half,29.96,z+b*.61),V(half,29.96,z+b*.61),.29,teal);
-      truss.beam(V(-half,26.74,z+b*.61),V(half,26.74,z+b*.61),.32,teal);
-      for(let x=-half;x<half;x+=4) {
-        const h=(x+half)%8===0;
-        truss.beam(V(x,h?26.74:29.96,z+b*.61),V(Math.min(half,x+4),h?29.96:26.74,z+b*.61),.2,b>0?teal:back);
-        if (b>0) truss.beam(V(x,26.74,z+.61),V(x,26.74,z-.61),.19,teal);
-      }
+    truss.beam(V(-half,35.14,z),V(half,35.14,z),.28,back);
+    truss.beam(V(-half,31.66,z),V(half,31.66,z),.25,teal);
+    for(let x=-half;x<half;x+=4) {
+      const h=(x+half)%8===0;
+      truss.beam(V(x,h?31.66:35.14,z),V(Math.min(half,x+4),h?35.14:31.66,z),.2,back);
+    }
+    for(const side of [-1,1]) {
+      truss.beam(V(-5*side,30.6,z),V(5*side,30.6,z+8),.106,silver);
+      truss.beam(V(5*side,30.6,z),V(half*side,30.6,z+4),.218,teal);
+      truss.beam(V(5*side,30.6,z),V(half*side,30.6,z-4),.13,teal);
+      truss.beam(V(2.5*side,30.9,z),V(2.5*side,30.9,z+8),.097,back);
     }
   }
-  for(const x of [-32,-16,0,16,32]) {
-    truss.beam(V(x,26.42,-54),V(x,26.42,54),.32,teal);
-    truss.beam(V(x,29.62,-54),V(x,29.62,54),.22,back);
-    for(let z=-48;z<48;z+=8) {
-      truss.beam(V(x,26.42,z),V(x,29.62,z+4),.19,teal);
-      truss.beam(V(x,29.62,z+4),V(x,26.42,z+8),.19,teal);
-    }
-  }
-  truss.ring(48,26.5,.32,teal);
-  truss.ring(48,29.78,.36,teal);
-  for (let i=0;i<60;i++) {
+  truss.ring(48,28.03,.29,teal);
+  truss.ring(48,31.47,.36,teal);
+  for(let i=0;i<60;i++) {
     const a=i/60, b=(i+1)/60;
-    truss.beam(point(a,48,24.66),point(a,48,30.58),.28,teal);
-    truss.beam(point(a,48,26.6),point(b,48,29.81),.26,back);
+    truss.beam(point(a,48,25.48),point(a,48,35.8),.19,back);
+    truss.beam(point(a,48,31.6),point(b,48,35.77),.23,back);
+    lamp.strip(a-.0005,a+.0005,47.9,27.55,47.9,27.69,0xffdbb0);
+    if(i%2===0) main.strip(a+.001,b-.001,48.04,28.56,48.04,30.45,0x294153);
   }
+
   const sparks=[];
-  for(const [w,y,n] of [[15.8,23.1,40],[27.1,25,44]]) {
-    truss.ring(w,y,.28,0x375a67);
+  for(const [w,y,n] of [[16,26.52,36],[27.1,29.11,40]]) {
+    truss.ring(w,y,.21,0x335b60);
     truss.ring(w,y+.83,.1,0x467d84);
     for(let i=0;i<n;i++) {
       const u=(i+.5)/n;
-      truss.beam(point(u,w,y),point(u,w,26.64),.076,0x42767c);
+      truss.beam(point(u,w,y),point(u,w,31.66),.068,0x738683);
+      // Leave the end-zone banner sightline clear.
+      if (Math.abs(point(u,w,y).x)<8.1) continue;
       const dx=.88/length(w);
       main.strip(u-dx,u+dx,w,y,w-.55,y-.82,0x293745,2);
       for(let j=0;j<3;j++) {
@@ -403,16 +463,17 @@ function overhead(truss,main,lamp,signs) {
   }
   // Articulated suspended speaker stacks, paired on either side of the centre display.
   for(const side of [-1,1]) for(const end of [-1,1]) {
-    const x=16.65*side, z=12.45*end;
+    const x=11.4*side, z=12.45*end;
     const corner=(h,w,r)=>V(x+w*.8+r*side*.6,h,z-w*side*end*.6+r*end*.8);
-    for(const k of [-1,1]) main.beam(corner(26.7,k*.5,0),corner(21.5,k*.73,0),.064,0x5a6471);
-    for(let i=0;i<9;i++) {
-      const h=21.6-i*.47, r=.009*i*i;
+    for(const k of [-1,1]) main.beam(corner(30.66,k*.5,0),corner(24.77,k*.73,0),.064,0x5a6471);
+    for(let i=0;i<12;i++) {
+      const h=24.77-i*.47, r=-.008*i*i;
       const p=k=>corner(h,k*.84,r+.45);
       const q=k=>corner(h-.427,k*.84,r+.45);
       const a=k=>corner(h,k*.84,r-.51);
       const b=k=>corner(h-.427,k*.84,r-.51);
       main.quad(p(-1),p(1),q(1),q(-1),0x12161b);
+      main.beam(p(-1),p(1),.031,0x76808a);
       main.quad(a(-1),a(1),b(1),b(-1),0x252b30);
       main.quad(q(-1),q(1),b(1),b(-1),0x212733);
       for(const k of [-1,1]) main.quad(a(k),p(k),q(k),b(k),0x41495a);
@@ -420,15 +481,20 @@ function overhead(truss,main,lamp,signs) {
   }
   for(const side of [-1,1]) {
     const c=(x,y,z)=>V(-x*side,y,z*side);
-    main.quad(c(-12,20.7,48.9),c(12,20.7,48.9),c(12,24.1,48.9),c(-12,24.1,48.9),0x101620);
-    signs.quad(c(-11.95,20.87,48.86),c(11.95,20.87,48.86),c(11.95,23.97,48.86),c(-11.95,23.97,48.86),0xffffff,[.095,2/3,.907,1]);
-    for(const x of [-10,10]) main.beam(c(x,24,48.93),c(x,26.88,48.93),.19,0x465160);
-    for(let i=0;i<4;i++) {
-      const x=[-19,-14.6,14.6,19][i];
-      const pos=(k,y)=>c(x+k*2.7,y,46.9-.44*Math.abs(x+k*2.7));
-      signs.quad(pos(-1,17.2),pos(1,17.2),pos(1,23.6),pos(-1,23.6),0xffffff,
-        [i/4,0,(i+1)/4,2/3]);
-      for(const k of [-.65,.65]) main.beam(pos(k,23.6),pos(k,26.8),.048,0x485462);
+    // The wall sign sits below the retired numbers and beyond the speakers.
+    main.quad(c(-12,24.9,61.4),c(12,24.9,61.4),c(12,28.2,61.4),c(-12,28.2,61.4),0x101620);
+    signs.quad(c(-11.95,25,61.36),c(11.95,25,61.36),c(11.95,28.1,61.36),c(-11.95,28.1,61.36),0xffffff,[.095,2/3,.907,1]);
+    for(const x of [-10,10]) main.beam(c(x,28,61.43),c(x,31.68,61.43),.16,0x465160);
+    const championship=side===1;
+    for(let i=0;i<3;i++) {
+      // Three rectangular banners, left to right 9, 8, 27. Use the opposite
+      // end for a single championship banner.
+      if(championship && i!==1) continue;
+      const j=championship?3:i;
+      const pos=(k,y)=>c((i-1)*3.55+k*2.08,y,championship?44.7:29.35);
+      signs.quad(pos(-1,25.72),pos(1,25.72),pos(1,30.11),pos(-1,30.11),0xffffff,
+        [j/4,0,(j+1)/4,2/3]);
+      for(const k of [-.65,.65]) main.beam(pos(k,30.1),pos(k,31.69),.048,0x485462);
     }
   }
   return sparks;
@@ -478,6 +544,7 @@ export function createBowl(scene) {
   suites(main,lamp,people,random);
   const sparks=overhead(truss,main,lamp,signs);
   const uniforms={
+    reaction:{value:0},goalTime:{value:0},
     house:{value:.78},phase:{value:0},energy:{value:.24},wash:{value:new T.Color(0xff6725)}
   };
   main.mesh(scene,lit(uniforms,'STRUCTURE'));
@@ -486,12 +553,16 @@ export function createBowl(scene) {
   lamp.mesh(scene,lit(uniforms,'LAMP'));
   signs.mesh(scene,lit(uniforms,'SIGN',signage()));
   halos(scene,sparks,uniforms);
-  const ribbons=[[31.55,9.65,1.17],[35.1,14.36,1.10]].map(([w,y,height])=>({
+  const ribbons=[[31.55,9.65,.84],[35.1,14.36,.78]].map(([w,y,height])=>({
     points:Array.from({length:256},(_,i)=>point(i/256,w,y)),height
   }));
   return {
     ribbons,
-    update({time,motion=1,energy,house,wash}) {
+    update({time,motion=1,energy,house,wash,key,elapsed=0,spot=1}) {
+      // Use the tail of the presentation cue to settle the section. The
+      // lamp intensity slider should not decide whether fans celebrate.
+      uniforms.reaction.value=key==='home' ? (motion && elapsed>1.2 ? spot : 1) : 0;
+      uniforms.goalTime.value=motion?elapsed:2;
       uniforms.phase.value=motion*time*.83;
       uniforms.energy.value=energy;
       uniforms.house.value=house;

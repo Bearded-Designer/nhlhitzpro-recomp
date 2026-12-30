@@ -47,7 +47,8 @@ details{margin-top:18px;padding:13px 15px;font-size:14px}details p{margin-top:10
 </div></section></div>
 <details class="panel"><summary>How to judge a fit</summary>
 <p>Use an uncropped perspective image. Remove black bars first. On side views, choose the first pair from one goal end, then proceed clockwise. The example uses synthetic measurements and a fixed camera.</p>
-<p>All fitting landmarks lie on the ice. The orange outline assumes a 13.44 m square center display between 10.2 and 18.9 m above ice. Its position in the image is a prediction. A good center check alone cannot confirm height, focal length or camera alignment above the ice.</p>
+<p>All fitting landmarks lie on the ice. The orange box represents the estimated outer crown of the center display, 7.9 m wide by 12.64 m deep, from 12.0 to 20.7 m above the ice. Depth is assumed. A close fit on the ice cannot verify the display dimensions.</p>
+<p>For ANA_01_Bowl, the center check used the intersection of the diagonals between opposite neutral-zone dots because the logo center was obscured. This checks the ice plane only.</p>
 <p>The solver assumes square pixels, a centered optical axis and negligible lens distortion. A nearly overhead image needs a known vertical field of view. If the center error is high, check your clicks and the source aspect ratio before using the result.</p>
 </details></main>
 <script id="solver">
@@ -177,7 +178,7 @@ const cameraFit=(()=>{
     if(Math.abs(dot(y,p.t))/length(p.t)>.955&&!fixed)warnings.push('Near overhead. Use the actual camera FOV if known.');
     if(rmsPx>Math.max(2,height*.003))warnings.push('The four dots disagree. Check your clicks and lens setting.');
     if(checkPx!==null&&checkPx>Math.max(4,height*.006))warnings.push('The center check misses the rink logo. Refine the landmarks.');
-    if(!project(p,0,14.55,0))warnings.push('The display is behind the camera. Its outline may be hidden.');
+    if(!project(p,0,16.35,0))warnings.push('The display is behind the camera. Its outline may be hidden.');
     const valid=checkPx!==null&&rmsPx<height*.03&&checkPx<height*.04;
     return {pose:p,valid,data:{schema:'anaheim.camera.v1',width,height,fov,aspect:width/height,
       position,quaternion,rmsPx,checkPx,warnings,lensMode:fixed?'fixed':'estimated',points:points.slice(0,5)}};
@@ -257,11 +258,11 @@ function drawLines(ctx,pose,kind,color,weight){
       poly([[-w,0,m*.3048],[w,0,m*.3048]]);
     }
   }else{
-    const corners=[[-6.72,-6.72],[6.72,-6.72],[6.72,6.72],[-6.72,6.72]];
-    for(const y of [10.2,18.9])poly([...corners,corners[0]].map(([x,z])=>[x,y,z]));
-    for(const [x,z] of corners)poly([[x,10.2,z],[x,18.9,z]]);
+    const corners=[[-3.95,-6.32],[3.95,-6.32],[3.95,6.32],[-3.95,6.32]];
+    for(const y of [12.0,20.7])poly([...corners,corners[0]].map(([x,z])=>[x,y,z]));
+    for(const [x,z] of corners)poly([[x,12.0,z],[x,20.7,z]]);
     ctx.setLineDash([weight*3,weight*3]);
-    poly([[0,0,0],[0,10.2,0]]);
+    poly([[0,0,0],[0,12.0,0]]);
   }
   ctx.restore();
 }

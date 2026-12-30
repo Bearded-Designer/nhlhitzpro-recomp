@@ -1,6 +1,7 @@
 import {Color} from 'three';
 import {setupEditor} from './editor.js';
 import {cues,atTime,length,sample,clamp} from './cues.js';
+import {showScore,clockText,staging} from './presentation.js';
 import {createVenue} from './venue.js';
 
 const $=id=>document.getElementById(id);
@@ -9,7 +10,8 @@ const defaults={intensity:1,led:1,house:1,ice:1};
 const options={...defaults};
 const buttons={};
 let show=false,paused=false,t=0,clock=0,elapsed=0,key='live',total=0,last=0;
-let score={time:'12:38',home:2,away:1};
+let previous='',localTime=0;
+const score={time:'12:38',home:2,away:1};
 const frame={wash:new Color()}, hue=new Color();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params=new URLSearchParams(location.search);
@@ -24,20 +26,28 @@ function update(now){
   const dt=last?Math.min(.5,Math.max(0,(now-last)/1000)):0;
   last=now;
   if(!paused){
-    if(!$('reduce').checked)t+=dt*cues[key].speed;
-    if(['live','power','pressure'].includes(key))clock+=dt;
-    if(show){
-      total=(total+dt)%length;
-      const info=atTime(total);
-      key=info.key;elapsed=info.elapsed;
-    }else elapsed+=dt;
+    if(!$('reduce').checked){
+      const delta=dt*cues[key].speed;
+      t+=delta; localTime+=delta;
+    }
+    if(!show&&['live','power','pressure'].includes(key))clock+=dt;
+    if(show)total=(total+dt)%length;
+    else elapsed+=dt;
   }
   render(dt);
   if(!paused&&!waiting){waiting=true;requestAnimationFrame(update)}
 }
 function render(dt=0,snap=false){
+  const step=show?atTime(total):null;
+  if(step){
+    if(key!==step.key) localTime=$('reduce').checked?0:step.elapsed*cues[step.key].speed;
+    key=step.key;elapsed=step.elapsed;
+  }
   const hold=$('hold').checked&&!show, f=sample(key,elapsed,hold);
+  if(f.key!==key)previous=key;
   key=f.key;elapsed=f.elapsed;
+  const tracks=staging(f,step,previous,localTime,hold);
+  Object.assign(frame,tracks,{elapsed});
   const motion=$('reduce').checked?0:1;
   f.energy=clamp(f.energy*options.intensity,0,1.35);
   f.house=clamp(f.house*options.house,0,1.45);
@@ -45,25 +55,35 @@ function render(dt=0,snap=false){
   f.beams*=options.intensity*(motion?1:.35);
   const factor=snap||paused||frame.key===undefined?1:1-Math.exp(-6*dt);
   for(const k of fields)frame[k]=frame[k]===undefined?f[k]:frame[k]+(f[k]-frame[k])*factor;
+  if(step && f.projection!==0){
+    frame.projection=f.projection;frame.ice=f.ice;
+  }
   // Never leave the mask on the playing surface once the live cue is active.
   if(!f.projection){frame.projection=0;frame.ice=f.ice}
   frame.wash.lerp(hue.setHex(f.hue),factor);frame.time=t;frame.motion=motion;frame.led=options.led;
   if(key!==frame.key||dirty){
     for(const [id,b] of Object.entries(buttons)) b.setAttribute('aria-pressed',String(key===id));
-    if(frame.key!==key){
-      if(show&&key==='intro'){score.home=2;score.away=1;clock=0}
-      if(key==='home'||key==='away')score[key]=(score[key]+1)%100;
-    }
     frame.key=key;editor.changed(key);
     dirty=false;
   }
-  const remaining=758-Math.floor(clock)%759;
-  const time=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');
-  score.time=key==='break'?'0:00':time;
+  score.time=key==='break'?'0:00':clockText(758-Math.floor(clock)%759);
+  score.pp=key==='power';
+  const stats=step?showScore(step.index):score;
+  $('match').hidden=!stats.source;
+  if(stats.source){
+    const situation='P2  '+stats.time+'    ANA  '+stats.home+'   –   '+stats.away+'  TOR';
+    const advantage=stats.pp?'TOR PP  '+stats.advantage:'Even strength';
+    if($('situation').textContent!==situation){
+      $('situation').textContent=situation;
+      $('event').textContent=stats.label;
+      $('advantage').textContent=advantage;
+    }
+  }
+  if(show)$('seek').value=total/length;
   const duration=cues[key].seconds;
   const p=show?total/length:duration&&!hold?clamp(elapsed/duration):0;
   $('progress').style.transform='scaleX('+p+')';
-  venue.render(frame,score,$('reflect').checked);
+  venue.render(frame,stats,$('reflect').checked);
 }
 function playState(){
   $('pause').querySelector('use').setAttribute('href',paused?'#i-play':'#i-pause');
@@ -73,10 +93,16 @@ function playState(){
   $('demo').querySelector('use').setAttribute('href',show?'#i-stop':'#i-play');
   $('demo').querySelector('span').textContent=show?'Stop show':'Run show';
   $('hold').disabled=show;
+  $('seek').hidden=!show;
   request();
 }
 function trigger(id){
-  key=id;elapsed=0;show=false;last=0;
+  previous=key;
+  if((id==='home'||id==='away') && (key!==id||show))score[id]=(score[id]+1)%100;
+  key=id;show=false;last=0;
+  // A paused selection should show the established effect, not its first blank frame.
+  elapsed=paused ? Math.min(1.35,cues[id].duration*.42) : 0;
+  localTime=elapsed;
   playState();
 }
 function setupButtons(){
@@ -87,9 +113,17 @@ function setupButtons(){
     btn.innerHTML='<svg aria-hidden="true"><use href="#i-'+id+'"/></svg><span>'+info.name+'</span>';
     btn.onclick=()=>trigger(id);$('cueList').append(btn);
   });
+  $('seek').oninput=()=>{
+    total=Number($('seek').value)*(length-1e-7);
+    paused=true;last=0;
+    t=$('reduce').checked?0:total;
+    const step=atTime(total);
+    localTime=$('reduce').checked?0:step.elapsed*cues[step.key].speed;
+    playState();
+  };
   $('demo').onclick=()=>{
     $('edit').open=false;
-    show=!show;paused=false;last=0;total=elapsed=clock=0;key=show?'intro':'live';playState();
+    show=!show;paused=false;last=0;previous='';t=total=elapsed=localTime=0;key=show?'intro':'live';playState();
   };
   $('pause').onclick=()=>{paused=!paused;last=0;playState()};
   $('shot').onclick=()=>{
@@ -174,7 +208,11 @@ async function start(){
     $('camera').value=params.get('cam');venue.preset($('camera').value);
   }
   paused=params.get('pause')==='1';
-  if(params.has('time'))t=elapsed=clamp(Number(params.get('time'))||0,0,100);
+  show=params.get('show')==='1';
+  if(params.has('time'))t=elapsed=localTime=clamp(Number(params.get('time'))||0,0,show?length:100);
+  else if(paused&&!show)elapsed=localTime=Math.min(1.35,cues[key].duration*.42);
+  if(show)total=t%length;
+  else if(key==='home'||key==='away')score[key]++;
   render(0,true);$('loading').hidden=true;playState();
   document.addEventListener('visibilitychange',()=>{last=0});
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();paused=true;$('loading').hidden=false;$('loading').textContent='Graphics paused. Reload the preview to reconnect.'});

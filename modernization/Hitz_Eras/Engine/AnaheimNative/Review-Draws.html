@@ -71,7 +71,8 @@ const columns = 'frame,attempts,draw,width,height,triangles,gpu,combiner,depth,b
 let groups = [], files = new Map(), selected = '', preview = '', sample = false, revision = 0;
 function parse(csv) {
   const lines = csv.trim().split(/\r?\n/);
-  if (lines.shift() !== columns || lines.length > 4096) throw Error('Choose an original Anaheim F9 CSV.');
+  const header=lines.shift(), paired=header===columns+',ribbon_id_2';
+  if ((!paired && header !== columns) || lines.length > 4096) throw Error('Choose an original Anaheim F9 CSV.');
   if (!lines.length) throw Error('No draw attempts in this frame. Try F9 during play.');
   const data = new Map();
   let frame, expected;
@@ -80,7 +81,7 @@ function parse(csv) {
     const [f,n,i,w,h,tris,gpu,rc,z,blend] = items.slice(0,10).map(Number);
     const rect = items.slice(10,14);
     const known = rect.every(v => /^-?\d+\.\d+$/.test(v));
-    if (items.length !== 20 || items.slice(0,10).some(v => !/^\d{1,10}$/.test(v)) ||
+    if (items.length !== (paired?21:20) || items.slice(0,10).some(v => !/^\d{1,10}$/.test(v)) ||
         i !== index || !w || !h || n < lines.length || Math.max(gpu,rc,z,blend)>1 ||
         (!known && rect.some(Boolean)) || items.slice(14).some(v=>v&&!/^[A-F0-9]{16}$/.test(v)) ||
         (i && (frame !== f || n !== expected))) throw Error('Unexpected data in row ' + (index+2) + '. Use the unedited CSV.');
@@ -91,7 +92,7 @@ function parse(csv) {
       const group = data.get(id);
       group.draws.push({gpu, z, w, h, rect:known ? rect.map(Number) : null});
       group.tris += tris;
-      if(items[19]===id)group.led++;
+      if(items[19]===id||items[20]===id)group.led++;
       for(const other of new Set(active.filter(v=>v&&v!==id)))
         group.paired.set(other,(group.paired.get(other)||0)+1);
       group.targets.add(w+'×'+h);

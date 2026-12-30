@@ -7,9 +7,9 @@ const BLACK='#090e17', PALE='#fff6e9';
 const themes={
   live:    ['#ff590b','#fc8526','ANAHEIM','DUCKS HOCKEY'],
   pressure:['#ff8114','#ffcb49','GET LOUD','MAKE SOME NOISE'],
-  power:   ['#ed1223','#ff4950','POWER PLAY','ANAHEIM'],
+  power:   ['#e3172c','#ff544b','POWER PLAY','TORONTO'],
   home:    ['#ff5602','#ffb01c','GOAL!','ANAHEIM DUCKS'],
-  away:    ['#1650bc','#59a8ff','TORONTO','AWAY GOAL'],
+  away:    ['#183351','#426c90','TORONTO','SCORE UPDATE'],
   break:   ['#d02059','#fb8065','INTERMISSION','HONDA CENTER'],
   intro:   ['#ff5b11','#ff902b','ANAHEIM','WELCOME HOME']
 };
@@ -39,11 +39,41 @@ function bars(c,x,y,w,h,col,num,step=1){
   for(let i=0;i<num;i++)fill(c,i*w*step,0,w*.6,h,col);
   c.restore();
 }
-function paintBand(target,key,level){
+function paintBand(target,key,level,routine=false){
+  // Both physical ribbon textures are separate from the display header.
+  // level 0 is the lower strip. The crown uses level 2.
   const [a,b,title,sub]=palette(key), c=target.ctx;
   const {width:w,height:h}=c.canvas;
   c.save();c.scale(w/2048,h/112);
-  const dark=level===0 && (key==='live'||key==='intro'||key==='break'||key==='away');
+  if(routine){
+    fill(c,0,0,2048,112,BLACK);
+    fill(c,0,0,2048,5,a);fill(c,0,107,2048,5,a);
+    bars(c,2,0,790,112,a,1);
+    bars(c,477,0,31,112,a,4);
+    bars(c,622,0,11,112,PALE,3);
+    drawA(c,236,56,125);
+    txt(c,level?'ANAHEIM':'DUCKS HOCKEY',1278,58,887,74,PALE);
+    bars(c,1930,0,27,112,a,3);
+    c.restore();target.tex.needsUpdate=true;return;
+  }
+  if(level!==2 && (key==='home'||key==='live')){
+    // Solid bands in ANA-01 at 06:04. Preserve selected custom colors.
+    fill(c,0,0,2048,112,a);
+    fill(c,0,0,2048,5,b);
+    fill(c,0,102,2048,10,'#76200340');
+    c.restore();target.tex.needsUpdate=true;return;
+  }
+  if(level!==2 && key==='power'){
+    // Red and blue sections with staggered lengths on the two levels.
+    const edge=level===0?960:544;
+    fill(c,0,0,2048,112,'#134999');
+    fill(c,0,0,edge,112,a);
+    bars(c,edge-9,0,19,112,PALE,3);
+    txt(c,'ANAHEIM',edge*.5-6,56,edge*.58,75,PALE);
+    txt(c,'TORONTO',1024+edge*.5,56,(2048-edge)*.51,73,PALE);
+    c.restore();target.tex.needsUpdate=true;return;
+  }
+  const dark=level===0;
   fill(c,0,0,2048,112,dark?BLACK:a);
   for(let i=0;i<2;i++){
     c.save();c.translate(i*1024,0);
@@ -73,10 +103,22 @@ function mainPicture(target,key){
   bars(c,225,0,17,640,PALE,2);
   bars(c,1200,0,17,640,PALE,2);
   if(key==='live'||key==='intro'){
-    drawA(c,652,243,580);
-    txt(c,'ANAHEIM',640,519,500,87,BLACK);
+    // The circular motif is on the screen, independent of the projected rings.
+    c.save();c.translate(640,320);c.scale(1.56,1);
+    for(const [r,col] of [[303,BLACK],[293,PALE],[282,a],[272,'#351911'],[234,b],[228,BLACK]]){
+      c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fillStyle=col;c.fill();
+    }
+    for(let i=0;i<60;i++){
+      c.rotate(Math.PI/30);fill(c,-3,243,6,i%5?8:21,PALE);
+    }
+    drawA(c,4,-22,378);
+    txt(c,'ANAHEIM',0,146,221,38,PALE);
+    c.restore();
+  } else if(key==='power'){
+    txt(c,'TORONTO',640,67,575,81,PALE);
+    txt(c,'POWER PLAY',640,560,878,106,PALE);
   } else if(key==='break'){
-    drawMask(c,640,244,304);
+    c.save();c.translate(640,244);c.scale(1.5,1);drawMask(c,0,0,304);c.restore();
     txt(c,title,640,524,758,93,BLACK);
   } else {
     fill(c,265,110,750,408,BLACK);
@@ -93,7 +135,7 @@ function clockPicture(target,key,score){
   txt(c,String(score.home),345,79,score.home>9?113:75,110,BLACK);
   txt(c,String(score.away),933,79,score.away>9?113:75,110,'white');
   txt(c,'TOR',1133,79,192,84,'white',800);
-  txt(c,key==='break'?'INT':'P2',501,80,101,66,'#ffb639',800,0);
+  txt(c,key==='break'?'INT':score.pp?'PP':'P2',501,80,101,66,'#ffb639',800,0);
   txt(c,score.time,711,79,231,89,'white',800,0);
   target.tex.needsUpdate=true;
 }
@@ -130,18 +172,25 @@ function octagon(y,r,corner){
 export function createDisplay(scene,ribbons){
   const screen=led(1280,640),score=led(1280,160),bands=[led(2048,112),led(2048,112)],crown=led(2048,112);
   const rim=new T.MeshBasicMaterial({side:T.DoubleSide});
+  const bandRim=rim.clone();
+  const feed=new T.WebGLRenderTarget(512,288);
+  const feedMat=new T.MeshBasicMaterial({map:feed.texture,fog:false});
+  const feedPlanes=[];
   const steel=new T.MeshStandardMaterial({color:0x12161b,roughness:.5,metalness:.25,side:T.DoubleSide});
-  const group=new T.Group();scene.add(group);group.name='Center display';group.position.y=1.06;
+  const group=new T.Group();scene.add(group);group.name='Center display';group.position.y=2.85;
+  // ANA_01_Bowl places the crown about eight metres across in the end view.
+  // Its long axis is an estimate pending a side-on reference.
+  group.scale.set(.58,1,.93);
   ribbons.forEach(({points,height},i)=>{
     strip(scene,points,height+.22,steel,1,1.0016);
     strip(scene,points.slice().reverse(),height,bands[i].mat,i?12:11);
-    strip(scene,points.map(p=>new T.Vector3(p.x,p.y-height*.5-.065,p.z)),.034,rim,1,.9998);
+    strip(scene,points.map(p=>new T.Vector3(p.x,p.y-height*.5-.065,p.z)),.034,bandRim,1,.9998);
   });
   const hardware=[];
   function box(w,h,d,y,x=0,z=0,angle=0){
     hardware.push(new T.BoxGeometry(w,h,d).translate(x,y,z).rotateY(angle));
   }
-  // Four wide video faces, with continuous tickers around their chamfered corners.
+  // Two end faces and two wider side faces, with continuous tickers around their chamfered corners.
   const boardBase=9.3;
   strip(group,octagon(13.45,6.69,1.24),8.24,steel,1);
   for(let i=0;i<4;i++){
@@ -151,9 +200,12 @@ export function createDisplay(scene,ribbons){
       quad.rotation.y=a;quad.position.set(6.72*Math.sin(a),y,6.72*Math.cos(a));
       group.add(quad);
     }
+    const inset=new T.Mesh(new T.PlaneGeometry(10.42,3.08),feedMat);
+    inset.rotation.y=a;inset.position.set(6.74*Math.sin(a),13.73,6.74*Math.cos(a));
+    group.add(inset);feedPlanes.push(inset);
     for(const x of [-5.49,5.49]){
       box(.12,7,.18,13,x,6.73,a);
-      box(.095,13,.095,23.5,x*.75,4.2,a);
+      box(.095,10.75,.095,22.425,x*.75,4.2,a);
       box(.44,.65,.44,17.86,x*.75,4.2,a);
     }
     box(10.96,.13,.16,10.88,0,6.73,a);
@@ -166,22 +218,26 @@ export function createDisplay(scene,ribbons){
   for(const [y,h,r] of [[17.78,.17,6.83],[16.47,.065,6.78],[9.44,.075,6.73],[9,.1,6.37]])
     strip(group,octagon(y,r,1.3),h,rim,1);
   let prev='',prevScore='';
-  return (f,stats)=>{
-    const design=f.key+ledHue(f.key);
+  function update(f,stats){
+    const design=[f.main,f.crown,f.bands].map(k=>k+ledHue(k)).join('.')+f.routine;
     if(prev!==design){
-      mainPicture(screen,f.key);paintBand(crown,f.key,1);
-      bands.forEach((b,i)=>paintBand(b,f.key,i));
+      mainPicture(screen,f.main);paintBand(crown,f.crown,2);
+      bands.forEach((b,i)=>paintBand(b,f.bands,i,f.routine));
       prev=design;
     }
-    const stamp=[f.key,stats.time,stats.home,stats.away].join('.');
+    for(const plane of feedPlanes)plane.visible=f.main==='power';
+    const stamp=[f.key,stats.time,stats.home,stats.away,stats.pp].join('.');
     if(stamp!==prevScore){clockPicture(score,f.key,stats);prevScore=stamp}
     const light=f.led*(1.02+.12*f.energy);
     bands.forEach((b,i)=>{
-      b.mat.color.setScalar(light);
-      b.tex.offset.x=f.time*(i?-.073:.058);
+      b.mat.color.setScalar(light*f.bandLight);
+      b.tex.offset.x=f.time*(i?-.052:.038)+(i ? .27 : 0);
     });
     crown.tex.offset.x=-f.time*.036;
     for(const b of [crown,score,screen])b.mat.color.setScalar(light);
-    rim.color.copy(f.wash).multiplyScalar(light*1.6);
-  };
+    rim.color.set(palette(f.crown)[0]).multiplyScalar(light);
+    bandRim.color.set(palette(f.bands)[0]).multiplyScalar(light*f.bandLight);
+    feedMat.color.setScalar(f.led*.82);
+  }
+  return {update,feed,group};
 }

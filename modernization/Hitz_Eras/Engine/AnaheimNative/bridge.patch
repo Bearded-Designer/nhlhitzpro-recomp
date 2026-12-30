@@ -1,5 +1,5 @@
 diff --git a/native/src/backend_d3d11.c b/native/src/backend_d3d11.c
-index 5aa4524..5a08420 100644
+index 5aa4524..44233df 100644
 --- a/native/src/backend_d3d11.c
 +++ b/native/src/backend_d3d11.c
 @@ -44,6 +44,7 @@
@@ -54,7 +54,7 @@ index 5aa4524..5a08420 100644
  {
      int i;
      if (s_tex_mips == tex_want_mips()) return;
-+    if (ana_srv) ana_drop_gpu();
++    ana_drop_gpu();
      for (i = 0; i < s_ntex; i++) {
          if (s_tex[i].srv) ID3D11ShaderResourceView_Release(s_tex[i].srv);
          if (s_tex[i].tex) ID3D11Texture2D_Release(s_tex[i].tex);
@@ -62,7 +62,7 @@ index 5aa4524..5a08420 100644
      s_dec_us += qpc_us() - t0;
      s_dec_n++;
      ph = px_hash(t->width, t->height, s_scratch);
-+    if (ana_target && ana_target == ph) ana_keep(ph, t->width, t->height, s_scratch);
++    if (ana_mapped()) ana_keep(ph, t->width, t->height, s_scratch);
      {
          static const char *td_off; static int td_init, td_n;
          if (!td_init) { td_init = 1; td_off = getenv("RECOMP_D3D11_TEXDUMP"); }
@@ -87,7 +87,7 @@ index 5aa4524..5a08420 100644
          if (!srv && !src) {
              TexEntry *e = get_texture(b->texture);
 -            if (e) srv = e->srv;
-+            if (e) { srv = ana_target ? ana_view(e) : e->srv; ana_ids[0] = e->ana_id; }
++            if (e) { srv = ana_mapped() ? ana_view(e) : e->srv; ana_ids[0] = e->ana_id; }
          }
          if (srv) {
              smp = get_sampler(b->texture);
@@ -96,7 +96,7 @@ index 5aa4524..5a08420 100644
                  if (!sv && !src) {
                      TexEntry *e = get_texture(&x->tex[st]);
 -                    if (e) sv = e->srv;
-+                    if (e) { sv = ana_target ? ana_view(e) : e->srv; ana_ids[1+st] = e->ana_id; }
++                    if (e) { sv = ana_mapped() ? ana_view(e) : e->srv; ana_ids[1+st] = e->ana_id; }
                  }
              }
              if (sv) {
@@ -113,12 +113,12 @@ index 5aa4524..5a08420 100644
      memset(&dc, 0, sizeof dc);
      dc.textured = (srv && smp) ? 1 : 0;
 +    if (ana_recording) {
-+        int led = ana_srv && (x ? (rc_srv[0] == ana_srv || rc_srv[1] == ana_srv ||
-+                                     rc_srv[2] == ana_srv || rc_srv[3] == ana_srv)
-+                                : (dc.textured && srv == ana_srv));
++        ID3D11ShaderResourceView *const *views = x ? rc_srv : &srv;
++        unsigned slots = x ? 4u : dc.textured ? 1u : 0u;
 +        if (!dc.textured) ana_ids[0] = 0;
 +        ana_draw(ana_ids, count, gpu ? NULL : b->vertices, r->w, r->h,
-+                 !!x, !!rs->depth_test_enable, !!rs->blend_enable, led ? ana_target : 0);
++                 !!x, !!rs->depth_test_enable, !!rs->blend_enable,
++                 ana_draw_id(0, views, slots), ana_draw_id(1, views, slots));
 +    }
      dc.inv_w = isz_w; dc.inv_h = isz_h;
      dc.surf_w = (float)r->w; dc.surf_h = (float)r->h; dc.zscale = zscale;

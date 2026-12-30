@@ -46,6 +46,8 @@ def test_browser():
         for name in ['live', 'pressure', 'power', 'home', 'away', 'break', 'intro']:
             page.click('[data-cue=' + name + ']')
             page.wait_for_selector('[data-cue=' + name + '][aria-pressed=true]')
+        page.select_option('#camera','photo')
+        page.wait_for_function("Math.abs(view.clientWidth/view.clientHeight-.75) < 0.02")
         for view in ['corner', 'broadcast', 'center', 'ice', 'end']:
             page.select_option('#camera', view)
         png = contents('#shot')
@@ -72,7 +74,21 @@ def test_browser():
         page.wait_for_selector('[data-cue=intro][aria-pressed=true]')
         page.click('#pause')
         page.wait_for_selector('[aria-label="Resume animation"]')
+        page.click('#lighting')
+        page.click('#defaults')
+        page.click('#close')
+        for sec,clock,score,advantage in [(13,'5:08','1   –   3','TOR PP  2:00'),
+                                          (20,'4:48','2   –   3','TOR PP  1:40'),
+                                          (27,'3:53','2   –   3','TOR PP  0:45'),
+                                          (32,'3:49','2   –   4','Even strength'),
+                                          (20,'4:48','2   –   3','TOR PP  1:40')]:
+            page.locator('#seek').fill(str(round(sec/44.5,4)))
+            page.wait_for_function("t=>situation.textContent.includes(t)",arg=clock)
+            assert score in page.locator('#situation').text_content()
+            assert page.locator('#advantage').text_content()==advantage
         page.click('#demo')
+        assert page.locator('#seek').is_hidden()
+        page.wait_for_selector('#match', state='hidden')
         page.wait_for_selector('[data-cue=live][aria-pressed=true]')
         page.click('#pause')
         for width,height in [(320,600),(390,844),(667,375),(768,1024),(1440,900)]:

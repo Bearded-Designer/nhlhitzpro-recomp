@@ -1,6 +1,16 @@
 # Anaheim lighting test · Windows D3D11
 
-This optional [Test 06](../../README.md) build follows the **modern Anaheim home team** selected in the Eras picker, even in a borrowed slot. During play, it concentrates amber light around the frame edges. Excited home calls add orange, home goal calls bring in gold, and visitor calls give a softer blue response. The central play area, brightest ice, top and bottom HUD bands, and the F1 overlay are protected by screen-space masks. Dark equipment or in-game menus near the edge may still pick up color.
+This optional [Test 06](../../README.md) build follows the **modern Anaheim home team** selected in the Eras picker, even in a borrowed slot. Home goal cues bring up a steady orange wash at the frame edges. With verified texture IDs, the same cue turns up to two dedicated arena ribbons solid orange. Visiting goal cues preserve the house colors. The central play area, brightest ice, top and bottom HUD bands, and the F1 overlay are protected by screen-space masks. Dark equipment or in-game menus near the edge may still pick up color.
+
+## What the references show
+
+| Indexed observation | Native design choice |
+| --- | --- |
+| [ANA-01](../../../Arena_References/Observations.csv) at 06:04 in the condensed video shows two solid orange ribbon bands behind clapping fans. [ANA_05_Display](../../../Arena_References/Photos.csv) identifies two ribbon levels. | The built-in preset targets `#ff580e`. It rises over 350 ms, holds through 6.075 seconds, then fades through 8.1 seconds. Color and timing are design values. One ID can serve both levels if the game reuses it. Separate surfaces can use two IDs. |
+| ANA-01 at 06:36 shows visiting skaters turning into the corner and several spectators behind the glass still seated. | A visiting PA cue releases any previous home hold. A faint accent in a small left-edge mask suggests a local response. The mask does not identify seats or alter spectators. |
+| [ANA-CLIP-03](../../../Arena_References/Honda_Center.csv) at 4.35 and 4.68 seconds shows bright ice as the displays change. [ANA_02_Ice](../../../Arena_References/Photos.csv) identifies a neutral white surface. | The final-image pass adds light to darker edges. It leaves the bright ice alone and applies no global dimming. There is no projection or skater tracking. |
+
+The times above refer to the edits and phone clips. The [game clock](../../../Arena_References/Anaheim_game_clock.csv) records the goals at 04:48 and 03:49 remaining in period two. Those clock values are reference points only. The renderer listens for audio reads and F8. It never derives a score, penalty, advantage, result or game clock from them.
 
 ## Try it
 
@@ -25,7 +35,7 @@ Choose **Lighting → Edit individual cues → Save cues** in the browser. Place
 Anaheim-F1.cmd --cues Anaheim-lights.json --draw-report
 ```
 
-The optional import uses the live base color and the wash, duration and colors for pressure and goals. Excited visitor calls use the away tint. The strongest recent event drives the tint, and the renderer blends back to the live color. The same settings reach a measured ribbon if enabled. The original audio envelopes, goal cooldown and 35-second inactivity limit remain in place. Lighting tapers differently from the simulation and long responses can end early at timeout. The house, beams, speed, projections and show-only cues stay in the browser. Omit `--cues` for the built-in native palette.
+The optional import uses the live base color and the wash, duration and colors for pressure and goals. Home goal color takes priority on the ribbons. A home wash below 1 leaves some source art visible. The imported away tint is confined to the faint peripheral accent, including for excited visitor calls. The original audio envelopes, goal cooldown and 35-second inactivity limit remain in place. Lighting tapers differently from the simulation and long responses can end early at timeout. The house, beams, speed, projections and show-only cues stay in the browser. Omit `--cues` for the built-in native palette.
 
 ## Inspect one frame
 
@@ -35,16 +45,16 @@ Open **[Review-Draws.html](Review-Draws.html)** and choose **Try an example** fo
 - Open that CSV in the reviewer. A texture ID can appear in several draws. Select one to see related IDs, counts and CPU bounds. GPU vertex processing has no projected CPU bounds here. The graph normalizes render targets of different sizes, including offscreen work. The report records up to 4,096 prepared draws before submission. It cannot establish final visibility or isolate a particular mesh.
 - To compare art, the existing `--capture` option can be used alongside `--draw-report`. It can write many private BMPs into `data/rink_capture`. Pick matching files in the reviewer. Confirm one candidate using [Map-Rinks](../../README.md#make-a-map-locally) and a second camera angle before expanding a map. Keep CSVs and captures private. F9 alone writes no images or vertices.
 
-## Light a dedicated ribbon in the rink
+## Light the rink ribbons
 
 The default lighting operates on the final image. To add light on a real surface, first identify a **dedicated horizontal ribbon** with a capture and the reviewer. Check the same ID in two camera angles. Skip shared atlases, masks, uniforms, menus, glass and uncertain IDs. Every use of a selected ID can change.
 
 1. Take the 16 hex digits at the start of its captured BMP filename. The renderer's ID includes the original pixel dimensions. Supported originals are 64–2048 pixels wide, 8–256 pixels high and at least four times as wide as high.
-2. Start `Anaheim-F1.cmd --ribbon-id HEX16 --draw-report`, substituting the measured ID for `HEX16`. No ID is preselected. Existing pack and personal replacements have priority. If this ID already has a replacement, temporarily turn off **Hi-res textures** under F1 for the test, then restore the setting.
+2. Start `Anaheim-F1.cmd --ribbon-id HEX16 --draw-report`, substituting the measured ID for `HEX16`. For two verified, distinct surfaces, use `Anaheim-F1.cmd --ribbon-id LOWER_ID --ribbon-id UPPER_ID --draw-report`, replacing both placeholders with measured IDs. Supply a shared ID only once. No ID is preselected. Existing pack and personal replacements have priority. If this ID already has a replacement, temporarily turn off **Hi-res textures** under F1 for the test, then restore the setting.
 3. Once lighting is active, use **F8** and compare with **F6** off. Press **F9** and open the CSV. The reviewer highlights how often the renderer selected the reactive view. Check its placement on screen as well. The report only describes attempted draws.
 4. Omit `--ribbon-id` on the next launch to return to the regular surface.
 
-The optional path blends a wrapping orange, gold or blue pattern into a private in-memory copy of the selected texture. Both the basic and combiner draw paths keep the original dimensions, alpha, UVs, sampler and mip setting. The original resource stays intact. Uploads are spaced at least 34 ms apart. Reduced motion freezes travel and softens the response. A missing match, unsupported shape, active replacement, allocation failure or disabled lighting leaves the existing view in place.
+The optional path makes a private in-memory copy of each selected texture. In live play a subdued orange pattern follows the strip. A full home hold replaces it with solid color. Visiting cues leave the ribbon pattern intact. Both the basic and combiner draw paths keep the original dimensions, alpha, UVs, sampler and mip setting. The original resource stays intact. Each strip uploads at most once per 34 ms and reuses the solid hold. Reduced motion freezes travel and softens the response. A missing match, unsupported shape, active replacement, allocation failure or disabled lighting leaves the existing view in place.
 
 ## Scope and checks
 
@@ -57,4 +67,4 @@ python3 launch.py --export-patch anaheim-test.patch
 python3 test_bridge.py /path/to/nhlhitzpro-recomp
 ```
 
-The patch applied and reverse-checked at `3d9d595`. Portable tests exercised five synthetic cues, cooldown and fade, profile selection, Original, F6 state and bounded reports. Synthetic BGRA strips and stand-in D3D calls covered ID gating, alpha, color response, throttling, mip generation and fallback on allocation failure. The modified renderer cross-compiled to a Windows x64 object with Zig/Clang against toolkit `f0f8a46`. All three shader entry points compiled to SPIR-V. The final Windows build, D3D shader compiler, gameplay visuals, live F9 reports, a confirmed dedicated ribbon ID and timing still require a local test.
+The patch applied and reverse-checked at `3d9d595`. Portable tests exercised five synthetic cues, cooldown and fade, profile selection, Original, F6 state and bounded reports. Synthetic BGRA strips and stand-in D3D calls covered two IDs, solid color and alpha on both levels, unchanged visitor ribbons, preset colors, throttling, mip generation and independent fallback on allocation failure. The modified renderer cross-compiled to a Windows x64 object with Zig/Clang against toolkit `f0f8a46`. All three shader entry points compiled to SPIR-V. The final Windows build, D3D shader compiler, gameplay visuals, live F9 reports, a confirmed dedicated ribbon ID and timing still require a local test.

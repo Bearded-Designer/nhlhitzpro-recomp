@@ -1,9 +1,7 @@
-/* One explicitly measured pixel ID. No addresses, guesses or global remaps.
+/* Up to two explicitly measured pixel IDs. No addresses, guesses or global remaps.
    The renderer computes this ID over the original dimensions and BGRA image. */
 #ifndef HITZ_ANAHEIM_RIBBON_H
 #define HITZ_ANAHEIM_RIBBON_H
-
-static uint64_t ana_target;
 
 static uint64_t ana_parse_id(const char *text)
 {
@@ -23,28 +21,51 @@ static uint64_t ana_parse_id(const char *text)
 }
 
 typedef struct {
+    uint64_t id;
     uint32_t *original, *output;
     unsigned width, height;
 } AnaStrip;
-static AnaStrip ana_strip;
+static AnaStrip ana_strips[2];
 
-/* Keep one immutable CPU copy before the optional replacement pack lookup.
+static void ana_set_targets(const char *first, const char *second)
+{
+    ana_strips[0].id = ana_parse_id(first);
+    ana_strips[1].id = ana_strips[0].id ? ana_parse_id(second) : 0;
+    if (ana_strips[1].id == ana_strips[0].id) ana_strips[1].id = 0;
+}
+
+static int ana_mapped(void)
+{
+    return ana_strips[0].id || ana_strips[1].id;
+}
+
+static int ana_slot(uint64_t id)
+{
+    if (!id) return -1;
+    return id == ana_strips[0].id ? 0 : id == ana_strips[1].id ? 1 : -1;
+}
+
+/* Keep immutable CPU copies before the optional replacement pack lookup.
    When a replacement is active, the binding path always takes precedence. */
 static void ana_keep(uint64_t id, unsigned w, unsigned h, const uint32_t *src)
 {
     size_t size;
-    if (!ana_target || id != ana_target || ana_strip.original || !src) return;
+    int index = ana_slot(id);
+    AnaStrip *strip;
+    if (index < 0 || !src) return;
+    strip = &ana_strips[index];
+    if (strip->original) return;
     if (w < 64 || w > 2048 || h < 8 || h > 256 || w < 4*h) return;
     size = (size_t)w * h;
-    ana_strip.original = (uint32_t *)malloc(2 * size * sizeof(uint32_t));
-    if (!ana_strip.original) {
-        ana_target = 0;
+    strip->original = (uint32_t *)malloc(2 * size * sizeof(uint32_t));
+    if (!strip->original) {
+        strip->id = 0;
         return;
     }
-    memcpy(ana_strip.original, src, size * sizeof(uint32_t));
-    ana_strip.output = ana_strip.original + size;
-    ana_strip.width = w;
-    ana_strip.height = h;
+    memcpy(strip->original, src, size * sizeof(uint32_t));
+    strip->output = strip->original + size;
+    strip->width = w;
+    strip->height = h;
 }
 
 static float ana_sat(float x)
@@ -52,36 +73,32 @@ static float ana_sat(float x)
     return x < 0.f ? 0.f : x > 1.f ? 1.f : x;
 }
 
-/* Preserve the strip's graphic and alpha under broad, wrapping LED bands.
-   All trig is per column. The inner loop uses integer channel blends. */
+/* ANA-01 at 06:04 shows two solid orange bands on different levels.
+   Each measured strip fills independently. Leave the original alpha and
+   any transparent pixels intact. Visitor events do not control this pass. */
 static void ana_paint(AnaStrip *strip, const float v[8])
 {
     unsigned x, y, w = strip->width, h = strip->height;
-    uint32_t colors[2048];
     unsigned mix[2048];
     float gain = v[7] == ANA_REDUCED ? .55f : 1.f;
-    float home = ana_sat(v[6] + .45f * v[0]);
-    float away = ana_sat(v[2] + .45f * v[1]) * (1.f - home);
-    float blue = ana_sat(away * 1.8f);
+    float home = v[6];
+    uint32_t lit = v[5] < 0.f ? (unsigned)(-v[5]) - 1u : 0xff580eu;
+    /* Dim the solid color for reduced motion without adding a pattern. */
+    if (v[7] == ANA_REDUCED && home > 0.f) {
+        unsigned factor = (unsigned)(256.f - 64.f * home);
+        lit = ((((lit & 0xff00ffu) * factor) >> 8) & 0xff00ffu) |
+              ((((lit & 0x00ff00u) * factor) >> 8) & 0x00ff00u);
+    }
     for (x = 0; x < w; ++x) {
         float u = ((float)x + .5f) / (float)w;
         float crest = .5f + .5f * cosf(12.56637061f * u - v[4]);
-        float shimmer = .5f + .5f * cosf(25.13274123f * u + v[4]);
-        float gold = crest * crest * (.35f + .65f * home);
-        float level = .16f + .26f * crest + .48f * home + .32f * away;
-        unsigned r = (unsigned)(255.f - 205.f * blue);
-        unsigned g = (unsigned)(88.f + 100.f * gold * (1.f - blue) + 59.f * blue);
-        unsigned b = (unsigned)(14.f + 68.f * gold * (1.f - blue) + 241.f * blue);
-        colors[x] = (r << 16) | (g << 8) | b;
-        if (v[5] < 0.f) colors[x] = (unsigned)(-v[5]) - 1u;
-        mix[x] = (unsigned)(256.f * ana_sat(v[3] * gain * level * (.83f + .17f * shimmer)));
+        float level = (.12f + .16f * crest + .24f * v[0]) * gain;
+        mix[x] = (unsigned)(256.f * ana_sat(v[3] * (level * (1.f - home) + home)));
     }
     for (y = 0; y < h; ++y) {
-        /* Dim seams and a restrained two-row modulation for an LED surface. */
-        unsigned row = (y == 0 || y == h-1) ? 112u : (y & 1u) ? 230u : 256u;
         for (x = 0; x < w; ++x) {
-            unsigned i = y*w+x, a = (mix[x]*row) >> 8, inv = 256u-a;
-            uint32_t src = strip->original[i], lit = colors[x];
+            unsigned i = y*w+x, a = mix[x], inv = 256u-a;
+            uint32_t src = strip->original[i];
             if (!(src >> 24)) {
                 strip->output[i] = src;
                 continue;

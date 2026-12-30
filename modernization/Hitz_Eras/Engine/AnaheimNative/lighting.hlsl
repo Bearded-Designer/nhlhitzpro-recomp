@@ -3,26 +3,27 @@
     float protectHUD = smoothstep(.10, .21, uv.y) * (1 - smoothstep(.84, .96, uv.y));
     float surround = smoothstep(.54, .94, max(abs(d.x), .88 * abs(d.y)));
     float response = protectHUD * surround * crowd * (.18 + .82 * textureDetail);
-    float homeUp = club.x, awayUp = club.y, visitor = club.z, home = pulse.z;
-    float3 orange = float3(1.0, .3451, .0549);  // #ff580e
-    float3 brass = float3(1.0, .725, .356);
-    float3 blue = float3(.245, .565, 1.0);
-    // Two broad washes travel in opposite directions. In reduced motion the
-    // pattern is fixed and only the softer cue intensity changes.
-    float bank = 8.0 * uv.y + 3.0 * abs(d.x);
-    float sweep = .5 + .5 * cos(bank - pulse.x);
-    float counter = .5 + .5 * cos(1.7 * bank + pulse.x);
-    float soft = pulse.w > 1.5 ? .58 : 1;
-    float3 light = orange * (.045 + soft * (.115 * homeUp + .255 * home)) * (.50 + .50 * sweep);
-    light += brass * soft * home * .158 * counter * counter;
-    light += blue * soft * (.082 * awayUp + .153 * visitor) * (.55 + .45 * counter);
+    float homeUp = club.x, visitor = club.z, home = pulse.z;
+    float3 orange = float3(1.0, .3451, .0549);  // designed #ff580e
+    float3 local = float3(.83, .80, .73);
     if (pulse.y < 0) {
       uint packed = (uint)(-pulse.y) - 1u;
-      float3 tint = float3((packed >> 16) & 255u, (packed >> 8) & 255u, packed & 255u) / 255.0;
-      float level = .045 + soft * (.115 * homeUp + .255 * home + .082 * awayUp + .153 * visitor);
-      light = tint * level * (.50 + .50 * sweep) + lerp(tint, float3(1,1,1), .34) * soft * home * .158 * counter * counter;
+      orange = float3((packed >> 16) & 255u, (packed >> 8) & 255u, packed & 255u) / 255.0;
+      uint awayColor = (uint)(-club.y) - 1u;
+      local = float3((awayColor >> 16) & 255u, (awayColor >> 8) & 255u, awayColor & 255u) / 255.0;
+    } else {
+      visitor = max(visitor, .35 * club.y);
     }
-    // Add light only where the original image has headroom. Leave ice and
-    // centre play untouched, even during a home goal.
+    // ANA-01 06:04. A steady home wash during the hold. The two ribbons
+    // themselves light up on measured surfaces in the texture pass.
+    float sweep = .75 + .25 * cos(8.0 * uv.y + 3.0 * abs(d.x) - pulse.x);
+    float soft = pulse.w > 1.5 ? .58 : 1;
+    float3 light = orange * lerp((.045 + soft * .115 * homeUp) * sweep, .045 + soft * .22, home);
+    // ANA-01 06:36. Keep the house look. Only a small, subdued edge accent
+    // suggests a few visiting fans. The mask does not locate actual seats.
+    float2 offset = (uv - float2(.083,.44)) / float2(.048,.095);
+    float pocket = 1.0 - smoothstep(.18, 1.0, dot(offset,offset));
+    light += local * soft * .025 * pocket * visitor * (1.0 - home);
+    // Add light only where the original image has headroom. No full-ice grade.
     return float4(saturate(rgb + (1 - rgb) * light * response * club.w), 1);
   }

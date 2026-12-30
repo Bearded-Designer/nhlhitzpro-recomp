@@ -29,29 +29,38 @@ static void ana_load_lights(const char *text)
     ana_custom = 1;
 }
 
-/* Use the strongest recent event to blend from the live tint. The negative
-   integer in pulse.y carries 24 exact color bits within a float. */
+/* The indexed frame at ANA-01 06:04 shows a steady orange pair. The
+   transition timings are a design choice. Never infer score or manpower. */
+static float ana_home_hold(DWORD now, float duration)
+{
+    DWORD home = (DWORD)ar_read(&ar_home), away = (DWORD)ar_read(&ar_away);
+    DWORD age = now-home;
+    float t, ramp = duration < 1750.f ? .20f * duration : 350.f;
+    if (!home || age >= duration || (away && now-away < age)) return 0.f;
+    t = ana_sat((float)age / ramp) * ana_sat((duration - age) / (.25f * duration));
+    return t*t*(3.f-2.f*t);
+}
+
+/* The negative integers in pulse.y and club.y carry 24 exact RGB bits.
+   The visitor tint is separate so it cannot recolor the home ribbons. */
 static void ana_profile_constants(float *v, DWORD now)
 {
     int shift;
     unsigned rgb = 0;
     const AnaLight *p = ana_lights;
     float gain = p[1].wash / 720.f;
+    float away_up = ana_sat(ar_env(&ana_away_press, now, (float)p[1].ms) * gain);
+    float away = ana_sat(ar_env(&ar_away, now, (float)p[3].ms) * (p[3].wash / 450.f));
     v[0] = ana_sat(ar_env(&ana_home_press, now, (float)p[1].ms) * gain);
-    v[1] = ana_sat(ar_env(&ana_away_press, now, (float)p[1].ms) * gain);
-    v[6] = ar_env(&ar_home, now, (float)p[2].ms) * (p[2].wash / 1000.f);
-    v[2] = ana_sat(ar_env(&ar_away, now, (float)p[3].ms) * (p[3].wash / 450.f));
-    {
-        float peak = v[0];
-        int choice = 1;
-        if (v[1] > peak) { peak = v[1]; choice = 3; }
-        if (v[2] > peak) { peak = v[2]; choice = 3; }
-        if (v[6] > peak) { peak = v[6]; choice = 2; }
-        for (shift = 0; shift <= 16; shift += 8) {
-            float base = (float)((p[0].color >> shift) & 255u);
-            float color = (float)((p[choice].color >> shift) & 255u);
-            rgb |= (unsigned)(base + (color - base)*ana_sat(peak*3.f) + .5f) << shift;
-        }
+    v[1] = -(float)(p[3].color + 1u);
+    v[2] = away > .35f*away_up ? away : .35f*away_up;
+    v[6] = ana_home_hold(now, (float)p[2].ms) * (p[2].wash / 1000.f);
+    for (shift = 0; shift <= 16; shift += 8) {
+        float base = (float)((p[0].color >> shift) & 255u);
+        float up = (float)((p[1].color >> shift) & 255u);
+        float goal = (float)((p[2].color >> shift) & 255u);
+        base += (up - base)*ana_sat(v[0]*3.f);
+        rgb |= (unsigned)(base + (goal - base)*ana_sat(v[6]*3.f) + .5f) << shift;
     }
     v[5] = -(float)(rgb+1u);
 }
@@ -65,7 +74,8 @@ static void ana_start(int modern, const char *home, const char *profile, const c
     }
     ana_load_lights(ana_profile ? getenv("NHL_ERAS_ANA_CUES") : NULL);
     ana_reports = ana_profile && report && !strcmp(report, "1");
-    ana_target = ana_profile ? ana_parse_id(getenv("NHL_ERAS_RIBBON")) : 0;
+    ana_set_targets(ana_profile ? getenv("NHL_ERAS_RIBBON") : NULL,
+                    ana_profile ? getenv("NHL_ERAS_RIBBON_2") : NULL);
 }
 
 /* Reuse the existing 48-byte buffer. pulse.w == 0 selects the original Eras
@@ -83,6 +93,7 @@ static void ana_constants(float *v, DWORD now, int overlay)
     v[4] = ana_profile == ANA_REDUCED ? 0.f : (now % 6000u) * (6.28318531f / 6000.f);
     v[7] = (float)ana_profile;
     if (ana_custom) ana_profile_constants(v, now);
+    else v[6] = ana_home_hold(now, 8100.f);
 }
 
 /* Optional one-frame draw census. The graphics thread owns all rows. Capture
@@ -90,7 +101,7 @@ static void ana_constants(float *v, DWORD now, int overlay)
 #define ANA_LIMIT 4096
 typedef struct {
     uint64_t id[5];  /* stage-0 fallback, then four register combiner inputs */
-    uint64_t ribbon;
+    uint64_t ribbon[2];
     unsigned count, width, height;
     int gpu, combiner, depth, blend, bounds;
     float left, top, right, bottom;
@@ -105,14 +116,15 @@ static void ana_request(void)
 
 static void ana_draw(const uint64_t *ids, unsigned count, const Nv2aVertex *vertices,
                      unsigned width, unsigned height, int combiner, int depth, int blend,
-                     uint64_t ribbon)
+                     uint64_t first, uint64_t second)
 {
     unsigned i, n = ana_count++;
     AnaRow *row;
     if (n >= ANA_LIMIT) return;
     row = &ana_rows[n];
     memcpy(row->id, ids, sizeof row->id);
-    row->ribbon = ribbon;
+    row->ribbon[0] = first;
+    row->ribbon[1] = second;
     row->count = count;
     row->width = width;
     row->height = height;
@@ -147,7 +159,7 @@ static void ana_save(unsigned frame, DWORD now)
         return;
     }
     fputs("frame,attempts,draw,width,height,triangles,gpu,combiner,depth,blend,"
-          "left,top,right,bottom,base_id,stage0,stage1,stage2,stage3,ribbon_id\n", f);
+          "left,top,right,bottom,base_id,stage0,stage1,stage2,stage3,ribbon_id,ribbon_id_2\n", f);
     for (i = 0; i < limit; ++i) {
         const AnaRow *row = &ana_rows[i];
         fprintf(f, "%u,%u,%u,%u,%u,%u,%d,%d,%d,%d,", frame, ana_count, i,
@@ -160,8 +172,10 @@ static void ana_save(unsigned frame, DWORD now)
             fputc(',', f);
             if (row->id[j]) fprintf(f, "%016llX", (unsigned long long)row->id[j]);
         }
-        fputc(',', f);
-        if (row->ribbon) fprintf(f, "%016llX", (unsigned long long)row->ribbon);
+        for (j = 0; j < 2; ++j) {
+            fputc(',', f);
+            if (row->ribbon[j]) fprintf(f, "%016llX", (unsigned long long)row->ribbon[j]);
+        }
         fputc('\n', f);
     }
     {
