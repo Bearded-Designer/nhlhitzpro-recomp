@@ -31,6 +31,9 @@ def combined_patch():
     return (read(ENGINE / 'Native' / 'eras.patch')
             + read(HERE / 'bridge.patch')
             + added_file('anaheim.h', read(HERE / 'anaheim.h'))
+            + added_file('anaheim_presentation.h', read(HERE / 'presentation.h'))
+            + added_file('anaheim_banner.h', read(HERE / 'banner.h'))
+            + added_file('anaheim_art.h', read(HERE / 'art.h'))
             + added_file('anaheim_ribbon.h', read(HERE / 'ribbon.h'))
             + added_file('anaheim_strip.inc', read(HERE / 'ribbon_d3d11.inc'))
             + added_file('anaheim_lighting.inc', shader)).encode('utf-8')
@@ -54,8 +57,37 @@ def prepare(root):
 
 def ribbon_id(value):
     if not re.fullmatch('[A-Fa-f0-9]{16}', value) or int(value, 16) in (0, 2**64 - 1):
-        raise argparse.ArgumentTypeError('Supply the measured 16 hex digits of a dedicated ribbon.')
+        raise argparse.ArgumentTypeError('Supply the measured 16 hex digits of a dedicated surface.')
     return value.upper()
+
+
+SURFACES = {'ribbon1': 'NHL_ERAS_RIBBON', 'ribbon2': 'NHL_ERAS_RIBBON_2',
+            'screen': 'NHL_ERAS_SCREEN', 'ice': 'NHL_ERAS_ICE'}
+
+
+def read_surfaces(path):
+    """Only local, individually verified IDs. Reject the whole map on errors."""
+    def unique(pairs):
+        result = {}
+        for k, v in pairs:
+            if k in result:
+                raise ValueError('Repeated surface key ' + k)
+            result[k] = v
+        return result
+    if path.stat().st_size > 8192:
+        raise ValueError('Anaheim surface file must be smaller than 8 kB.')
+    data = json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=unique)
+    if not isinstance(data, dict) or data.pop('schema', None) != 'anaheim.surfaces.v1':
+        raise ValueError('Use a surface map exported from Review-Draws.html.')
+    if not data or not data.keys() <= SURFACES.keys():
+        raise ValueError('Expected one or more of ribbon1, ribbon2, screen and ice.')
+    try:
+        ids = {k: ribbon_id(v) for k, v in data.items()}
+    except (TypeError, argparse.ArgumentTypeError) as exc:
+        raise ValueError('Invalid 16-digit measured texture ID.') from exc
+    if len(set(ids.values())) != len(ids):
+        raise ValueError('Use each measured ID only once.')
+    return ids
 
 
 def lighting_profile(path):
@@ -69,7 +101,10 @@ def lighting_profile(path):
     if not isinstance(cues, dict):
         raise ValueError('Missing lighting cues.')
     parts = []
-    for key in ('live', 'pressure', 'home', 'away'):
+    names = ['live', 'pressure', 'home', 'away']
+    if any(k in cues for k in ('power', 'intro', 'break')):
+        names.extend(['power', 'intro', 'break'])
+    for key in names:
         row = cues.get(key)
         if not isinstance(row, dict) or not re.fullmatch(r'#[0-9a-fA-F]{6}', str(row.get('color'))):
             raise ValueError('Missing or invalid color for ' + key)
@@ -90,6 +125,13 @@ def main():
                    help='Use colors and event lighting envelopes from the 3D preview.')
     p.add_argument('--ribbon-id', type=ribbon_id, action='append', default=[], metavar='HEX16',
                    help='Light a measured ribbon by pixel ID. Repeat once for a second strip.')
+    surfaces = p.add_mutually_exclusive_group()
+    surfaces.add_argument('--surfaces', type=Path, metavar='MAP_JSON',
+                          help='Use a verified map instead of the optional Anaheim-surfaces.json.')
+    surfaces.add_argument('--no-surfaces', action='store_true',
+                          help='Bypass all reactive texture overrides, including the default map.')
+    p.add_argument('--broadcast', action='store_true',
+                   help='Show a compact cue banner during effects. Ctrl+8 toggles during play.')
     p.add_argument('--draw-report', action='store_true',
                    help='Enable one local draw metadata report per F9 press.')
     p.add_argument('--export-patch', type=Path, metavar='FILE',
@@ -97,8 +139,10 @@ def main():
     opts, rest = p.parse_known_args()
     if len(opts.ribbon_id) > 2 or len(set(opts.ribbon_id)) != len(opts.ribbon_id):
         p.error('Supply up to two distinct measured ribbon IDs.')
+    if opts.ribbon_id and (opts.surfaces or opts.no_surfaces):
+        p.error('Choose a surface map, explicit ribbons or --no-surfaces.')
     if opts.export_patch:
-        if rest or opts.cues:
+        if rest or opts.cues or opts.ribbon_id or opts.surfaces or opts.no_surfaces or opts.broadcast or opts.draw_report or opts.reduced_motion:
             p.error('--export-patch takes only a new file path.')
         with opts.export_patch.open('xb') as f:
             f.write(combined_patch())
@@ -122,10 +166,17 @@ def main():
     # the picker, verified game staging, table rollback and restart logic stay shared.
     build_f1.HERE = HERE
     os.environ['NHL_ERAS_ANAHEIM'] = 'reduced' if opts.reduced_motion else 'show'
-    for i, key in enumerate(('NHL_ERAS_RIBBON', 'NHL_ERAS_RIBBON_2')):
+    mapping = {'ribbon'+str(i+1): ident for i, ident in enumerate(opts.ribbon_id)}
+    path = opts.surfaces or HERE / 'Anaheim-surfaces.json'
+    if not opts.no_surfaces and not mapping and (opts.surfaces or path.exists()) and not any(
+            flag in rest for flag in ('--help', '-h')):
+        mapping = read_surfaces(path)
+    for role, key in SURFACES.items():
         os.environ.pop(key, None)
-        if i < len(opts.ribbon_id):
-            os.environ[key] = opts.ribbon_id[i]
+        if role in mapping:
+            os.environ[key] = mapping[role]
+    os.environ['NHL_ERAS_BROADCAST'] = '1' if opts.broadcast else '0'
+    print('Anaheim reactive surfaces:', ', '.join(mapping) or 'none. Lighting and cue tests work without a map.')
     os.environ['NHL_ERAS_DRAW_REPORT'] = '1' if opts.draw_report else '0'
     sys.argv[1:] = ['--native', *rest]
     play_eras.main()

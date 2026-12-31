@@ -45,14 +45,88 @@ static void check_report(void)
     assert(!ana_recording);
     ana_flip(10, 0);
     assert(ana_recording);
-    ana_draw(ids, 3, triangle, 640, 480, 1, 1, 0, ids[2], ids[3]);
-    for (i = 0; i < ANA_LIMIT; i++) ana_draw(ids, 6, NULL, 640, 480, 1, 0, 1, 0, 0);
+    ana_draw(ids, 3, triangle, 640, 480, 1, 1, 0, ids[2], ids[3], ids[0], 0);
+    for (i = 0; i < ANA_LIMIT; i++) ana_draw(ids, 6, NULL, 640, 480, 1, 0, 1, 0, 0, 0, 0);
     ana_flip(11, 100);
     assert(!ana_recording && !ana_count);
     /* Simulate an identical filename. The first CSV must survive. */
     ana_request();
     ana_flip(10, 0);
     ana_flip(11, 100);
+}
+
+static void test_shows(void)
+{
+    static const struct { unsigned at; int cue, advantage; } demo[] = {
+        {0, ANA_INTRO, 0}, {5000, ANA_LIVE, 0}, {6500, ANA_PRESSURE, 0},
+        {8500, ANA_POWER, -1}, {11500, ANA_HOME, -1}, {16500, ANA_POWER, -1},
+        {19000, ANA_AWAY, 0}, {22500, ANA_LIVE, 0}
+    };
+    AnaFrame frame;
+    AnaShow s;
+    unsigned i;
+    tick += 160000;
+    ar_force = 0;
+    assert(!ar_live(tick));
+    ana_director.banner = 0;
+    assert(ana_control(7,tick));
+    for (i=0; i<sizeof demo/sizeof demo[0]; ++i) {
+        s = ana_stage(tick+demo[i].at);
+        assert(s.demo && s.cue == demo[i].cue && s.advantage == demo[i].advantage);
+        ana_frame(&frame,tick+demo[i].at,0);
+        assert(frame.lighting[3]==1 && !frame.scene[3]);
+        if (s.cue != ANA_INTRO) assert(!s.projection);
+    }
+    assert(!ana_stage(tick+24000).demo);
+    tick += 25000;
+    assert(ana_control(1,tick) && ana_control(8,tick));
+    ana_frame(&frame,tick+300,0);
+    assert(frame.scene[0]==ANA_INTRO && frame.scene[2]==1 && frame.scene[3]==1);
+    assert(frame.pixels[0][1] || frame.pixels[0][2]);
+    ana_frame(&frame,tick+300,1);
+    assert(frame.lighting[3]==0 && !frame.scene[3]);
+    s = ana_stage(tick+5570);
+    assert(!s.projection && s.band<.2f);
+    assert(ana_stage(tick+5999).band>.99f);
+    assert(ana_stage(tick+6000).cue==ANA_LIVE);
+    assert(ana_stage(tick+6100).returning==1.f && !ana_stage(tick+7500).returning);
+    tick += 8000;
+    assert(ana_control(3,tick));
+    assert(ana_stage(tick+300).advantage==-1);
+    ar_event(5,tick+400);
+    s = ana_stage(tick+1100);
+    assert(s.cue==ANA_HOME && s.advantage==-1);
+    assert(ana_stage(tick+8500).cue==ANA_POWER);
+    ar_event(4,tick+9000);
+    s = ana_stage(tick+9300);
+    assert(s.cue==ANA_AWAY && !s.advantage);
+    assert(ana_stage(tick+14500).cue==ANA_LIVE);
+    tick += 18000;
+    ana_control(2,tick);
+    ar_event(4,tick+200);
+    assert(ana_stage(tick+600).advantage==1);
+    assert(ana_stage(tick+5500).cue==ANA_POWER);
+    ar_event(5,tick+6000);
+    assert(ana_stage(tick+6100).advantage==0);
+    tick += 8000;
+    ana_control(0,tick);
+    s = ana_stage(tick+300);
+    assert(s.cue==ANA_LIVE && !s.advantage && !s.projection);
+    ana_control(4,tick);
+    assert(ana_stage(tick+500).cue==ANA_BREAK);
+    ana_control(5,tick+510);
+    assert(ana_stage(tick+520).cue==ANA_PRESSURE);
+    ana_control(6,tick+560);
+    assert(ana_stage(tick+590).cue==ANA_AWAY);
+    ana_control(2,0xfffffff0u);
+    assert(ana_stage(0x50).advantage==1 && ana_stage(120000).advantage==0);
+    tick += 20000;
+    ana_control(0,tick);
+    assert(!ana_control(9,tick));
+    ana_load_lights("ff580e040000240" "ff9e33023000720" "1d6Ca8045000600" "4d9eff051000450"
+                    "ff1826050000650" "ff651c030000950" "ff4086060000800");
+    assert(ana_custom==7 && ana_recipe(ANA_INTRO).ms==3000);
+    ana_load_lights(NULL);
 }
 
 int main(void)
@@ -151,7 +225,9 @@ int main(void)
     assert(!v[6] && v[2] > .9f);
     assert(v[5] == -(float)(0xff580e + 1) && v[1] == -(float)(0x4d9eff + 1));
     ana_load_lights(NULL);
+    test_shows();
     check_report();
     test_ribbon();
+    test_mapped_screens();
     return 0;
 }

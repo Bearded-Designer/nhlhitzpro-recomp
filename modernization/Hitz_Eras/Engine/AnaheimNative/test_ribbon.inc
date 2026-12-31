@@ -23,7 +23,7 @@ enum {
 static int ID3D11Device_CreateTexture2D(int dev, const D3D11_TEXTURE2D_DESC *d,
                                        void *init, ID3D11Texture2D **tex)
 {
-    assert(dev == g.dev && !init && ((d->Width == 128 && d->Height == 16) || (d->Width == 64 && d->Height == 8)));
+    assert(dev == g.dev && !init && ((d->Width == 128 && (d->Height == 16 || d->Height == 64)) || (d->Width == 64 && (d->Height == 8 || d->Height == 128))));
     assert(d->Format == 87 && d->SampleDesc.Count == 1 && d->ArraySize == 1);
     assert(d->BindFlags == (d->MipLevels ? 8u : 40u));
     if (fail == 1) return -1;
@@ -44,8 +44,8 @@ static void ID3D11DeviceContext_UpdateSubresource(int ctx, ID3D11Resource *tex, 
                                                  void *box, const void *src, unsigned pitch, int depth)
 {
     assert(ctx == g.ctx && !level && !box && !depth);
-    if (tex == &texture) assert(pitch == 4*128 && src == ana_strips[0].output);
-    else assert(tex == &second_texture && pitch == 4*64 && src == ana_strips[1].output);
+    if (tex == &texture) assert(pitch == 4*128 && (src == ana_strips[0].output || src == ana_strips[2].output));
+    else assert(tex == &second_texture && pitch == 4*64 && (src == ana_strips[1].output || src == ana_strips[3].output));
     uploads++;
 }
 static void ID3D11DeviceContext_GenerateMips(int ctx, ID3D11ShaderResourceView *view)
@@ -66,6 +66,7 @@ static void test_ribbon(void)
     TexEntry upper = { other, &source_view, 64, 8, 0, 0 };
     ID3D11ShaderResourceView *views[2] = {&upper_view, &led_view};
     int before;
+    AnaShow power;
     assert(ana_parse_id(NULL) == 0 && ana_parse_id("") == 0 && ana_parse_id("1234") == 0);
     assert(!ana_parse_id("0000000000000000") && !ana_parse_id("FFFFFFFFFFFFFFFF"));
     assert(!ana_parse_id("1234567890abcdef0") && !ana_parse_id("1234567890abcdeg"));
@@ -140,6 +141,13 @@ static void test_ribbon(void)
     ana_paint(&ana_strips[0],v);
     assert(!memcmp(copy,ana_strips[0].output,sizeof copy));
     assert(!memcmp(image,ana_strips[0].original,sizeof image));
+    ana_control(3,tick);
+    power = ana_constants(v,tick+120,0);
+    assert(power.cue==ANA_POWER && power.advantage==-1);
+    ana_band(&ana_strips[0],v,0,&power);
+    assert(memcmp(copy,ana_strips[0].output,sizeof copy));
+    for (i=0;i<128*16;++i) assert((image[i]>>24)==(ana_strips[0].output[i]>>24));
+    ana_control(0,tick+130);
     ana_load_lights("ff580e040000240" "ff9e33023000720" "1d6Ca8045001000" "4d9eff051000450");
     ana_constants(v,tick,0);
     ana_paint(&ana_strips[0],v);
@@ -170,4 +178,54 @@ static void test_ribbon(void)
     ana_drop_gpu();
     free(ana_strips[0].original);
     free(ana_strips[1].original);
+}
+
+static void test_mapped_screens(void)
+{
+    uint32_t image[128*64];
+    TexEntry screen = {0xabcdULL, &source_view, 128, 64, 0, 1};
+    TexEntry sheet = {0x1234ULL, &source_view, 64, 128, 0, 1};
+    unsigned i;
+    int prior;
+    memset(ana_strips,0,sizeof ana_strips);
+    ana_set_targets(NULL,NULL);
+    ana_set_art_targets("000000000000ABCD","0000000000001234");
+    assert(ana_mapped() && ana_slot(screen.ana_id)==2 && ana_slot(sheet.ana_id)==3);
+    for (i=0;i<128*64;++i) image[i]=0xff999999u;
+    ana_keep(screen.ana_id,16,128,image);
+    ana_keep(sheet.ana_id,64,256,image);
+    assert(!ana_strips[2].original && !ana_strips[3].original);
+    ana_keep(screen.ana_id,128,64,image);
+    ana_keep(sheet.ana_id,64,128,image);
+    ana_profile=ANA_SHOW;
+    ar_force=0;
+    tick += 50000;
+    assert(ana_view(&screen)==screen.srv && ana_view(&sheet)==sheet.srv);
+    ana_control(1,tick);
+    tick += 400;
+    assert(ana_view(&screen)==&led_view && ana_view(&sheet)==&upper_view);
+    assert(memcmp(ana_strips[3].output,image,sizeof image));
+    assert(memcmp(ana_strips[2].output,image,sizeof image));
+    assert(!memcmp(ana_strips[3].original,image,sizeof image));
+    prior=uploads;
+    tick+=10;
+    assert(ana_view(&screen)==&led_view && uploads==prior);
+    ana_control(0,tick);
+    assert(ana_view(&screen)==screen.srv && ana_view(&sheet)==sheet.srv);
+    ana_control(3,tick);
+    assert(ana_view(&screen)==screen.srv);
+    tick+=110;
+    assert(ana_view(&screen)==&led_view && ana_view(&sheet)==sheet.srv);
+    sheet.repl=1;
+    ar_event(5,tick);
+    tick+=600;
+    assert(ana_view(&sheet)==sheet.srv);
+    sheet.repl=0;
+    assert(ana_view(&sheet)==&upper_view);
+    ar_lights=0;
+    assert(ana_view(&sheet)==sheet.srv && ana_view(&screen)==screen.srv);
+    ar_lights=1;
+    ana_drop_gpu();
+    free(ana_strips[2].original);
+    free(ana_strips[3].original);
 }

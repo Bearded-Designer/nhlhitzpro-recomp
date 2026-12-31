@@ -1,0 +1,70 @@
+HITZ ERAS TEST 06  |  ANAHEIM  |  WINDOWS
+
+Extract the whole ZIP to a short writable folder such as C:\Games\Eras06.
+Close the game. Double-click Anaheim-Test.cmd. Use G to choose the original
+US recomp folder containing nhl_hitz_pro_recomp.exe. Keep this window open.
+
+The first build needs 64-bit Python 3.12, Git, CMake with the VS 2022
+generator on PATH, Visual Studio 2022 Desktop development with C++ and
+Windows SDK 10.0.26100. It downloads the pinned recomp source, toolkit and
+Python dependencies. Allow disk space and time for compiling plus about
+2 GB for the working game and another 5 GB if copying a full texture pack.
+Subsequent tests reuse the verified build. The initial checks are advisory.
+Eras.cmd starts ordinary Test 06 without compiling the Anaheim renderer.
+
+1   PLAY
+    The launcher stages Toronto '27 away and Anaheim '27 home with both
+    effects enabled. Start a fresh offline Exhibition and select these
+    clubs in the game. This keeps modern Anaheim in its own slot.
+    With the game focused try F8 for a home goal, F6 to compare lighting,
+    Ctrl+7 for the 24-second demo and Ctrl+0 to clear. Use the top
+    number row. No surface IDs are needed for the lighting and banner.
+
+    Ctrl+1      Pregame intro
+    Ctrl+2 / 3  Anaheim / visiting power play
+    Ctrl+5 / 6  Pressure / visiting goal
+    Ctrl+8      Show or hide the event banner
+    F5 / F7     Force on or return to automatic / toggle crowd sound
+
+    Select power plays manually. Ctrl+0 ends them. The 120-second limit
+    follows real time. Ctrl+4 previews intermission separately.
+    These previews do not change the score. Automatic cues depend on audio
+    and may repeat during replays. Exit the game to return.
+
+2   CAPTURE ONE EXHIBITION (optional)
+    This starts Toronto '27 at Anaheim '27 without the picker. Select
+    these teams in Exhibition. It ignores Anaheim surface settings and
+    writes private BMPs that can use space and slow the game. Press F9
+    at the faceoff, then again from another angle. Let several frames
+    pass after each press. Exit the game. Use 1 for normal play afterward.
+
+5   FIND THE REPORTS
+    Look in the working Hitz Eras\data folder beside the original game.
+    F9 writes anaheim_draws_*.csv. Event logs use anaheim_cues_*.csv.
+    Option 2 also saves rink_capture. Keep reports and game content private.
+
+3   REVIEW DRAWS
+    Load both draw CSVs and matching captured BMPs. Confirm one dedicated
+    surface in both angles. Leave uncertain or shared textures unassigned.
+    Export Anaheim-surfaces.json and copy it beside Anaheim-F1.cmd in
+    Engine\AnaheimNative. Back up any existing map first. C checks the file
+    format. Use 1 to try it or 6 to bypass the file without deleting it.
+    The check cannot confirm which surface is visible in the game.
+
+4   MAP RINKS
+    Run the existing local scanner. It may download Pillow for thumbnails.
+    Its optional rink_map.json goes beside Eras.cmd and controls separate
+    Test 06 artwork. Avoid overlapping replacements on the IDs being tested.
+
+7   SAVE DIAGNOSTICS
+    After exiting the game, choose 7, then 5. Anaheim-diagnostics-001.zip
+    includes the newest cue log and up to four draw reports. The ZIP
+    stays local, excludes captured images and contains no game files.
+    Numbering increases on later exports.
+
+From a terminal, --check inspects the setup without starting a build.
+--play skips the menu and --capture runs the capture test directly.
+Add --picker to --play to choose teams in the browser, or use --match
+with two team codes. To test without Anaheim surface overrides, run
+
+    Anaheim-Test.cmd --play --game "D:\Games\NHL Hitz Pro" --no-surfaces

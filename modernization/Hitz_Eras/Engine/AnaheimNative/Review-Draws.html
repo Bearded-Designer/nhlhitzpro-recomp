@@ -3,194 +3,541 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:">
-<title>Anaheim draw review · Hitz Eras</title>
+<title>Anaheim surface review · Hitz Eras</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10161e;color:#f0f5fc;font:15px/1.55 system-ui,sans-serif}
-main{max-width:1160px;margin:auto;padding:40px 4%}
-strong{font-weight:650}p{color:#aebdcb;margin:.5rem 0 1.1rem;max-width:80ch}
-h1{margin:6px 0;font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-1.5px}
-h2{font:650 20px ui-monospace,monospace;margin:0 0 12px;overflow-wrap:anywhere}
-small{color:#aebdcb}.eyebrow{color:#ff965a;letter-spacing:2px;font-size:12px;font-weight:750}
-nav{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 14px}
-input,button,label{font:inherit;border-radius:6px;border:1px solid #435369;color:inherit;background:#1a2432;padding:9px 14px;min-width:0}
-label,button{cursor:pointer}label:first-child{background:#ff8848;color:#161c22;border-color:transparent;font-weight:650}
-label:focus-within,:focus-visible{outline:3px solid #6ee0ff;outline-offset:2px}
+:root{color-scheme:dark;--ink:#eef6ff;--muted:#a3b4c8;--line:#314155;--panel:#141f2c;--orange:#ff9353;--aqua:#73dad3;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:#0b121b;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:36px 4%}
+p{margin:.4em 0 1em;max-width:82ch;color:#bdccdc}
+strong{font-weight:650}
+h1,h2,h3{line-height:1.13;margin:0 0 9px}
+h1{font-size:clamp(30px,4vw,43px);letter-spacing:-1.5px;margin-top:10px}
+h2{font-size:20px;letter-spacing:-.4px}
+h3{font-size:15px}
+code,.mono,#id{font-family:var(--mono);overflow-wrap:anywhere}
+.eyebrow{color:var(--orange);letter-spacing:2px;font-size:12px;font-weight:800}
+.eyebrow::before{content:"";display:inline-block;width:6px;height:13px;background:var(--orange);box-shadow:9px 0 var(--orange),18px 0 var(--orange);transform:skew(-26deg);margin-right:30px;vertical-align:-2px}
+.row,.tools,nav{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.row{justify-content:space-between}
+nav{margin:22px 0 12px}
+button,input,select,.file{font:inherit;min-width:0;border-radius:7px;border:1px solid #40546c;background:#1a2839;color:var(--ink);padding:9px 13px;max-width:100%}
+button,.file,select,summary,input[type=checkbox]{cursor:pointer}
+.primary{background:var(--orange);color:#171d24;font-weight:700;border-color:transparent}
+.file:focus-within,:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
 input[type=file]{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;padding:0}
-button:hover,label:hover{border-color:#ff965a}
-#summary{font-variant-numeric:tabular-nums;margin:20px 0 12px;color:#ffc49b}
-.grid{display:grid;grid-template-columns:minmax(290px,1fr) 2fr;gap:18px;margin-bottom:20px}
-aside,article{border:1px solid #303f51;background:#151e29;padding:18px;border-radius:10px;min-width:0}
-#search{width:100%;margin-bottom:12px}
-#results{overflow:auto;max-height:470px}
-#results button{width:100%;display:flex;justify-content:space-between;align-items:center;border:none;padding:11px 9px;margin:0 0 3px;font:14px ui-monospace,monospace}
-#results button[aria-pressed=true]{box-shadow:inset 3px 0 #ff965a;background:#473125}
-#results button:hover{background:#2e4053}
-canvas{width:100%;display:block;margin:12px auto;background:#0d151e;border:1px solid #334457;border-radius:6px}
-img{display:block;max-width:100%;max-height:135px;margin:10px auto}
-[hidden]{display:none!important}.note{font-size:13px;color:#aebdcb}
-#fileInfo,#matchNote{overflow-wrap:anywhere}
+input[type=checkbox]{margin:0;vertical-align:-2px;accent-color:var(--orange);width:16px;height:16px}
+[disabled],.file:has(:disabled){opacity:.52;cursor:not-allowed}
+button:enabled:hover,.file:hover,select:hover{border-color:var(--orange)}
+details{border-top:1px solid var(--line);padding:11px 0;margin-top:12px}
+summary{color:#c4d4e8;font-weight:600}
+li{padding-bottom:6px}
+.note,small{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.note code{color:#d6e4f0}
+#summary{font-variant-numeric:tabular-nums;margin:18px 0 12px;color:#ffd1b1}
+.grid{display:grid;grid-template-columns:minmax(304px,1fr) 2fr;gap:16px}
+aside,article,#mapping{border:1px solid var(--line);background:var(--panel);padding:18px;border-radius:12px;min-width:0}
+#search,#filter{display:block;width:100%;margin:0 0 10px}
+#results{overflow:auto;max-height:575px}
+#results button{width:100%;text-align:left;border:1px solid transparent;border-radius:5px;margin:0 0 4px;font:14px var(--mono)}
+#results .row{gap:5px}
+#results button[aria-pressed=true]{border-color:#ac663f;box-shadow:inset 3px 0 var(--orange);background:#412d24}
+#results button:hover{border-color:#6e86a2}
+#results small{font:12px/1.5 system-ui,sans-serif}
+.a,.warn,#ribbon{color:#ffac77}.b,.ok{color:var(--aqua)}
+#fileInfo,#captureInfo,#matchNote,#mapNote,#tip,#fail{overflow-wrap:anywhere}
+#match{display:block;max-width:100%;max-height:172px;margin:auto;image-rendering:auto}
+#capture{margin:12px 0;padding:14px;border-radius:7px;border:1px dashed var(--line);background:#0d151f}
+#match:not([hidden])+#matchNote{text-align:center;margin-top:8px}
+#stats,#ribbon{font-size:14px}
+#views,.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+#views.one{grid-template-columns:minmax(0,1fr)}
+#views>div{min-width:0}
+canvas{display:block;width:100%;background:#0d151e;border:1px solid #334457;border-radius:6px;margin:6px 0}
+#shared button{font:13px var(--mono);margin:6px 6px 0 0;padding:7px}
 #shared{margin-top:10px}
-#shared button{font:13px ui-monospace,monospace;margin:6px 6px 0 0;padding:7px}
-@media(max-width:750px){main{padding:26px 4%}.grid{grid-template-columns:1fr}#results{max-height:160px}article,aside{padding:14px}}
+#assign{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+#assign label{display:block;font-size:14px;margin:10px 0}
+#mapping{margin-top:16px}
+#mapping p{margin:10px 0}
+.slots{grid-template-columns:repeat(auto-fit,minmax(188px,1fr));gap:8px}
+.slot{padding:12px;border:1px solid var(--line);border-radius:7px;background:#0f1925}
+.slot button{border:0;background:none;padding:3px 0;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.slot .mono{font-size:14px}
+#mapNote,#tip,#fail{margin:8px 0 0}
+[hidden]{display:none!important}
+@media(max-width:760px){main{padding:26px 4%}.grid{grid-template-columns:1fr}#results{max-height:200px}article,aside,#mapping{padding:13px}}
+@media(max-width:480px){#views{grid-template-columns:1fr}.file,button,select{font-size:14px;padding:9px}#id{font-size:18px}}
 </style>
 <main>
-<div class="eyebrow">HITZ ERAS &nbsp;/&nbsp; ANAHEIM</div>
-<h1>Review a frame</h1>
-<p>Open one F9 report to see which texture IDs were used together. Add matching BMPs from your private capture folder to inspect the art. Files stay in this tab.</p>
-<nav>
-<label>Open F9 report<input type="file" id="report" accept=".csv"></label>
-<label>Add capture BMPs<input type="file" id="images" accept=".bmp" multiple></label>
+<div class="row"><div class="eyebrow">HITZ ERAS &nbsp;/&nbsp; ANAHEIM</div><small>Offline · Files stay on this device</small></div>
+<h1>Match arena surfaces</h1>
+<p>Compare two camera angles, check the captured artwork and assign only the textures you recognize. Each assignment affects every draw that uses that ID.</p>
+<nav aria-label="Local files">
+<label class="file primary">1 &nbsp; Open F9 report A<input type="file" id="report" accept=".csv"></label>
+<label class="file">2 &nbsp; Compare F9 report B<input type="file" id="compare" accept=".csv" disabled></label>
+<label class="file">3 &nbsp; Add capture BMPs<input type="file" id="images" accept=".bmp" multiple></label>
 <button id="sample">Try an example</button>
 </nav>
-<div id="fileInfo" class="note">Start Anaheim-F1.cmd with --draw-report, then press F9 during a modern Anaheim home game.</div>
+<div id="fileInfo" class="note">Use the two F9 reports from your modern Anaheim home game.</div>
+<div id="captureInfo" class="note"></div>
+<details id="help">
+<summary>How to capture two angles</summary>
+<ol>
+<li>Choose <strong>2 · Capture</strong> in <code>Anaheim-Test.cmd</code>, or start <code>Anaheim-F1.cmd --draw-report --capture --no-surfaces</code> with effects enabled. Choose modern Anaheim at home in a fresh Exhibition. Texture capture can use a lot of disk space and slow play.</li>
+<li>Press F9 at a faceoff. Allow two frames, change the view and press F9 again. Open the two <code>data/anaheim_draws_*.csv</code> reports in the Eras working game. Use different angles with the same surface in view.</li>
+<li>Add the corresponding BMPs from <code>data/rink_capture</code>. F9 alone saves no images. Keep the original filenames and keep all captures private.</li>
+</ol>
+</details>
 <div id="summary" role="status"></div>
 <div class="grid" id="workspace" hidden>
 <aside>
-<input id="search" type="search" aria-label="Filter texture IDs" placeholder="Filter texture IDs">
-<div class="note">Texture ID &nbsp; / &nbsp; Draw attempts</div>
+<input id="search" type="search" aria-label="Filter texture IDs" placeholder="Search texture IDs" autocomplete="off">
+<select id="filter" aria-label="Compare IDs">
+<option value="all">All IDs</option><option value="both">Present in A and B</option>
+<option value="art">Both with captures</option><option value="a">Only in A</option><option value="b">Only in B</option>
+<option value="active">Reactive draws</option>
+</select>
+<div id="resultCount" class="note"></div>
 <div id="results"></div>
 </aside>
 <article>
+<div id="intro"><h2>Inspect a texture</h2><p>Choose an ID to see where its draws landed in each frame. The list shows draw attempts for A and B.</p></div>
 <h2 id="id"></h2>
 <div id="stats"></div>
-<div id="ribbon" style="color:#ffa570"></div>
-<img id="match" hidden alt="Matching local texture">
+<div id="ribbon"></div>
+<div id="inspection" hidden>
+<div id="capture">
+<img id="match" hidden alt="Matching captured artwork">
 <div id="matchNote" class="note"></div>
-<canvas width="720" height="405" id="plot" aria-label="CPU draw bounds relative to each render target"></canvas>
-<div id="bounds" class="note"></div>
+</div>
+<div id="views">
+<div><h3 class="a" id="titleA"></h3><canvas width="640" height="360" id="plot" aria-label="A projected CPU bounds"></canvas><div id="bounds" class="note"></div></div>
+<div id="viewB"><h3 class="b" id="titleB"></h3><canvas width="640" height="360" id="plotB" aria-label="B projected CPU bounds"></canvas><div id="boundsB" class="note"></div></div>
+</div>
 <div id="shared" class="note"></div>
+<div id="assign">
+<h3>Assign a verified surface</h3>
+<div id="tip" class="note"></div>
+<label for="role">Surface</label>
+<select id="role"><option value="">Choose a role…</option></select>
+<label><input type="checkbox" id="verified"> I checked both angles and the BMP. This ID is dedicated to the selected surface.</label>
+<button id="add" class="primary" disabled>Confirm assignment</button>
+</div>
+</div>
 </article>
 </div>
-<p class="note">Orange rectangles show projected CPU bounds, scaled to a common frame. Offscreen targets can overlap. GPU draws have no projected positions here. One ID may appear on several surfaces. Check the image and test one board in Exhibition before saving a map.</p>
+<section id="mapping" aria-label="Surface map">
+<div class="row"><h2>Surface map</h2><div class="tools">
+<label class="file">Load map<input id="readMap" type="file" accept=".json"></label>
+<button id="save" class="primary" disabled>Save map</button>
+</div></div>
+<div class="slots" id="slots"></div>
+<div id="mapNote" role="status" class="note"></div>
+<p class="note">Place <code>Anaheim-surfaces.json</code> beside <code>Anaheim-F1.cmd</code> in <code>Engine/AnaheimNative</code>. Back up any previous map first. The file contains only the schema and verified IDs. For static rink artwork use <code>Map-Rinks.cmd</code> separately.</p>
+</section>
+<details>
+<summary>What counts as a match?</summary>
+<p>A shared ID means the texture appeared in both reports. Compare the BMP with both views and test one surface at a time. Skip shared atlases, masks, tiled ice, glass, uniforms, menus and uncertain IDs. A ribbon shared by both levels needs only one assignment.</p>
+<p>Original ribbon images must be 64–2048 pixels wide, 8–256 high and at least four times as wide as high. A screen or full-sheet ice image needs 64–2048 pixels per side, with its longer side at most three times the shorter one. These size checks cannot tell how the game maps an image onto the geometry.</p>
+<p>Rectangles show CPU bounds normalized to each render target. Offscreen draws can overlap. GPU draws have no CPU positions here. The CSV records up to 4,096 prepared draws and may omit some. Render-target dimensions describe where the game draws, while the BMP gives the texture size.</p>
+</details>
 </main>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-const columns = 'frame,attempts,draw,width,height,triangles,gpu,combiner,depth,blend,left,top,right,bottom,base_id,stage0,stage1,stage2,stage3,ribbon_id';
-let groups = [], files = new Map(), selected = '', preview = '', sample = false, revision = 0;
-function parse(csv) {
-  const lines = csv.trim().split(/\r?\n/);
-  const header=lines.shift(), paired=header===columns+',ribbon_id_2';
-  if ((!paired && header !== columns) || lines.length > 4096) throw Error('Choose an original Anaheim F9 CSV.');
-  if (!lines.length) throw Error('No draw attempts in this frame. Try F9 during play.');
-  const data = new Map();
-  let frame, expected;
-  for (const [index, line] of lines.entries()) {
-    const items = line.split(',');
-    const [f,n,i,w,h,tris,gpu,rc,z,blend] = items.slice(0,10).map(Number);
-    const rect = items.slice(10,14);
-    const known = rect.every(v => /^-?\d+\.\d+$/.test(v));
-    if (items.length !== (paired?21:20) || items.slice(0,10).some(v => !/^\d{1,10}$/.test(v)) ||
-        i !== index || !w || !h || n < lines.length || Math.max(gpu,rc,z,blend)>1 ||
-        (!known && rect.some(Boolean)) || items.slice(14).some(v=>v&&!/^[A-F0-9]{16}$/.test(v)) ||
-        (i && (frame !== f || n !== expected))) throw Error('Unexpected data in row ' + (index+2) + '. Use the unedited CSV.');
-    frame=f; expected=n;
-    const active = rc ? items.slice(15,19) : [items[14]];
-    for (const id of new Set(active.filter(Boolean))) {
-      if (!data.has(id)) data.set(id, {id,draws:[],stages:new Set(),targets:new Set(),paired:new Map(),led:0,tris:0});
-      const group = data.get(id);
-      group.draws.push({gpu, z, w, h, rect:known ? rect.map(Number) : null});
-      group.tris += tris;
-      if(items[19]===id||items[20]===id)group.led++;
-      for(const other of new Set(active.filter(v=>v&&v!==id)))
-        group.paired.set(other,(group.paired.get(other)||0)+1);
+const schema='anaheim.surfaces.v1';
+const roles={ribbon1:'Ribbon 1',ribbon2:'Ribbon 2',screen:'Center screen',ice:'Full-sheet ice'};
+const columns='frame,attempts,draw,width,height,triangles,gpu,combiner,depth,blend,left,top,right,bottom,base_id,stage0,stage1,stage2,stage3,ribbon_id';
+const headers=[columns,columns+',ribbon_id_2',columns+',ribbon_id_2,screen_id,ice_id'];
+const hex=/^[0-9a-fA-F]{16}$/;
+const sampleIDs=new Set(['A103B0315D73AC91','C40180D1C69297D5','EFA0700341110079','8F6B7CA100000001']);
+const validID=id=>typeof id==='string' && hex.test(id) && !/^(0{16}|F{16})$/i.test(id) && !sampleIDs.has(id.toUpperCase());
+let A=null, B=null, groups=[], selected='', sample=false, token=0, preview='', imageToken=0;
+const files=new Map(), assigned=new Map(), verified=new Set();
+for(const [key,name] of Object.entries(roles)) $('role').add(new Option(name,key));
+
+function parse(csv,name){
+  const lines=csv.trim().split(/\r?\n/), header=lines.shift();
+  if(!headers.includes(header) || lines.length>4096)throw Error('Choose an original Anaheim F9 CSV.');
+  if(!lines.length)throw Error('No draw attempts in this frame. Press F9 during play.');
+  const count=lines.length, fields=header.split(',').length, data=new Map();
+  let frame,expected,hits=0;
+  for(const [index,line] of lines.entries()){
+    const cols=line.split(',');
+    const [f,n,i,w,h,tris,gpu,rc,z,blend]=cols.slice(0,10).map(Number);
+    const rect=cols.slice(10,14);
+    const known=rect.every(v=>/^-?\d+\.\d+$/.test(v)&&Number.isFinite(Number(v)));
+    if(cols.length!==fields || cols.slice(0,10).some(v=>!/^\d{1,10}$/.test(v)) ||
+       i!==index || !w || !h || n<count || Math.max(gpu,rc,z,blend)>1 ||
+       (!known&&rect.some(Boolean)) || cols.slice(14).some(v=>v&&!hex.test(v)) ||
+       (i&&(frame!==f || expected!==n)))throw Error('Unexpected values in row '+(index+2)+'. Use the unedited CSV.');
+    frame=f;expected=n;
+    const ids=cols.slice(14).map(s=>s.toUpperCase()), sources=rc?ids.slice(1,5):[ids[0]];
+    const unique=new Set(sources.filter(Boolean));
+    const reactive=ids.slice(5);
+    if(reactive.some(id=>unique.has(id)))hits++;
+    for(const id of unique){
+      if(!data.has(id))data.set(id,{draws:[],stages:new Set(),targets:new Set(),paired:new Map(),uses:[0,0,0,0],tris:0});
+      const group=data.get(id);
+      group.draws.push({gpu,w,h,rect:known?rect.map(Number):null});
+      group.tris+=tris;
+      reactive.forEach((value,k)=>{if(value===id)group.uses[k]++});
+      for(const other of unique)if(other!==id)group.paired.set(other,(group.paired.get(other)||0)+1);
       group.targets.add(w+'×'+h);
-      active.forEach((value,k)=>{if(value===id) group.stages.add(rc?'S'+k:'Base')});
+      sources.forEach((value,k)=>{if(value===id)group.stages.add(rc?'S'+k:'Base')});
     }
   }
-  return {frame, expected, count:lines.length, list:[...data.values()].sort((a,b)=>b.draws.length-a.draws.length)};
+  return {name,frame,expected,count,hits,data,raw:lines.join('\n')};
 }
-function select(group) {
-  selected=group.id;
-  for (const btn of $('results').children) btn.setAttribute('aria-pressed', btn.dataset.id===selected);
-  $('id').textContent=selected;
-  const n=group.draws.length, gpu=group.draws.filter(d=>d.gpu).length;
-  $('stats').textContent=n+' attempts · '+group.tris.toLocaleString()+' triangles · '+gpu+' GPU transforms · '+[...group.stages].join(', ');
-  $('ribbon').textContent=group.led ? 'Reactive ribbon selected for '+group.led+' of '+n+' draw attempts' : '';
-  const ctx=$('plot').getContext('2d'), W=ctx.canvas.width, H=ctx.canvas.height;
+function displayReport(report){
+  return 'Frame '+report.frame+' · '+report.count+' of '+report.expected+' attempts'+(report.count<report.expected?' · Partial report':'');
+}
+function compare(){
+  const ids=new Set([...(A?.data.keys()||[]),...(B?.data.keys()||[])]);
+  groups=Array.from(ids,id=>{
+    const a=A.data.get(id),b=B?.data.get(id);
+    return {id,a,b,both:!!(a&&b),count:(a?.draws.length||0)+(b?.draws.length||0)};
+  }).sort((a,b)=>Number(b.both)-Number(a.both)||b.count-a.count);
+  $('search').value='';$('filter').value='all';
+  $('workspace').hidden=!A;
+  $('compare').disabled=!A||sample;
+  $('fileInfo').textContent=A?(sample?'Illustrative example · Synthetic draw data':'A · '+A.name+(B?'     /     B · '+B.name:'')):'Choose a report to get started.';
+  const common=groups.filter(g=>g.both).length;
+  $('summary').textContent=A?[displayReport(A),...(B?[displayReport(B),common+' shared IDs']:[]),groups.length+' texture IDs'].join('   /   '):'';
+  selected=sample?groups[0].id:'';
+  verified.clear();
+  filter();
+  showMap();
+}
+function plot(group,report,suffix,label,color){
+  const canvas=$('plot'+suffix),note=$('bounds'+suffix);
+  $('title'+label).textContent=label+' · Frame '+report.frame;
+  canvas.hidden=true;
+  if(!group){note.textContent='ID absent from this report.';return}
+  const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
   ctx.clearRect(0,0,W,H);
-  ctx.strokeStyle='#233346';
+  ctx.strokeStyle='#233346';ctx.lineWidth=1;
   for(let i=1;i<8;i++){
     ctx.beginPath();ctx.moveTo(i*W/8,0);ctx.lineTo(i*W/8,H);ctx.moveTo(0,i*H/8);ctx.lineTo(W,i*H/8);ctx.stroke();
   }
   let visible=0;
-  for (const d of group.draws) {
+  for(const d of group.draws){
     if(!d.rect)continue;
-    const [x,y,r,b]=d.rect;
-    const clip=v=>Math.min(1,Math.max(0,v));
+    const [x,y,r,b]=d.rect,clip=v=>Math.min(1,Math.max(0,v));
     const left=clip(x/d.w)*W,top=clip(y/d.h)*H,width=clip(r/d.w)*W-left,height=clip(b/d.h)*H-top;
     if(width<=0||height<=0)continue;
-    ctx.fillStyle='rgba(255,120,45,.10)';ctx.strokeStyle='#ff8848';ctx.lineWidth=2;
+    ctx.fillStyle=color+'1a';ctx.strokeStyle=color;ctx.lineWidth=2;
     ctx.fillRect(left,top,width,height);ctx.strokeRect(left,top,width,height);visible++;
   }
-  $('plot').hidden=!visible;
-  $('bounds').textContent=(visible ? visible+' visible CPU bounds' : 'No visible CPU bounds')+' · Targets '+[...group.targets].join(', ');
-  const shared=$('shared');
-  shared.replaceChildren();
-  if(group.paired.size){
-    const pairs=[...group.paired].sort((a,b)=>b[1]-a[1]).slice(0,6);
-    shared.append('IDs in the same draw, by frequency',document.createElement('br'));
-    for(const [other,count] of pairs){
+  canvas.hidden=!visible;
+  const gpu=group.draws.filter(d=>d.gpu).length;
+  note.textContent=group.draws.length+' attempts · '+group.tris.toLocaleString()+' triangles · '+gpu+' GPU transforms · '+
+    [...group.stages].join(', ')+' · '+(visible?visible+' visible CPU bounds':'No visible CPU bounds')+' · Targets '+[...group.targets].join(', ');
+}
+function jump(id){
+  selected=id;$('search').value='';$('filter').value='all';filter();
+  $('id').scrollIntoView({block:'nearest'});
+}
+function inspect(group){
+  selected=group?.id||'';
+  for(const btn of $('results').children)btn.setAttribute('aria-pressed',btn.dataset.id===selected);
+  $('inspection').hidden=!group;$('intro').hidden=!!group;
+  $('id').textContent=selected;$('stats').textContent='';
+  if(preview)URL.revokeObjectURL(preview);
+  preview='';$('match').hidden=true;$('match').removeAttribute('src');
+  $('role').value='';$('verified').checked=false;
+  if(!group){
+    $('ribbon').textContent=[A,B].filter(r=>r?.hits).map(r=>'Frame '+r.frame+' · Reactive surfaces selected for '+r.hits+' of '+r.count+' attempts').join(' / ');
+    return;
+  }
+  const {a,b,both}=group;
+  $('stats').textContent=both?'Shared by A and B':a?'Report A only':'Report B only';
+  const uses=[];
+  for(const [tag,g] of [['A',a],['B',b]])if(g)g.uses.forEach((n,i)=>{
+    if(n)uses.push(tag+' · '+Object.values(roles)[i]+' selected for '+n+' of '+g.draws.length+' attempts');
+  });
+  $('ribbon').textContent=uses.join(' / ');
+  plot(a,A,'','A','#ff9052');
+  $('viewB').hidden=!B;$('views').classList.toggle('one',!B);
+  if(B)plot(b,B,'B','B','#61d5cf');
+  const shared=$('shared');shared.replaceChildren();
+  const refs=new Set([...(a?.paired.keys()||[]),...(b?.paired.keys()||[])]);
+  if(refs.size){
+    shared.append('Used in the same draws',document.createElement('br'));
+    for(const id of [...refs].slice(0,8)){
       const link=document.createElement('button');
-      link.textContent=other+' × '+count;
-      link.onclick=()=>{selected=other;$('search').value='';filter();};
-      shared.append(link);
+      link.textContent=id+' · A '+(a?.paired.get(id)||0)+(B?' / B '+(b?.paired.get(id)||0):'');
+      link.onclick=()=>jump(id);shared.append(link);
     }
   }
-  if(preview)URL.revokeObjectURL(preview);
-  preview='';
-  const file=sample?null:files.get(selected);
-  $('match').hidden=!file;
-  $('matchNote').textContent=file ? file.name : sample?'Example IDs are invented.':'No matching BMP selected.';
-  if(file){preview=URL.createObjectURL(file);$('match').src=preview}
+  const art=sample?null:files.get(selected);
+  $('matchNote').textContent=sample?'Example IDs are invented. Export is disabled.':
+    !art?'No matching BMP selected.':art.error||art.file.name;
+  if(art&&!art.error){
+    const img=$('match'), url=URL.createObjectURL(art.file);
+    preview=url;
+    img.onload=()=>{
+      if(preview!==url)return;
+      if(img.naturalWidth!==art.w||img.naturalHeight!==art.h){img.onerror();return}
+      art.decoded=true;
+      img.hidden=false;
+      $('matchNote').textContent='Texture '+art.w+' × '+art.h+' px · '+art.file.name;
+      const item=$('results').querySelector('[data-id="'+selected+'"] small');
+      if(item)item.textContent=sizeLabel(art);
+      eligibility();
+    };
+    img.onerror=()=>{
+      if(preview!==url)return;
+      art.error='Cannot decode this BMP. Choose the original capture.';
+      $('matchNote').textContent=art.error;
+      eligibility();
+    };
+    img.src=url;
+  }
+  eligibility();
+}
+function sizeLabel(art){
+  return !art?'':art.error?'Check BMP':art.w?art.w+' × '+art.h+' px':'BMP';
 }
 function filter(){
-  const query=$('search').value.trim().toUpperCase();
-  const results=groups.filter(g=>g.id.includes(query));
+  const query=$('search').value.trim().toUpperCase(), mode=$('filter').value;
+  const results=groups.filter(g=>g.id.includes(query)&&(
+    mode==='all'||(mode==='both'&&g.both)||(mode==='art'&&g.both&&files.has(g.id)&&!sample)||
+    (mode==='a'&&g.a&&!g.b)||(mode==='b'&&g.b&&!g.a)||
+    (mode==='active'&&[g.a,g.b].some(d=>d?.uses.some(Boolean)))));
   const box=$('results');box.replaceChildren();
-  for(const group of results){
-    const button=document.createElement('button'), count=document.createElement('small');
-    button.dataset.id=group.id;button.textContent=group.id;count.textContent=group.draws.length;
-    button.append(count);button.onclick=()=>select(group);box.append(button);
+  $('resultCount').textContent=results.length+' IDs · Draw attempts by report';
+  for(const g of results){
+    const button=document.createElement('button');
+    button.dataset.id=g.id;
+    const row=document.createElement('div');row.className='row';
+    row.append(g.id);
+    const size=document.createElement('small');
+    size.textContent=sizeLabel(sample?null:files.get(g.id));row.append(size);
+    button.append(row);
+    for(const [name,group] of [['A',g.a],['B',g.b]])if(group){
+      const marker=document.createElement('span');
+      marker.className=name.toLowerCase();marker.textContent=name+' '+group.draws.length+'  ';button.append(marker);
+    }
+    button.onclick=()=>inspect(g);
+    box.append(button);
   }
-  $('workspace').querySelector('article').hidden=!results.length;
-  if(results.length)select(results.find(g=>g.id===selected)||results[0]);
-  else box.textContent='No matching texture IDs.';
+  if(!results.length)box.textContent='No IDs match the current filters.';
+  inspect(results.find(g=>g.id===selected)||(sample?results[0]:null));
 }
-function load(csv,name,isSample=false){
-  const {frame, expected, count, list}=parse(csv);
-  groups=list;selected='';sample=isSample;
-  $('fileInfo').textContent=name;
-  $('summary').textContent='Frame '+frame+' · '+count+' of '+expected+' attempts · '+groups.length+' texture IDs'+(count<expected?' · Partial report':'');
-  $('search').value='';$('workspace').hidden=!groups.length;
-  filter();
+
+// The report dimensions belong to render targets. Only use the source BMP
+// to check the size accepted by the native texture replacement path.
+function fits(key,{w,h}){
+  if(key==='ribbon1'||key==='ribbon2')return w>=64&&w<=2048&&h>=8&&h<=256&&w>=4*h;
+  return Math.min(w,h)>=64&&Math.max(w,h)<=2048&&Math.max(w,h)<=3*Math.min(w,h);
 }
-$('report').onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;
-  const current=++revision;
-  try {
-    if(file.size>4*1024*1024)throw Error('Choose one F9 report under 4 MB.');
-    const text=await file.text();
-    if(current===revision)load(text,file.name);
-  } catch(error) {
-    if(current===revision){$('summary').textContent=error.message;$('workspace').hidden=true;$('fileInfo').textContent=file.name;}
-  } finally {e.target.value=''}
+function eligible(id,key){
+  const art=files.get(id);
+  return !sample&&validID(id)&&A?.data.has(id)&&B?.data.has(id)&&art?.decoded&&!art.error&&fits(key,art);
+}
+function eligibility(){
+  const id=selected,art=files.get(id),role=$('role');
+  const existing=[...assigned].find(([,value])=>value===id)?.[0];
+  const options=[...role.options].slice(1);
+  for(const item of options){
+    const key=item.value;
+    item.disabled=!eligible(id,key) || $('match').hidden ||
+      (assigned.has(key)&&assigned.get(key)!==id) || (existing && existing!==key) || verified.has(key);
+  }
+  const ready=options.some(item=>!item.disabled);
+  if(role.selectedOptions[0]?.disabled)role.value='';
+  role.disabled=!ready;
+  $('verified').disabled=!ready||!role.value;
+  if($('verified').disabled)$('verified').checked=false;
+  $('add').disabled=$('verified').disabled||!$('verified').checked;
+  $('tip').textContent=sample?'Open real F9 reports to create a map.':
+    !validID(id)?'Reserved and synthetic IDs cannot be mapped.':
+    !B?'Open a second report from another camera angle.':
+    !(A.data.has(id)&&B.data.has(id))?'This texture must appear in both reports.':
+    !art||art.error?'Add the original capture BMP for this ID.':
+    $('match').hidden?'Checking the capture…':
+    existing&&verified.has(existing)?'Confirmed for '+roles[existing]+'. Remove it in the map before changing its role.':
+    !Object.keys(roles).some(key=>fits(key,art))?'The captured dimensions are outside the supported ranges.':
+    !ready?'No available role fits this BMP. Check existing assignments below.':
+    existing?'Review the imported '+roles[existing]+' ID and select its role to confirm it.':
+    'Only roles that fit the BMP dimensions and are still free are available. Check the actual artwork before confirming.';
+}
+function canExport(){
+  const ids=[...assigned.values()];
+  return !sample && ids.length>0 && new Set(ids).size===ids.length &&
+    [...assigned].every(([key,id])=>verified.has(key)&&eligible(id,key));
+}
+function showMap(message=''){
+  const slots=$('slots');slots.replaceChildren();
+  for(const [key,name] of Object.entries(roles)){
+    const card=document.createElement('div');card.className='slot';card.dataset.role=key;
+    const title=document.createElement('h3');title.textContent=name;card.append(title);
+    const id=assigned.get(key),state=document.createElement('div');
+    if(!id){state.textContent='Unassigned';state.className='note';card.append(state)}
+    else{
+      const complete=verified.has(key)&&eligible(id,key);
+      state.textContent=complete?'Verified':'Needs review';
+      state.className=complete?'note ok':'note warn';
+      const inspect=document.createElement('button');inspect.textContent=id;inspect.className='mono';
+      inspect.onclick=()=>{
+        if(!groups.some(g=>g.id===id)){
+          $('mapNote').textContent='Open reports containing '+id+' to verify this surface.';
+          return;
+        }
+        jump(id);
+      };
+      const remove=document.createElement('button');remove.textContent='Remove';
+      remove.setAttribute('aria-label','Remove '+name);
+      remove.onclick=()=>{
+        assigned.delete(key);verified.delete(key);
+        $('verified').checked=false;showMap();eligibility();
+      };
+      const controls=document.createElement('div');controls.className='row';controls.append(state,remove);
+      card.append(inspect,controls);
+    }
+    slots.append(card);
+  }
+  $('save').disabled=!canExport();
+  $('mapNote').textContent=message||(sample?'Example mode · Real IDs are required to save a map.':
+    !assigned.size?'Start with one dedicated surface. Unassigned roles will be omitted.':
+    canExport()?verified.size+' verified · Ready to save.':'Select each pending ID to confirm it, or remove it before saving.');
+}
+$('role').onchange=()=>{$('verified').checked=false;eligibility()};
+$('verified').onchange=eligibility;
+$('add').onclick=()=>{
+  eligibility();
+  if($('add').disabled)return;
+  const key=$('role').value;
+  assigned.set(key,selected);verified.add(key);
+  showMap();eligibility();
 };
-$('images').onchange=e=>{
-  for(const file of e.target.files)if(/^[0-9a-f]{16}.*\.bmp$/i.test(file.name))files.set(file.name.slice(0,16).toUpperCase(),file);
-  const group=groups.find(g=>g.id===selected);if(group)select(group);
-  e.target.value='';
+$('save').onclick=()=>{
+  if(!canExport())return;
+  const data={schema};
+  for(const key of Object.keys(roles))if(assigned.has(key))data[key]=assigned.get(key);
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+  link.download='Anaheim-surfaces.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+function parseMap(text){
+  const data=JSON.parse(text);
+  if(!data||data.schema!==schema)throw Error('Choose an Anaheim surface map.');
+  // All fields are scalars. Compare the raw key count with the parsed
+  // object so a repeated key cannot silently replace an assignment.
+  const fieldCount=(text.match(/"(?:[^"\\]|\\.)*"\s*:/g)||[]).length;
+  if(fieldCount!==Object.keys(data).length)throw Error('Check the map for repeated keys.');
+  const map=new Map(),seen=new Set();
+  for(const [key,id] of Object.entries(data)){
+    if(key==='schema')continue;
+    if(!Object.hasOwn(roles,key)||!validID(id))throw Error('Unknown role, invalid ID or reserved ID in this map.');
+    const value=id.toUpperCase();
+    if(seen.has(value))throw Error('A texture ID can only be assigned once.');
+    seen.add(value);map.set(key,value);
+  }
+  if(!map.size)throw Error('The selected map has no surface IDs.');
+  return map;
+}
+$('readMap').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  const current=++token;
+  try{
+    if(file.size>8192)throw Error('Choose a surface map smaller than 8 kB.');
+    const next=parseMap(await file.text());
+    if(current!==token)return;
+    if(sample){A=B=null;sample=false;compare()}
+    // Merge without silently overwriting a confirmed mapping.
+    for(const [key,id] of next){
+      if((assigned.has(key)&&assigned.get(key)!==id)||[...assigned].some(([k,v])=>v===id&&k!==key))
+        throw Error('Remove the conflicting assignment before loading this map.');
+    }
+    for(const [key,id] of next){assigned.set(key,id);verified.delete(key)}
+    $('verified').checked=false;showMap('Map loaded. Review each imported ID against both angles and a matching BMP.');
+    eligibility();
+  }catch(err){
+    if(current===token)$('mapNote').textContent=err instanceof SyntaxError?'Choose a valid JSON file.':err.message;
+  }
+};
+async function readReport(e,second){
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  const current=++token;
+  try{
+    if(file.size>4*1024*1024)throw Error('Choose one F9 report under 4 MB.');
+    const report=parse(await file.text(),file.name);
+    if(current!==token)return;
+    if(second){
+      if(!A||sample)throw Error('Open your first F9 report.');
+      if(A.raw===report.raw)throw Error('These reports are identical. Capture another camera angle.');
+      B=report;
+    }else{A=report;B=null;sample=false}
+    compare();
+  }catch(error){
+    if(current!==token)return;
+    if(!second){A=null;sample=false}
+    B=null;compare();$('summary').textContent=error.message;
+  }
+}
+$('report').onchange=e=>readReport(e,false);
+$('compare').onchange=e=>readReport(e,true);
+$('images').onchange=async e=>{
+  const list=[...e.target.files];e.target.value='';if(!list.length)return;
+  const current=++imageToken;
+  const added=new Map();
+  for(const file of list){
+    const m=file.name.match(/^([0-9a-f]{16})(?:[^a-f0-9].*)?\.bmp$/i);
+    if(!m)continue;
+    const id=m[1].toUpperCase();
+    added.set(id,added.has(id)?{error:'Several BMPs have this ID. Select only the original.'}:{file});
+  }
+  $('captureInfo').textContent='Reading capture file headers…';
+  const entries=[...added.values()];
+  for(let i=0;i<entries.length;i+=16){
+    if(current!==imageToken)return;
+    await Promise.all(entries.slice(i,i+16).map(async art=>{
+      if(art.error)return;
+      const f=art.file;
+      try{
+        const view=new DataView(await f.slice(0,54).arrayBuffer());
+        const w=view.getInt32(18,true), h=Math.abs(view.getInt32(22,true));
+        const tag=f.name.match(/^[a-f0-9]{16}_(\d+)x(\d+)/i);
+        if(view.getUint16(0,true)!==0x4d42 || view.getUint32(14,true)<40 ||
+           !h || w<=0 || w>4096 || h>4096 || f.size>68*1024*1024 ||
+           (tag&&(Number(tag[1])!==w||Number(tag[2])!==h)))throw Error();
+        art.w=w;art.h=h;
+      }catch{art.error='Unreadable BMP or inconsistent dimensions. Choose an unmodified capture.'}
+    }));
+  }
+  if(current!==imageToken)return;
+  for(const [id,art] of added){
+    files.set(id,art);
+    for(const [key,value] of assigned)if(value===id)verified.delete(key);
+  }
+  const errors=entries.filter(art=>art.error).length;
+  $('captureInfo').textContent=added.size?
+    files.size+' capture ID'+(files.size===1?'':'s')+' · '+errors+' error'+(errors===1?'':'s')+' in this batch':
+    'Choose BMP captures beginning with 16 hex digits.';
+  filter();showMap();
 };
 $('search').oninput=filter;
+$('filter').onchange=filter;
 $('sample').onclick=()=>{
-  revision++;
-  load([columns,
+  token++;
+  sample=true;
+  A=parse([columns,
     '83,4,0,640,480,14,0,1,1,0,5.0,85.0,280.0,144.0,,A103B0315D73AC91,,,,A103B0315D73AC91',
     '83,4,1,640,480,12,0,1,1,0,280.0,85.0,635.0,144.0,,A103B0315D73AC91,C40180D1C69297D5,,,A103B0315D73AC91',
     '83,4,2,640,480,48,1,1,1,0,,,,,,EFA0700341110079,,,,',
     '83,4,3,640,480,10,0,0,0,1,310.0,203.0,371.0,277.0,8F6B7CA100000001,,,,,'
-  ].join('\n'),'Illustrative example · Synthetic draw data',true);
+  ].join('\n'),'Example A');
+  B=parse([columns,
+    '93,3,0,640,480,14,0,1,1,0,12.0,27.0,203.0,105.0,,A103B0315D73AC91,,,,A103B0315D73AC91',
+    '93,3,1,640,480,12,0,1,1,0,203.0,42.0,627.0,173.0,,A103B0315D73AC91,C40180D1C69297D5,,,A103B0315D73AC91',
+    '93,3,2,640,480,48,1,1,1,0,,,,,,EFA0700341110079,,,,'
+  ].join('\n'),'Example B');
+  compare();
 };
+showMap();
 </script>
 </html>

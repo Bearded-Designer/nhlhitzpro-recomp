@@ -1,5 +1,5 @@
 diff --git a/native/src/backend_d3d11.c b/native/src/backend_d3d11.c
-index 5aa4524..44233df 100644
+index 5aa4524..7c04797 100644
 --- a/native/src/backend_d3d11.c
 +++ b/native/src/backend_d3d11.c
 @@ -44,6 +44,7 @@
@@ -24,10 +24,15 @@ index 5aa4524..44233df 100644
      om_init(cfg_path, NULL);   /* [online]; NULL: online_menu.c restarts the game itself */
  }
 
-@@ -1324,6 +1330,10 @@ static LRESULT CALLBACK wndproc(HWND h, UINT m, WPARAM w, LPARAM l)
+@@ -1324,12 +1330,25 @@ static LRESULT CALLBACK wndproc(HWND h, UINT m, WPARAM w, LPARAM l)
              if (!(l & (1L << 30))) set_listen_key((int)w);
              return 0;
          }
++        if (ana_profile && !s_q_active && !s_build_active && w >= '0' && w <= '8' &&
++            GetKeyState(VK_CONTROL) < 0 && GetKeyState(VK_MENU) >= 0) {
++            if (!(l & (1L << 30))) ana_control((unsigned)(w-'0'), GetTickCount());
++            return 0;
++        }
 +        if (ana_reports && !s_q_active && !s_build_active && w==VK_F9) {
 +            if (!(l & (1L << 30))) ana_request();
 +            return 0;
@@ -35,7 +40,18 @@ index 5aa4524..44233df 100644
          if (ar_read(&ar_ready) && !s_q_active && !s_build_active && w>=VK_F5 && w<=VK_F8) {
              if (!(l & (1L << 30))) {
                  if(w==VK_F5) InterlockedExchange(&ar_force,!ar_read(&ar_force));
-@@ -2375,6 +2385,7 @@ typedef struct {
+                 if(w==VK_F6) InterlockedExchange(&ar_lights,!ar_read(&ar_lights));
+                 if(w==VK_F7) InterlockedExchange(&ar_sound,!ar_read(&ar_sound));
+-                if(w==VK_F8) ar_event(5,GetTickCount());
++                if(w==VK_F8) {
++                    DWORD now = GetTickCount();
++                    if (ana_profile && ana_director.control == 7) ana_control(0, now);
++                    ar_event(5,now);
++                }
+             }
+             return 0;
+         }
+@@ -2375,6 +2394,7 @@ typedef struct {
      uint32_t off, color, w, h, pitch;
      uint64_t hash;
      uint32_t hash_flip;              /* flip count when the texture was last checked */
@@ -43,7 +59,7 @@ index 5aa4524..44233df 100644
      uint64_t sample;                 /* cheap sampled hash */
      uint64_t full_us;                /* time of the last full hash */
      ID3D11Texture2D *tex;
-@@ -2401,12 +2412,14 @@ static unsigned tex_hint_slot(const Nv2aTexture *t)
+@@ -2401,12 +2421,14 @@ static unsigned tex_hint_slot(const Nv2aTexture *t)
  /* The F1 anisotropic filter needs mip levels to work from: with it on, guest textures are
   * made with a full mip chain (built on the GPU from level 0 after each upload); with it off
   * they stay single-level, exactly as before. A change of the setting remakes the cache. */
@@ -58,7 +74,7 @@ index 5aa4524..44233df 100644
      for (i = 0; i < s_ntex; i++) {
          if (s_tex[i].srv) ID3D11ShaderResourceView_Release(s_tex[i].srv);
          if (s_tex[i].tex) ID3D11Texture2D_Release(s_tex[i].tex);
-@@ -2761,6 +2774,7 @@ static TexEntry *get_texture(const Nv2aTexture *t)
+@@ -2761,6 +2783,7 @@ static TexEntry *get_texture(const Nv2aTexture *t)
      s_dec_us += qpc_us() - t0;
      s_dec_n++;
      ph = px_hash(t->width, t->height, s_scratch);
@@ -66,7 +82,7 @@ index 5aa4524..44233df 100644
      {
          static const char *td_off; static int td_init, td_n;
          if (!td_init) { td_init = 1; td_off = getenv("RECOMP_D3D11_TEXDUMP"); }
-@@ -2915,6 +2929,7 @@ static TexEntry *get_texture(const Nv2aTexture *t)
+@@ -2915,6 +2938,7 @@ static TexEntry *get_texture(const Nv2aTexture *t)
      }
      s_up_n++;
      e->hash = h;
@@ -74,7 +90,7 @@ index 5aa4524..44233df 100644
      e->sample = span ? sample_span((const uint8_t *)xbox_GetMemoryOffset() + t->offset, span) : 0;
      e->full_us = t0;
      e->hash_flip = g.flips;
-@@ -3361,6 +3376,7 @@ static void be_draw_impl(const Nv2aSurface *s, const Nv2aBatch *b)
+@@ -3361,6 +3385,7 @@ static void be_draw_impl(const Nv2aSurface *s, const Nv2aBatch *b)
      ID3D11SamplerState *rc_smp[4] = { NULL, NULL, NULL, NULL };
      RcConsts rcc;
      int gpu = 0;                      /* GPU vertex-program batch: no CPU vertices (d3d11_gvs.inc) */
@@ -82,7 +98,7 @@ index 5aa4524..44233df 100644
 
      if (!b || !b->count || !b->state || !init_window_and_device()) return;
      {   const Nv2aBatchExt *x0 = nv2a_pbx_current();
-@@ -3523,7 +3539,7 @@ static void be_draw_impl(const Nv2aSurface *s, const Nv2aBatch *b)
+@@ -3523,7 +3548,7 @@ static void be_draw_impl(const Nv2aSurface *s, const Nv2aBatch *b)
          if (!srv && !src) srv = zeta_as_texture(b->texture);
          if (!srv && !src) {
              TexEntry *e = get_texture(b->texture);
@@ -91,7 +107,7 @@ index 5aa4524..44233df 100644
          }
          if (srv) {
              smp = get_sampler(b->texture);
-@@ -3567,7 +3583,7 @@ static void be_draw_impl(const Nv2aSurface *s, const Nv2aBatch *b)
+@@ -3567,7 +3592,7 @@ static void be_draw_impl(const Nv2aSurface *s, const Nv2aBatch *b)
                  if (!sv && !src) sv = zeta_as_texture(&x->tex[st]);
                  if (!sv && !src) {
                      TexEntry *e = get_texture(&x->tex[st]);
@@ -100,7 +116,7 @@ index 5aa4524..44233df 100644
                  }
              }
              if (sv) {
-@@ -3585,6 +3601,7 @@ static void be_draw_impl(const Nv2aSurface *s, const Nv2aBatch *b)
+@@ -3585,6 +3610,7 @@ static void be_draw_impl(const Nv2aSurface *s, const Nv2aBatch *b)
                  rcc.uvs[st][0] = rcc.uvs[st][1] = 1.0f; rcc.uvs[st][2] = 0.0f;
              }
              rc_srv[st] = sv;
@@ -108,7 +124,7 @@ index 5aa4524..44233df 100644
          }
      } else {
          x = NULL;
-@@ -3592,6 +3609,14 @@ static void be_draw_impl(const Nv2aSurface *s, const Nv2aBatch *b)
+@@ -3592,6 +3618,15 @@ static void be_draw_impl(const Nv2aSurface *s, const Nv2aBatch *b)
 
      memset(&dc, 0, sizeof dc);
      dc.textured = (srv && smp) ? 1 : 0;
@@ -118,12 +134,22 @@ index 5aa4524..44233df 100644
 +        if (!dc.textured) ana_ids[0] = 0;
 +        ana_draw(ana_ids, count, gpu ? NULL : b->vertices, r->w, r->h,
 +                 !!x, !!rs->depth_test_enable, !!rs->blend_enable,
-+                 ana_draw_id(0, views, slots), ana_draw_id(1, views, slots));
++                 ana_draw_id(0, views, slots), ana_draw_id(1, views, slots),
++                 ana_draw_id(2, views, slots), ana_draw_id(3, views, slots));
 +    }
      dc.inv_w = isz_w; dc.inv_h = isz_h;
      dc.surf_w = (float)r->w; dc.surf_h = (float)r->h; dc.zscale = zscale;
      dc.aref = (float)(rs->alpha_ref & 0xFF);
-@@ -4477,6 +4502,7 @@ static const char k_hlsl_aspect[] =
+@@ -4452,7 +4487,7 @@ static RenderTarget *s_asp_last;     /* the last presented game image (valid bet
+ static const char k_hlsl_aspect[] =
+ "Texture2D t0 : register(t0);\n"
+ "SamplerState s0 : register(s0);\n"
+-"cbuffer C : register(b0) { float4 src; float4 club; float4 pulse; };\n"
++"cbuffer C : register(b0) { float4 src; float4 club; float4 pulse; float4 scene; uint4 letters[7]; };\n"
+ "struct V { float4 p : SV_Position; float2 uv : TEXCOORD0; };\n"
+ "V vs_a(uint id : SV_VertexID) { V o; float2 p = float2((id << 1) & 2, id & 2);\n"
+ "  o.uv = p; o.p = float4(p * float2(2, -2) + float2(-1, 1), 0, 1); return o; }\n"
+@@ -4477,6 +4512,7 @@ static const char k_hlsl_aspect[] =
  "  float textureDetail=smoothstep(.055,.30,length(nearCol-rgb));\n"
  "  float rim=smoothstep(.45,.93,max(abs(d.x),abs(d.y)));\n"
  "  float crowd=rim*(1-ice)*smoothstep(.10,.31,l)*(1-smoothstep(.59,.83,l));\n"
@@ -131,16 +157,33 @@ index 5aa4524..44233df 100644
  "  float chase=.5+.5*cos(11*uv.x-2.00*pulse.x+3*uv.y);\n"
  "  float section=floor(uv.x*28)+floor(uv.y*22)*41;\n"
  "  float wave=.5+.5*sin(section*31.3+pulse.x*3);\n"
-@@ -4774,7 +4800,7 @@ static int present_aspect(RenderTarget *r)
+@@ -4512,7 +4548,7 @@ static int aspect_init(void)
+         SUCCEEDED(ID3D11Device_CreateSamplerState(g.dev, &d, &s_asp_smp))) {
+         D3D11_BUFFER_DESC bd;
+         memset(&bd, 0, sizeof bd);
+-        bd.ByteWidth = 48; bd.Usage = D3D11_USAGE_DYNAMIC; bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
++        bd.ByteWidth = sizeof(AnaFrame); bd.Usage = D3D11_USAGE_DYNAMIC; bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+         bd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+         if (SUCCEEDED(ID3D11Device_CreateBuffer(g.dev, &bd, NULL, &s_asp_cb)))
+             s_asp_fail = 0;
+@@ -4773,11 +4809,11 @@ static int present_aspect(RenderTarget *r)
+     {   /* source size and how many source pixels one output pixel covers */
          D3D11_MAPPED_SUBRESOURCE mp;
          if (SUCCEEDED(ID3D11DeviceContext_Map(g.ctx, (ID3D11Resource *)s_asp_cb, 0, D3D11_MAP_WRITE_DISCARD, 0, &mp))) {
-             float c[12];
+-            float c[12];
 -            ar_constants(c+4,GetTickCount());
-+            ana_constants(c+4,GetTickCount(),s_q_active || s_build_active);
-             c[0] = (float)(r->w * (uint32_t)s_scale); c[1] = (float)(r->h * (uint32_t)s_scale);
-             c[2] = c[0] / (float)vw; c[3] = c[1] / (float)vh;
-             memcpy(mp.pData, c, sizeof c);
-@@ -4927,6 +4953,7 @@ static void be_flip(void)
+-            c[0] = (float)(r->w * (uint32_t)s_scale); c[1] = (float)(r->h * (uint32_t)s_scale);
+-            c[2] = c[0] / (float)vw; c[3] = c[1] / (float)vh;
+-            memcpy(mp.pData, c, sizeof c);
++            AnaFrame c;
++            ana_frame(&c,GetTickCount(),s_q_active || s_build_active);
++            c.src[0] = (float)(r->w * (uint32_t)s_scale); c.src[1] = (float)(r->h * (uint32_t)s_scale);
++            c.src[2] = c.src[0] / (float)vw; c.src[3] = c.src[1] / (float)vh;
++            memcpy(mp.pData, &c, sizeof c);
+             ID3D11DeviceContext_Unmap(g.ctx, (ID3D11Resource *)s_asp_cb, 0);
+         }
+         ID3D11DeviceContext_PSSetConstantBuffers(g.ctx, 0, 1, &s_asp_cb);
+@@ -4927,6 +4963,7 @@ static void be_flip(void)
      s_sched_di = 0;
 
      if (!init_window_and_device()) return;

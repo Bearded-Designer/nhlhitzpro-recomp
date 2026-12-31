@@ -1,4 +1,4 @@
-/* Up to two explicitly measured pixel IDs. No addresses, guesses or global remaps.
+/* Two ribbons, one screen and one full sheet, each opt-in. No addresses, guesses or global remaps.
    The renderer computes this ID over the original dimensions and BGRA image. */
 #ifndef HITZ_ANAHEIM_RIBBON_H
 #define HITZ_ANAHEIM_RIBBON_H
@@ -25,24 +25,34 @@ typedef struct {
     uint32_t *original, *output;
     unsigned width, height;
 } AnaStrip;
-static AnaStrip ana_strips[2];
+static AnaStrip ana_strips[4];
 
 static void ana_set_targets(const char *first, const char *second)
 {
     ana_strips[0].id = ana_parse_id(first);
-    ana_strips[1].id = ana_strips[0].id ? ana_parse_id(second) : 0;
+    ana_strips[1].id = ana_parse_id(second);
     if (ana_strips[1].id == ana_strips[0].id) ana_strips[1].id = 0;
+}
+
+static void ana_set_art_targets(const char *screen, const char *ice)
+{
+    int i, j;
+    ana_strips[2].id = ana_parse_id(screen);
+    ana_strips[3].id = ana_parse_id(ice);
+    for (i = 2; i < 4; ++i) for (j = 0; j < i; ++j)
+        if (ana_strips[i].id == ana_strips[j].id) ana_strips[i].id = 0;
 }
 
 static int ana_mapped(void)
 {
-    return ana_strips[0].id || ana_strips[1].id;
+    return ana_strips[0].id || ana_strips[1].id || ana_strips[2].id || ana_strips[3].id;
 }
 
 static int ana_slot(uint64_t id)
 {
-    if (!id) return -1;
-    return id == ana_strips[0].id ? 0 : id == ana_strips[1].id ? 1 : -1;
+    int i;
+    if (id) for (i = 0; i < 4; ++i) if (ana_strips[i].id == id) return i;
+    return -1;
 }
 
 /* Keep immutable CPU copies before the optional replacement pack lookup.
@@ -55,7 +65,8 @@ static void ana_keep(uint64_t id, unsigned w, unsigned h, const uint32_t *src)
     if (index < 0 || !src) return;
     strip = &ana_strips[index];
     if (strip->original) return;
-    if (w < 64 || w > 2048 || h < 8 || h > 256 || w < 4*h) return;
+    if (w < 64 || w > 2048 || h < 8 || h > 2048) return;
+    if (index < 2 ? (h > 256 || w < 4*h) : (h < 64 || w > 3*h || h > 3*w)) return;
     size = (size_t)w * h;
     strip->original = (uint32_t *)malloc(2 * size * sizeof(uint32_t));
     if (!strip->original) {

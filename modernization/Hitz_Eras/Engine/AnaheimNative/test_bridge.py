@@ -75,6 +75,19 @@ def test_helpers(root):
         except argparse.ArgumentTypeError:
             continue
         raise AssertionError(invalid)
+    from launch import read_surfaces
+    surfaces = root / 'surfaces.json'
+    surfaces.write_text('{"schema":"anaheim.surfaces.v1","ice":"00000000deadbeef"}')
+    assert read_surfaces(surfaces) == {'ice': '00000000DEADBEEF'}
+    for fields in ('"ice":null', '"screen":"ffffffffffffffff"', '"glass":"1234567890abcdef"',
+                   '"ice":"0123456789abcdef","ribbon2":"0123456789ABCDEF"',
+                   '"ice":"0123456789abcdef","ice":"0123456789abcded"'):
+        surfaces.write_text('{"schema":"anaheim.surfaces.v1",'+fields+'}')
+        try:
+            read_surfaces(surfaces)
+        except ValueError:
+            continue
+        raise AssertionError(fields)
     exe = root / 'test'
     subprocess.run(['cc', '-std=c11', '-Wall', '-Wextra', '-Werror', '-Wno-unused-function',
                     '-Inative/src', HERE / 'test_native.c', '-o', exe, '-lm'], cwd=root, check=True)
@@ -94,7 +107,7 @@ def test_helpers(root):
         assert run.returncode == 0, run.stderr
         if fx == 'lights':
             assert '4096 of 4097 draws' in run.stderr and 'Could not create' in run.stderr
-    report, = (root / 'data').glob('*.csv')
+    report, = (root / 'data').glob('anaheim_draws_*.csv')
     with report.open(newline='') as f:
         rows = list(csv.DictReader(f))
     assert len(rows) == 4096 and rows[0]['attempts'] == '4097'
@@ -103,8 +116,12 @@ def test_helpers(root):
     assert rows[0]['base_id'] == '0000000000001234'
     assert rows[0]['ribbon_id'] == rows[0]['stage1'] and not rows[1]['ribbon_id']
     assert rows[0]['ribbon_id_2'] == rows[0]['stage2'] and not rows[1]['ribbon_id_2']
+    assert rows[0]['screen_id'] == rows[0]['base_id'] and not rows[0]['ice_id']
+    log, = (root / 'data').glob('anaheim_cues_*.csv')
+    with log.open(newline='') as f:
+        assert list(csv.DictReader(f))[0]['cue'] == 'LIVE'
     assert rows[1]['gpu'] == '1' and rows[1]['top'] == ''
-    print('Profile, five cues, cooldown, fade, toggles, bounded reports, dual LED selection, home hold, away restraint, preset colors and binding fallback passed.')
+    print('Profile, five cues, cooldown, fade, toggles, bounded reports, dual LED selection, home hold, away restraint, preset colors, manual controls, 24 s show, penalty carryover, banner, sheet, screen and binding fallback passed.')
 
 
 def main():

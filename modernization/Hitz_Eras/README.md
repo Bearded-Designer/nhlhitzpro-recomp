@@ -7,6 +7,7 @@ Extract the whole package to a new writable folder. Keep Test 05 separate. To re
 |---|---|
 | **Hitz_Ratings_06.html** | Offline stats, ratings, 32-team comparison and lineup editing in a browser. No installation needed. |
 | **Eras.cmd** | The updated picker and modern player attributes in the separate exhibition copy. Requires Python 3.9+ and your installed US game. |
+| **[Anaheim-Test.cmd](Anaheim-Test.cmd)** | Optional Windows lighting, presentation, capture and surface test. See the [test guide](Anaheim-test-guide.txt). |
 | **Eras-F1.cmd** | Also builds the optional native arena effects and F1 menu. Requires Windows, 64-bit Python 3.12, Git, CMake and Visual Studio 2022 C++ with the Windows SDK. See the native build instructions below. |
 
 ### Try one game

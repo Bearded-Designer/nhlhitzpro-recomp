@@ -1,2 +1,5 @@
 # Generated patch, private recompiler checkout and local build files
 /Native/
+
+# Local maps depend on captured game textures
+/Anaheim-surfaces*.json

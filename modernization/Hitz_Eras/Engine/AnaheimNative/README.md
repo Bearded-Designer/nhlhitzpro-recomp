@@ -1,70 +1,93 @@
-# Anaheim lighting test · Windows D3D11
+# Anaheim · Windows arena test
 
-This optional [Test 06](../../README.md) build follows the **modern Anaheim home team** selected in the Eras picker, even in a borrowed slot. Home goal cues bring up a steady orange wash at the frame edges. With verified texture IDs, the same cue turns up to two dedicated arena ribbons solid orange. Visiting goal cues preserve the house colors. The central play area, brightest ice, top and bottom HUD bands, and the F1 overlay are protected by screen-space masks. Dark equipment or in-game menus near the edge may still pick up color.
+Run **[Anaheim-Test.cmd](../../Anaheim-Test.cmd)** in the extracted Hitz_Eras folder. It checks the kit and offers a menu. The [quick guide](../../Anaheim-test-guide.txt) covers installation. Keep a clean US recomp installation as the source. The test uses the Test 06 Exhibition working copy and builds its own executable from your game files.
 
-## What the references show
+## First game
 
-| Indexed observation | Native design choice |
+1. Use a short writable extraction path. The first build needs 64-bit Python 3.12, Git, CMake with the VS 2022 generator, Visual Studio 2022 Desktop development with C++ and the Windows SDK. It needs internet for the pinned source, toolkit and Python dependencies. See the [Test 06 requirements](../../README.md#optional-in-game-eras-tab).
+2. Choose **1**. The launcher stages modern Toronto away and modern Anaheim home. Select the same two clubs in a fresh offline Exhibition. The profile follows the launcher's home team. It cannot detect different selections inside the game.
+3. Once on the ice, press **Ctrl+7**. Look for the event banner and moving color near the edges. Compare the home goal with the visiting goal. The 24-second visual test runs on real time, leaves the score alone and needs no mapping. **Ctrl+0** exits early. This is separate from the [browser show](../../Anaheim/README.md).
+4. During play, compare F6 off and on from the same angle. Check the puck, bright ice, uniforms, menus and replays. Try F8 and watch for the home wash. Test an actual goal separately to check PA timing.
+5. Press **F9** from two angles, allowing several frames after each. Close the game normally. The menu's **7** creates a local diagnostics ZIP. **5** opens the working data folder.
+
+The ordinary Eras-F1.cmd and Eras.cmd launchers remain available. Their builds do not include this Anaheim module. Select **Original** in the optional picker or pass `--effects off` to disable the effects for the whole launch. Menu **6** skips reactive surface overrides and leaves the regular lighting test enabled.
+
+### Controls during play
+
+Use the top number row with Ctrl. The game must have focus. Close the F1 menu first.
+
+| Control | Effect |
 | --- | --- |
-| [ANA-01](../../../Arena_References/Observations.csv) at 06:04 in the condensed video shows two solid orange ribbon bands behind clapping fans. [ANA_05_Display](../../../Arena_References/Photos.csv) identifies two ribbon levels. | The built-in preset targets `#ff580e`. It rises over 350 ms, holds through 6.075 seconds, then fades through 8.1 seconds. Color and timing are design values. One ID can serve both levels if the game reuses it. Separate surfaces can use two IDs. |
-| ANA-01 at 06:36 shows visiting skaters turning into the corner and several spectators behind the glass still seated. | A visiting PA cue releases any previous home hold. A faint accent in a small left-edge mask suggests a local response. The mask does not identify seats or alter spectators. |
-| [ANA-CLIP-03](../../../Arena_References/Honda_Center.csv) at 4.35 and 4.68 seconds shows bright ice as the displays change. [ANA_02_Ice](../../../Arena_References/Photos.csv) identifies a neutral white surface. | The final-image pass adds light to darker edges. It leaves the bright ice alone and applies no global dimming. There is no projection or skater tracking. |
+| F5 | Toggle forced activity if automatic cues are missing. Toggle again for automatic activation. |
+| F6 / F7 | Toggle lighting and presentation / crowd mix independently. |
+| F8 | Home goal test via the normal PA cue path. Allow over six seconds between tests. |
+| F9 | Request one draw report for the next complete frame when reporting is enabled. |
+| Ctrl+1 | Pregame lighting with a staged return to live ice. |
+| Ctrl+2 / Ctrl+3 | Set Anaheim / visiting power play. End early with Ctrl+0. |
+| Ctrl+5 / Ctrl+6 | Preview home pressure / visiting goal. |
+| Ctrl+7 | Run the 24-second visual test. This replaces any current manual cue. |
+| Ctrl+8 | Toggle the compact event banner. It starts on with menu 1 and off in capture mode. |
+| Ctrl+0 | Clear manual effects and ignore earlier cue timestamps. New audio reads can trigger effects again. |
+| Ctrl+4 | Optional intermission look. Omitted from the demo because play pauses. |
 
-The times above refer to the edits and phone clips. The [game clock](../../../Arena_References/Anaheim_game_clock.csv) records the goals at 04:48 and 03:49 remaining in period two. Those clock values are reference points only. The renderer listens for audio reads and F8. It never derives a score, penalty, advantage, result or game clock from them.
+The demo starts with the introduction, clears the projection, then shows pressure, a visiting power play, a shorthanded home goal, the continuing advantage, a visiting goal and live play. The example follows the event order in [ANA-01](../../../Arena_References/Observations.csv) and the [period-two game log](../../../Arena_References/Anaheim_game_clock.csv). Its durations are compressed design values. The demo does not simulate crowd audio or update team statistics.
 
-## Try it
+**Automatic events.** Player calls activate the house effect. Excited calls and home or visiting PA goal reads drive different responses. Reads may arrive early, be cached, or recur during replays. The six-second cooldown reduces repeat goal cues from one side. The live audio-driven look fades between 32 and 35 seconds of silence unless forced. For a cleaner test during play, hide the optional event banner with Ctrl+8.
 
-1. Use a short, writable checkout on the gaming PC. Follow the [Eras setup and audio instructions](../../../README.md). Use a clean US recomp installation and the Windows source-build tools listed in the [F1 instructions](../../README.md#optional-in-game-eras-tab).
-2. From this folder, start **Anaheim-F1.cmd**. Choose Lighting + crowd, set modern Anaheim at home, then select the same teams in a fresh offline Exhibition. The first build downloads the pinned code and toolkit and compiles against your local XBE.
-3. At the same camera angle, alternate **F6** for lighting and **F7** for crowd audio. Press **F8** once for a home goal preview without scoring. Allow over six seconds before repeating. **F5** switches between automatic and forced activation. Check puck contrast, menu colors, replay timing and frame rate.
-4. For a calmer test, run the first command below. It fixes the pattern in place and reduces cue intensity. Choose **Original** to disable the effects and their hotkeys. Start the regular **Eras-F1.cmd** or **Eras.cmd** for the existing build.
+**Manual advantage.** There is no verified penalty signal. Use Ctrl+2 or Ctrl+3 at the whistle. The selected advantage lasts up to 120 real seconds. A goal cue for the advantaged team ends it, and a shorthanded goal returns to the selected advantage. A fresh manual cue replaces the previous one. Press Ctrl+0 to correct the presentation after a replay, a reversed goal or a whistle. These are presentation rules only. There is no game clock reader.
+
+## What needs a map
+
+The lighting shader works on the rendered image. Its masks favor darker areas away from the center, the top and bottom HUD bands and bright ice. Other dark details can pick up color. The optional on-screen banner works independently of the in-arena screen. The table below describes additional effects only when suitable dedicated textures exist.
+
+| Role | Supported source | Effect |
+| --- | --- | --- |
+| ribbon1, ribbon2 | Horizontal strips, 64–2048 pixels wide and 8–256 high, at least 4 times as wide as high | Moving wash, mixed bands for power plays and solid orange for a home goal. One ID can serve two physical levels if reused. |
+| screen | One complete video face, 64–2048 pixels on each axis, ratio 1:3 to 3:1 | Original graphics for pressure, either goal, either power play and stoppages. Live play returns to the original face. |
+| ice | One complete sheet with the same size limits as screen | Pregame faceoff rings and a home-goal oval on a preset path. Length runs along the longer texture dimension, or Y for a square. |
+
+The screen does not stream video or read scores. The oval does not track a skater. A tiled ice layer, shared texture atlas, live render target or scoreboard built out of several draws may have no usable mapping. Leave those roles empty. Every use of a mapped ID can be affected. Full arena geometry, camera tracking and spectator replacement remain outside this build.
+
+### Verify one surface at a time
+
+1. Choose menu **2** for a capture game. This ignores the Anaheim map and saves private BMPs in the working copy's data/rink_capture folder. Expect extra disk activity and possible hitches. Capture two F9 reports from different angles during gameplay, then quit.
+2. Use **5** to locate the files and **3** for [Review-Draws.html](Review-Draws.html). Add both reports and matching original BMPs. The reviewer checks actual BMP dimensions and IDs. A shared ID is a candidate only. Inspect the art, placement, repetition and other uses. Start with a single dedicated ribbon.
+3. Confirm that role and save **Anaheim-surfaces.json** beside Anaheim-F1.cmd in Engine/AnaheimNative. Back up any older file. Choose **C** to check its format and **1** to retest. Compare F8 with F6 disabled, test a replay and take a new F9 report. Choose **6** to bypass the map if anything else changes.
+4. Add another role only after verifying the first. The optional [Map-Rinks](../../README.md#make-a-map-locally) workflow in menu **4** handles static boards, center art and ads via rink_map.json beside Eras.cmd. Existing hi-res replacements have priority. Do not assign both systems the same ID.
+
+The map has schema `anaheim.surfaces.v1` with any nonempty subset of ribbon1, ribbon2, screen and ice. IDs must be unique, 16 hex digits and neither all zero nor all F. An invalid map prevents that launch. No surface is selected by default. Each active texture keeps its dimensions, alpha, sampling, UVs and mip choice. Uploads are limited to one per 34 ms for ribbons and per 67 ms for the other roles, or 160 ms above one megapixel. State changes can update earlier. Restoring live ice bypasses the upload delay. Allocation failures leave the original view available.
+
+## Reports
+
+With `--draw-report` the data folder receives anaheim_cues_*.csv for presentation state changes and a heartbeat, capped at 7,200 rows. The advantage field uses 1 for home, −1 away and 0 for even. The selected_views bit mask records attempted bindings since the last row. Add 1 for the first ribbon, 2 for the second, 4 for the screen and 8 for ice. The interval and frame counters can reveal stalls. Capture overhead affects these numbers.
+
+F9 writes anaheim_draws_*.csv with up to 4,096 prepared draws. CPU bounds can be absent for GPU processing. The width and height are render-target dimensions. Neither a chosen view nor a recorded draw guarantees visibility. Menu **7** includes the latest compatible cue log and up to four recent F9 reports by modification time, possibly across sessions, plus the current kit signature. It excludes captures and user paths. Nothing is uploaded. Keep reports and game assets outside Git.
+
+## Advanced launch and verification
+
+From the Hitz_Eras folder, try the following commands.
 
 ```bat
-Anaheim-F1.cmd --reduced-motion
-Anaheim-F1.cmd --effects lights --match C-ANA M-ANA
-Anaheim-F1.cmd --draw-report
+Anaheim-Test.cmd --check
+Anaheim-Test.cmd --play --reduced-motion
+Anaheim-Test.cmd --play --picker
+Anaheim-Test.cmd --play --cues Anaheim\Anaheim-lights.json
+Anaheim-Test.cmd --play --no-surfaces
+Anaheim-Test.cmd --capture
 ```
 
-The wrapper keeps its own generated patch and build cache in the ignored `AnaheimNative/Native/` directory. Test 06 continues to stage its separate working game, verify files, restore lineups and name each build by patch digest. Other home teams use the existing Test 06 presentation. The profile follows launcher selection. Choosing different teams inside the game cannot update it.
+Anaheim-F1.cmd in this folder launches the native picker directly. It accepts `--draw-report`, `--broadcast`, `--surfaces PATH` and `--no-surfaces`. One or two explicit `--ribbon-id HEX16` arguments replace the default map for that run. The preview's saved lighting profile supplies color, wash and timing values where supported. Its global camera, house and beam settings remain browser-only. Power-play timeout and demo timing are independent. The wrapper builds a combined patch and cache in its own ignored Native folder. The original Test 06 patch stays intact.
 
-## Use the preview's light settings
-
-Choose **Lighting → Edit individual cues → Save cues** in the browser. Place the exported JSON beside the Windows launcher and run the following from this folder. The kit also contains a starting profile at `..\..\Anaheim\Anaheim-lights.json`.
-
-```bat
-Anaheim-F1.cmd --cues Anaheim-lights.json --draw-report
-```
-
-The optional import uses the live base color and the wash, duration and colors for pressure and goals. Home goal color takes priority on the ribbons. A home wash below 1 leaves some source art visible. The imported away tint is confined to the faint peripheral accent, including for excited visitor calls. The original audio envelopes, goal cooldown and 35-second inactivity limit remain in place. Lighting tapers differently from the simulation and long responses can end early at timeout. The house, beams, speed, projections and show-only cues stay in the browser. Omit `--cues` for the built-in native palette.
-
-## Inspect one frame
-
-Open **[Review-Draws.html](Review-Draws.html)** and choose **Try an example** for a synthetic example without a game or installation.
-
-- Run with `--draw-report`, select modern Anaheim at home with effects enabled and press **F9** at a faceoff. After the following frame boundary, look for `data/anaheim_draws_*.csv` inside the Eras working game. Allow another frame for the report to finish. A write may cause a brief hitch.
-- Open that CSV in the reviewer. A texture ID can appear in several draws. Select one to see related IDs, counts and CPU bounds. GPU vertex processing has no projected CPU bounds here. The graph normalizes render targets of different sizes, including offscreen work. The report records up to 4,096 prepared draws before submission. It cannot establish final visibility or isolate a particular mesh.
-- To compare art, the existing `--capture` option can be used alongside `--draw-report`. It can write many private BMPs into `data/rink_capture`. Pick matching files in the reviewer. Confirm one candidate using [Map-Rinks](../../README.md#make-a-map-locally) and a second camera angle before expanding a map. Keep CSVs and captures private. F9 alone writes no images or vertices.
-
-## Light the rink ribbons
-
-The default lighting operates on the final image. To add light on a real surface, first identify a **dedicated horizontal ribbon** with a capture and the reviewer. Check the same ID in two camera angles. Skip shared atlases, masks, uniforms, menus, glass and uncertain IDs. Every use of a selected ID can change.
-
-1. Take the 16 hex digits at the start of its captured BMP filename. The renderer's ID includes the original pixel dimensions. Supported originals are 64–2048 pixels wide, 8–256 pixels high and at least four times as wide as high.
-2. Start `Anaheim-F1.cmd --ribbon-id HEX16 --draw-report`, substituting the measured ID for `HEX16`. For two verified, distinct surfaces, use `Anaheim-F1.cmd --ribbon-id LOWER_ID --ribbon-id UPPER_ID --draw-report`, replacing both placeholders with measured IDs. Supply a shared ID only once. No ID is preselected. Existing pack and personal replacements have priority. If this ID already has a replacement, temporarily turn off **Hi-res textures** under F1 for the test, then restore the setting.
-3. Once lighting is active, use **F8** and compare with **F6** off. Press **F9** and open the CSV. The reviewer highlights how often the renderer selected the reactive view. Check its placement on screen as well. The report only describes attempted draws.
-4. Omit `--ribbon-id` on the next launch to return to the regular surface.
-
-The optional path makes a private in-memory copy of each selected texture. In live play a subdued orange pattern follows the strip. A full home hold replaces it with solid color. Visiting cues leave the ribbon pattern intact. Both the basic and combiner draw paths keep the original dimensions, alpha, UVs, sampler and mip setting. The original resource stays intact. Each strip uploads at most once per 34 ms and reuses the solid hold. Reduced motion freezes travel and softens the response. A missing match, unsupported shape, active replacement, allocation failure or disabled lighting leaves the existing view in place.
-
-## Scope and checks
-
-This build leaves meshes, spectators, simulation and controls for play unchanged. It reacts to the existing audio-read cues, which can arrive early, be cached or recur in replays. Excited calls decay over 2.3 seconds, visitor goals over 5.1 and home goals over 8.1. Automatic mode fades after 32 seconds without cues and clears by 35 seconds. No scoreboard integration is assumed.
-
-Run these commands from this folder to create a combined patch or test it. The test needs a Git checkout containing the exact commit pinned by `build_f1.py`, Python and a C11 compiler named `cc`. It reads pristine blobs into a temporary directory. With `glslangValidator` on PATH it also checks all three HLSL entry points. The export command refuses to overwrite a file.
+From Engine/AnaheimNative run these portable tests. The checkout must contain pinned commit 3d9d595. The C harness uses a C11 compiler and glslangValidator when available. The reviewer test uses Python Playwright with Chromium.
 
 ```sh
-python3 launch.py --export-patch anaheim-test.patch
+python3 test_tonight.py
+python3 test_reviewer.py
 python3 test_bridge.py /path/to/nhlhitzpro-recomp
+cc -std=c11 -O2 test_art.c -lm -o test_art
+./test_art
 ```
 
-The patch applied and reverse-checked at `3d9d595`. Portable tests exercised five synthetic cues, cooldown and fade, profile selection, Original, F6 state and bounded reports. Synthetic BGRA strips and stand-in D3D calls covered two IDs, solid color and alpha on both levels, unchanged visitor ribbons, preset colors, throttling, mip generation and independent fallback on allocation failure. The modified renderer cross-compiled to a Windows x64 object with Zig/Clang against toolkit `f0f8a46`. All three shader entry points compiled to SPIR-V. The final Windows build, D3D shader compiler, gameplay visuals, live F9 reports, a confirmed dedicated ribbon ID and timing still require a local test.
+The combined patch applied and reversed against the pin. Portable tests used synthetic signals, stand-in D3D resources and generated images. The renderer compiled to a Windows x64 object against toolkit f0f8a46, and the shader entry points compiled to SPIR-V. Windows linking, Microsoft's runtime shader compiler, actual gameplay, surface IDs, replay behavior and frame times still require the local test.
+
+See [the reference notes](../../Anaheim/REFERENCES.md) for observations and design choices. ANA-CLIP-02 at 7.10–8.60 s informed the ice-first recovery. ANA-CLIP-03 at 4.35–4.68 s informed the staggered display changes. ANA-01 at 06:04, 06:06 and 06:36 informed the orange bands, oval and restrained visitor response.

@@ -25,5 +25,34 @@
     float pocket = 1.0 - smoothstep(.18, 1.0, dot(offset,offset));
     light += local * soft * .025 * pocket * visitor * (1.0 - home);
     // Add light only where the original image has headroom. No full-ice grade.
-    return float4(saturate(rgb + (1 - rgb) * light * response * club.w), 1);
+    // Show cues are separate from the two team PA envelopes. Keep the
+    // central sheet and HUD outside the moving light masks.
+    if (scene.x >= 4.0) {
+      float waveA = .5 + .5 * cos(14 * uv.x + 2 * pulse.x + 3.5 * uv.y);
+      float waveB = .5 + .5 * cos(24 * uv.y - 3 * pulse.x + abs(d.x) * 4);
+      float fan = waveA * waveA * waveB;
+      float intro = step(4.5, scene.x);
+      float3 accent = lerp(orange, float3(.78,.86,1), .5 * fan * intro);
+      light = soft * scene.y * accent * (.24 + .62 * fan + .13 * waveB);
+      float lower = 1 - (intro * scene.z * protectHUD * surround * .29 * soft);
+      rgb *= lerp(1,lower,crowd);
+    }
+    rgb = saturate(rgb + (1 - rgb) * light * response * club.w);
+    // The optional event tag lives in a compact lower-left inset, with the
+    // remaining image untouched. Ctrl+8 removes this layer.
+    if (scene.w > 0) {
+      float aspect = (src.x * src.w) / max(.001, src.y * src.z);
+      float2 cell = float2((uv.x-.034)*aspect, uv.y-.792) * 265;
+      if (all(cell>=0) && cell.x < 124 && cell.y < 15) {
+        float3 primary = scene.x==3 ? float3(.38,.5,.64) : orange;
+        float3 tag = (cell.x < 3 || cell.y > 14) ? primary : float3(.038,.056,.085);
+        if (cell.x >= 7 && cell.x < 119 && cell.y >= 4 && cell.y < 11) {
+          uint xx = (uint)(cell.x - 7), yy = (uint)(cell.y - 4);
+          uint glyph = letters[yy][xx>>5];
+          if (((glyph >> (xx & 31)) & 1u) != 0) tag = float3(1,.974,.93);
+        }
+        rgb = lerp(rgb, tag, .96*scene.w);
+      }
+    }
+    return float4(rgb, 1);
   }
